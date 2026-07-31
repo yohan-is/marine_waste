@@ -1,0 +1,66 @@
+[
+ {
+  "imageWidth": 1200,
+  "imageHeight": 800,
+  "date": "2026-07-31",
+  "time": null,
+  "device": "Image upload",
+  "camera": null,
+  "altitude": null,
+  "lat": null,
+  "lon": null,
+  "gtype": "video-coast",
+  "imagePath": "input.jpg",
+  "dataset": "coast",
+  "site_id": "video-55a08b67499c",
+  "model_version": "MarineWaste-V3-Fold1-Preliminary",
+  "analyzed_at": "2026-07-31T03:31:17.501323+00:00",
+  "detections": [
+   {
+    "label": "Styrofoam_Buoy",
+    "points": [
+     [
+      1059.6,
+      73.7
+     ],
+     [
+      1199.8,
+      272.7
+     ]
+    ],
+    "shape_type": "rectangle",
+    "confidence": 86.9
+   },
+   {
+    "label": "Plastic_Buoy",
+    "points": [
+     [
+      233.2,
+      556.9
+     ],
+     [
+      524.6,
+      800.0
+     ]
+    ],
+    "shape_type": "rectangle",
+    "confidence": 53.8
+   },
+   {
+    "label": "Rope",
+    "points": [
+     [
+      1027.1,
+      205.9
+     ],
+     [
+      1199.7,
+      312.3
+     ]
+    ],
+    "shape_type": "rectangle",
+    "confidence": 27.8
+   }
+  ]
+ }
+]

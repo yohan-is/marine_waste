@@ -1,0 +1,4802 @@
+[
+  {
+    "file": "images/060m_0001.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 6912,
+    "y": 7680,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0002.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 6144,
+    "y": 3584,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0003.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 6656,
+    "y": 5120,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0004.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 7680,
+    "y": 7424,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0005.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 8704,
+    "y": 9728,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0006.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 2560,
+    "y": 5632,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0007.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 2048,
+    "y": 4096,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0008.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 6656,
+    "y": 2560,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0009.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 7168,
+    "y": 3072,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0010.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 3328,
+    "y": 5120,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0011.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 8704,
+    "y": 7680,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0012.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 8704,
+    "y": 8448,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0013.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 10496,
+    "y": 9216,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0014.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 4864,
+    "y": 1536,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0015.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 6400,
+    "y": 5376,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0016.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 1280,
+    "y": 3072,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0017.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 5376,
+    "y": 8192,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0018.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 6144,
+    "y": 4864,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0019.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 10752,
+    "y": 6400,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0020.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 2304,
+    "y": 4096,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0021.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 5888,
+    "y": 6144,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0022.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 3072,
+    "y": 6400,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0023.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 4352,
+    "y": 3840,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0024.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 2560,
+    "y": 2304,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0025.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 6912,
+    "y": 5888,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0026.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 3840,
+    "y": 4096,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0027.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 1536,
+    "y": 3328,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0028.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 8704,
+    "y": 6144,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0029.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 1024,
+    "y": 3584,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0030.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 7680,
+    "y": 3328,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0031.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 4608,
+    "y": 2048,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0032.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 9984,
+    "y": 7168,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0033.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 6912,
+    "y": 3584,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0034.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 4096,
+    "y": 768,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0035.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 6144,
+    "y": 3328,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0036.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 7936,
+    "y": 3584,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0037.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 3840,
+    "y": 5120,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0038.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 6400,
+    "y": 2560,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0039.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 3072,
+    "y": 1792,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0040.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 5632,
+    "y": 8704,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0041.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 6144,
+    "y": 8448,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0042.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 1024,
+    "y": 1792,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0043.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 7936,
+    "y": 8448,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0044.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 2560,
+    "y": 2048,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0045.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 2304,
+    "y": 6144,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0046.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 6912,
+    "y": 9728,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0047.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 9984,
+    "y": 8448,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0048.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 3840,
+    "y": 4608,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0049.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 3584,
+    "y": 6144,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0050.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 1792,
+    "y": 1536,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0051.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 2816,
+    "y": 3072,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0052.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 7680,
+    "y": 4608,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0053.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 5632,
+    "y": 4096,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0054.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 6400,
+    "y": 4352,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0055.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 1792,
+    "y": 5376,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0056.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 5888,
+    "y": 2304,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0057.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 768,
+    "y": 5888,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0058.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 2816,
+    "y": 1536,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0059.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 5120,
+    "y": 1536,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0060.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 9216,
+    "y": 5120,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0061.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 3328,
+    "y": 4352,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0062.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 3584,
+    "y": 2560,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0063.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 4352,
+    "y": 7680,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0064.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 8960,
+    "y": 5376,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0065.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 7168,
+    "y": 9728,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0066.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 1792,
+    "y": 2816,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0067.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 8960,
+    "y": 7168,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0068.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 7680,
+    "y": 7168,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0069.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 5632,
+    "y": 7168,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0070.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 4608,
+    "y": 5120,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0071.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 3072,
+    "y": 5120,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0072.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 5120,
+    "y": 4096,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0073.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 10240,
+    "y": 7168,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0074.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 10240,
+    "y": 8704,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0075.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 5376,
+    "y": 7424,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0076.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 6912,
+    "y": 3840,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0077.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 2816,
+    "y": 5632,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0078.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 9472,
+    "y": 6400,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0079.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 4352,
+    "y": 1536,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0080.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 768,
+    "y": 3584,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0081.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 3840,
+    "y": 3072,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0082.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 5888,
+    "y": 3584,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0083.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 1280,
+    "y": 3840,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0084.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 3072,
+    "y": 768,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0085.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 2560,
+    "y": 3840,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0086.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 1792,
+    "y": 1280,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0087.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 7680,
+    "y": 3072,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0088.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 6912,
+    "y": 6656,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0089.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 6912,
+    "y": 6400,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0090.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 2304,
+    "y": 5376,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0091.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 8192,
+    "y": 5120,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0092.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 3072,
+    "y": 2560,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0093.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 4864,
+    "y": 4864,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0094.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 6400,
+    "y": 5632,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0095.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 5120,
+    "y": 5888,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0096.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 10240,
+    "y": 7424,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0097.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 10752,
+    "y": 6144,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0098.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 9728,
+    "y": 5632,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0099.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 5888,
+    "y": 4864,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0100.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 10752,
+    "y": 7424,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0101.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 4864,
+    "y": 6656,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0102.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 8192,
+    "y": 10752,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0103.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 5888,
+    "y": 3072,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0104.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 6400,
+    "y": 7936,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0105.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 3072,
+    "y": 4864,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0106.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 9216,
+    "y": 8960,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0107.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 3584,
+    "y": 3584,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0108.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 6656,
+    "y": 2816,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0109.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 8704,
+    "y": 5376,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0110.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 9728,
+    "y": 9984,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0111.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 3840,
+    "y": 7936,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0112.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 3072,
+    "y": 5376,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0113.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 4352,
+    "y": 4608,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0114.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 6912,
+    "y": 4352,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0115.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 10752,
+    "y": 5888,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0116.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 9216,
+    "y": 6912,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0117.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 8960,
+    "y": 7680,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0118.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 4096,
+    "y": 4608,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0119.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 9728,
+    "y": 7680,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0120.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 2304,
+    "y": 3328,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0121.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 5120,
+    "y": 5376,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0122.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 8704,
+    "y": 4864,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0123.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 7680,
+    "y": 9728,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0124.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 4096,
+    "y": 512,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0125.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 8192,
+    "y": 10240,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0126.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 10496,
+    "y": 8448,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0127.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 4864,
+    "y": 7680,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0128.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 8704,
+    "y": 8960,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0129.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 1280,
+    "y": 4864,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0130.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 3072,
+    "y": 7168,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0131.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 3072,
+    "y": 512,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0132.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 4864,
+    "y": 1280,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0133.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 8704,
+    "y": 9984,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0134.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 3584,
+    "y": 5120,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0135.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 6144,
+    "y": 7424,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0136.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 10496,
+    "y": 7680,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0137.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 9984,
+    "y": 9216,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0138.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 7680,
+    "y": 9216,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0139.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 7424,
+    "y": 4864,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0140.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 1792,
+    "y": 4096,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0141.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 3584,
+    "y": 768,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0142.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 7936,
+    "y": 10240,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0143.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 8448,
+    "y": 8448,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0144.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 7680,
+    "y": 10752,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0145.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 768,
+    "y": 5632,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0146.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 5120,
+    "y": 4864,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0147.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 768,
+    "y": 2304,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0148.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 2048,
+    "y": 1280,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0149.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 7168,
+    "y": 3840,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0150.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 1280,
+    "y": 2304,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0151.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 4096,
+    "y": 5888,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0152.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 5632,
+    "y": 8448,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0153.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 8448,
+    "y": 7424,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0154.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 4608,
+    "y": 8192,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0155.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 4608,
+    "y": 7936,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0156.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 7168,
+    "y": 5632,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0157.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 7680,
+    "y": 6144,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0158.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 9728,
+    "y": 7936,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0159.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 2048,
+    "y": 5376,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0160.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 2816,
+    "y": 2560,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0161.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 1024,
+    "y": 3328,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0162.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 5632,
+    "y": 4608,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0163.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 7936,
+    "y": 4864,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0164.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 7936,
+    "y": 7936,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0165.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 4352,
+    "y": 1280,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0166.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 6400,
+    "y": 3584,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0167.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 5120,
+    "y": 5632,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0168.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 7424,
+    "y": 3072,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0169.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 8448,
+    "y": 6656,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0170.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 4096,
+    "y": 4864,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0171.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 3328,
+    "y": 3840,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0172.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 10752,
+    "y": 6912,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0173.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 4352,
+    "y": 3328,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0174.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 4608,
+    "y": 4096,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0175.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 6656,
+    "y": 9216,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0176.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 7168,
+    "y": 7424,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0177.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 7424,
+    "y": 4608,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0178.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 7936,
+    "y": 8960,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0179.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 6656,
+    "y": 4096,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0180.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 4096,
+    "y": 1280,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0181.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 6912,
+    "y": 7424,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0182.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 6656,
+    "y": 5376,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0183.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 8192,
+    "y": 8960,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0184.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 5376,
+    "y": 5376,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0185.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 2560,
+    "y": 6144,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0186.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 3840,
+    "y": 5376,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0187.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 7168,
+    "y": 9984,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0188.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 11264,
+    "y": 6912,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0189.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 9728,
+    "y": 8960,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0190.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 1792,
+    "y": 4864,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0191.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 7936,
+    "y": 9728,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0192.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 6144,
+    "y": 8960,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0193.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 8448,
+    "y": 5120,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0194.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 768,
+    "y": 2816,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0195.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 6656,
+    "y": 3584,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0196.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 1792,
+    "y": 5888,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0197.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 6656,
+    "y": 3328,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0198.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 2560,
+    "y": 1792,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0199.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 7936,
+    "y": 7424,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/060m_0200.jpg",
+    "altitude_m": 60,
+    "source_entry": "Batis-Processed/60m-Before/RGB-Ortho-DSM-map/60m-RGB-Before-orthomosaic.tiff",
+    "x": 6912,
+    "y": 5376,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0001.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 7936,
+    "y": 6656,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0002.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 4608,
+    "y": 2304,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0003.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 4608,
+    "y": 5632,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0004.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 6656,
+    "y": 6400,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0005.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 5376,
+    "y": 3584,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0006.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 6656,
+    "y": 8448,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0007.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 7936,
+    "y": 4096,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0008.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 7936,
+    "y": 6912,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0009.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 6912,
+    "y": 7936,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0010.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 2816,
+    "y": 2816,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0011.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 5632,
+    "y": 4864,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0012.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 2816,
+    "y": 2560,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0013.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 4096,
+    "y": 1792,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0014.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 4096,
+    "y": 4352,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0015.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 7680,
+    "y": 6400,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0016.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 3584,
+    "y": 3072,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0017.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 5376,
+    "y": 6400,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0018.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 3072,
+    "y": 1280,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0019.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 9216,
+    "y": 5376,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0020.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 5888,
+    "y": 5376,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0021.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 7424,
+    "y": 3072,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0022.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 3584,
+    "y": 4096,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0023.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 4352,
+    "y": 1536,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0024.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 5120,
+    "y": 5376,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0025.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 3072,
+    "y": 1536,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0026.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 7168,
+    "y": 4096,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0027.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 6144,
+    "y": 4864,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0028.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 4608,
+    "y": 768,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0029.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 6912,
+    "y": 2816,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0030.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 8448,
+    "y": 5888,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0031.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 1024,
+    "y": 3584,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0032.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 5376,
+    "y": 4352,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0033.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 1792,
+    "y": 2048,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0034.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 7168,
+    "y": 8192,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0035.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 6144,
+    "y": 4608,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0036.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 3328,
+    "y": 2560,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0037.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 8704,
+    "y": 5888,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0038.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 768,
+    "y": 3584,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0039.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 5632,
+    "y": 3584,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0040.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 5120,
+    "y": 2048,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0041.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 1792,
+    "y": 2304,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0042.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 8192,
+    "y": 5632,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0043.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 6400,
+    "y": 2816,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0044.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 4608,
+    "y": 5120,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0045.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 7168,
+    "y": 5376,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0046.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 8192,
+    "y": 3840,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0047.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 7680,
+    "y": 4864,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0048.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 4096,
+    "y": 2048,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0049.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 6400,
+    "y": 2304,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0050.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 5120,
+    "y": 1536,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0051.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 6144,
+    "y": 3840,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0052.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 7424,
+    "y": 7168,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0053.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 768,
+    "y": 4096,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0054.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 4608,
+    "y": 4352,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0055.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 7168,
+    "y": 6144,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0056.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 2304,
+    "y": 3584,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0057.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 3328,
+    "y": 5888,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0058.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 7680,
+    "y": 4352,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0059.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 5888,
+    "y": 4608,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0060.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 6400,
+    "y": 3840,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0061.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 1280,
+    "y": 4096,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0062.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 2560,
+    "y": 4864,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0063.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 3840,
+    "y": 2560,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0064.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 1536,
+    "y": 3328,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0065.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 3840,
+    "y": 5120,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0066.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 1536,
+    "y": 4608,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0067.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 5376,
+    "y": 6912,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0068.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 7936,
+    "y": 3840,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0069.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 4352,
+    "y": 512,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0070.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 7424,
+    "y": 2816,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0071.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 8704,
+    "y": 4864,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0072.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 4608,
+    "y": 1280,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0073.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 5120,
+    "y": 4608,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0074.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 5632,
+    "y": 4608,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0075.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 6144,
+    "y": 6656,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0076.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 5888,
+    "y": 4096,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0077.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 3072,
+    "y": 3328,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0078.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 3840,
+    "y": 3072,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0079.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 4608,
+    "y": 6400,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0080.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 3584,
+    "y": 1792,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0081.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 5888,
+    "y": 7424,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0082.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 4864,
+    "y": 3328,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0083.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 8960,
+    "y": 4096,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0084.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 2560,
+    "y": 4096,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0085.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 7936,
+    "y": 3328,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0086.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 3584,
+    "y": 4864,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0087.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 4096,
+    "y": 4608,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0088.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 6656,
+    "y": 7168,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0089.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 3840,
+    "y": 4352,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0090.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 5376,
+    "y": 5376,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0091.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 7168,
+    "y": 4864,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0092.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 3328,
+    "y": 4864,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0093.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 4608,
+    "y": 4096,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0094.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 7936,
+    "y": 7168,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0095.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 6400,
+    "y": 7936,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0096.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 5632,
+    "y": 5376,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0097.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 7168,
+    "y": 7680,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0098.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 6400,
+    "y": 7168,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0099.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 2304,
+    "y": 5120,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0100.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 6912,
+    "y": 6400,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0101.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 7168,
+    "y": 3328,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0102.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 5632,
+    "y": 5632,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0103.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 2816,
+    "y": 4864,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0104.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 4352,
+    "y": 6144,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0105.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 6656,
+    "y": 5376,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0106.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 4608,
+    "y": 4608,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0107.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 8448,
+    "y": 5376,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0108.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 6912,
+    "y": 4096,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0109.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 5376,
+    "y": 1536,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0110.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 5120,
+    "y": 3584,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0111.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 7936,
+    "y": 6400,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0112.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 3840,
+    "y": 3840,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0113.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 6400,
+    "y": 6400,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0114.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 4352,
+    "y": 3840,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0115.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 4608,
+    "y": 6144,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0116.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 4864,
+    "y": 5120,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0117.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 2560,
+    "y": 3072,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0118.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 1024,
+    "y": 4096,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0119.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 4608,
+    "y": 1024,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0120.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 7680,
+    "y": 5632,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0121.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 2560,
+    "y": 3328,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0122.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 4864,
+    "y": 3584,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0123.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 1536,
+    "y": 1792,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0124.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 1536,
+    "y": 4096,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0125.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 4608,
+    "y": 2048,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0126.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 7936,
+    "y": 5888,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0127.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 3072,
+    "y": 4352,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0128.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 2048,
+    "y": 1280,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0129.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 4096,
+    "y": 768,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0130.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 3072,
+    "y": 5120,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0131.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 2560,
+    "y": 4352,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0132.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 8960,
+    "y": 4864,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0133.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 5632,
+    "y": 1792,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0134.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 6400,
+    "y": 8192,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0135.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 3072,
+    "y": 4096,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0136.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 1536,
+    "y": 3072,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0137.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 8192,
+    "y": 6656,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0138.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 1024,
+    "y": 2816,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0139.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 2560,
+    "y": 3840,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0140.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 8704,
+    "y": 4608,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0141.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 5632,
+    "y": 2048,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0142.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 8704,
+    "y": 6144,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0143.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 5376,
+    "y": 3328,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0144.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 7424,
+    "y": 6912,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0145.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 5120,
+    "y": 1280,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0146.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 8704,
+    "y": 5632,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0147.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 7168,
+    "y": 3072,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0148.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 1280,
+    "y": 3072,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0149.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 1536,
+    "y": 2304,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0150.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 4352,
+    "y": 2816,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0151.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 2304,
+    "y": 2816,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0152.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 2304,
+    "y": 768,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0153.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 7424,
+    "y": 6656,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0154.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 6656,
+    "y": 2816,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0155.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 6656,
+    "y": 5120,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0156.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 3840,
+    "y": 1792,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0157.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 3840,
+    "y": 3328,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0158.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 5888,
+    "y": 1792,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0159.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 7168,
+    "y": 4352,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0160.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 7680,
+    "y": 3584,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0161.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 6656,
+    "y": 2560,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0162.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 7680,
+    "y": 7680,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0163.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 1792,
+    "y": 3840,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0164.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 2816,
+    "y": 1024,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0165.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 5888,
+    "y": 2304,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0166.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 3840,
+    "y": 2048,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0167.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 2816,
+    "y": 3328,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0168.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 5632,
+    "y": 6144,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0169.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 2304,
+    "y": 4096,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0170.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 1024,
+    "y": 2304,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0171.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 2304,
+    "y": 3840,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0172.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 6400,
+    "y": 3328,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0173.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 6144,
+    "y": 2304,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0174.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 6656,
+    "y": 6144,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0175.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 6912,
+    "y": 2560,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0176.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 4096,
+    "y": 2816,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0177.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 7424,
+    "y": 3328,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0178.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 3840,
+    "y": 4864,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0179.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 5888,
+    "y": 6144,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0180.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 6912,
+    "y": 4608,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0181.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 2560,
+    "y": 4608,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0182.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 6400,
+    "y": 5120,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0183.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 2816,
+    "y": 512,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0184.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 5888,
+    "y": 5632,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0185.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 5120,
+    "y": 4096,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0186.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 6656,
+    "y": 3072,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0187.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 6656,
+    "y": 5632,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0188.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 2560,
+    "y": 3584,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0189.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 4096,
+    "y": 5632,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0190.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 7680,
+    "y": 5888,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0191.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 5632,
+    "y": 2816,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0192.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 5376,
+    "y": 4864,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0193.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 5120,
+    "y": 2816,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0194.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 1280,
+    "y": 2048,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0195.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 6912,
+    "y": 5120,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0196.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 7680,
+    "y": 3328,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0197.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 3584,
+    "y": 1024,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0198.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 1536,
+    "y": 4352,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0199.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 2048,
+    "y": 4608,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/090m_0200.jpg",
+    "altitude_m": 90,
+    "source_entry": "Batis-Processed/90m-Before/RGB-Ortho-DSM-map/RGB-90m-Before-orthomosaic.tiff",
+    "x": 4608,
+    "y": 3072,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0001.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4608,
+    "y": 4352,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0002.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4608,
+    "y": 1280,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0003.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 6656,
+    "y": 5888,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0004.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4608,
+    "y": 2816,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0005.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 1792,
+    "y": 2304,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0006.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 6144,
+    "y": 4096,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0007.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4864,
+    "y": 3072,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0008.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 7168,
+    "y": 5888,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0009.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5888,
+    "y": 6912,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0010.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3840,
+    "y": 4608,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0011.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 768,
+    "y": 3328,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0012.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 768,
+    "y": 3072,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0013.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 6400,
+    "y": 4352,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0014.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4608,
+    "y": 3584,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0015.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4352,
+    "y": 4096,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0016.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3328,
+    "y": 5120,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0017.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4352,
+    "y": 3584,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0018.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4864,
+    "y": 5120,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0019.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4352,
+    "y": 3072,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0020.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 2560,
+    "y": 3328,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0021.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3328,
+    "y": 4864,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0022.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5888,
+    "y": 3328,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0023.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3840,
+    "y": 4352,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0024.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 2304,
+    "y": 1024,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0025.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 2304,
+    "y": 2560,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0026.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 6400,
+    "y": 3328,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0027.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 1536,
+    "y": 2304,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0028.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3072,
+    "y": 1536,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0029.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5632,
+    "y": 2816,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0030.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3840,
+    "y": 1792,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0031.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 7680,
+    "y": 4352,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0032.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5632,
+    "y": 2304,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0033.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 6656,
+    "y": 5120,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0034.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4096,
+    "y": 1536,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0035.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3840,
+    "y": 2816,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0036.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 2304,
+    "y": 1536,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0037.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 2048,
+    "y": 2816,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0038.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3584,
+    "y": 768,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0039.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3328,
+    "y": 1024,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0040.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3840,
+    "y": 3840,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0041.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 7168,
+    "y": 3840,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0042.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4864,
+    "y": 5632,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0043.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4608,
+    "y": 5120,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0044.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5120,
+    "y": 5376,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0045.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 6912,
+    "y": 3072,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0046.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4096,
+    "y": 3328,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0047.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 2560,
+    "y": 2816,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0048.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3072,
+    "y": 3584,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0049.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 6144,
+    "y": 2560,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0050.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 2048,
+    "y": 4096,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0051.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5120,
+    "y": 4864,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0052.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 2048,
+    "y": 2048,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0053.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4864,
+    "y": 2304,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0054.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3328,
+    "y": 1792,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0055.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 2048,
+    "y": 3328,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0056.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5120,
+    "y": 3584,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0057.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5376,
+    "y": 5120,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0058.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3072,
+    "y": 4096,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0059.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 2816,
+    "y": 2048,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0060.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 2816,
+    "y": 4608,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0061.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 2560,
+    "y": 1536,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0062.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 1280,
+    "y": 3328,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0063.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 1536,
+    "y": 1792,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0064.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5888,
+    "y": 4352,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0065.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3328,
+    "y": 2816,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0066.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3328,
+    "y": 768,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0067.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3072,
+    "y": 512,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0068.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4608,
+    "y": 4864,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0069.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 2048,
+    "y": 3840,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0070.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 7424,
+    "y": 3840,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0071.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 1024,
+    "y": 3584,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0072.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 6912,
+    "y": 3584,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0073.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3584,
+    "y": 4096,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0074.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5376,
+    "y": 2048,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0075.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5888,
+    "y": 2304,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0076.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 512,
+    "y": 3584,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0077.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 7936,
+    "y": 4352,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0078.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5376,
+    "y": 4864,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0079.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 2304,
+    "y": 1792,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0080.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 6144,
+    "y": 6912,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0081.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3072,
+    "y": 4608,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0082.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5888,
+    "y": 5888,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0083.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5888,
+    "y": 7168,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0084.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 2560,
+    "y": 4352,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0085.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5632,
+    "y": 5120,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0086.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 6400,
+    "y": 6656,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0087.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5120,
+    "y": 5632,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0088.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 2048,
+    "y": 1536,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0089.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 2560,
+    "y": 3584,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0090.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5120,
+    "y": 4608,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0091.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 6144,
+    "y": 3328,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0092.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 6912,
+    "y": 5632,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0093.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 2816,
+    "y": 1536,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0094.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3584,
+    "y": 3328,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0095.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4864,
+    "y": 3328,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0096.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 6656,
+    "y": 6400,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0097.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 6144,
+    "y": 5888,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0098.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 2560,
+    "y": 1792,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0099.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5888,
+    "y": 3584,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0100.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 1792,
+    "y": 3072,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0101.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3840,
+    "y": 3072,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0102.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4864,
+    "y": 4352,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0103.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4096,
+    "y": 2560,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0104.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3840,
+    "y": 512,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0105.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4096,
+    "y": 2048,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0106.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4608,
+    "y": 3072,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0107.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3840,
+    "y": 1280,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0108.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5120,
+    "y": 4352,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0109.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5888,
+    "y": 2816,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0110.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5888,
+    "y": 3072,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0111.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 6400,
+    "y": 5120,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0112.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5632,
+    "y": 6144,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0113.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4864,
+    "y": 1536,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0114.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5376,
+    "y": 4352,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0115.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 7424,
+    "y": 5632,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0116.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4864,
+    "y": 1792,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0117.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5632,
+    "y": 3072,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0118.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 2048,
+    "y": 1792,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0119.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 6144,
+    "y": 4352,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0120.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4608,
+    "y": 1792,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0121.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5888,
+    "y": 3840,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0122.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4096,
+    "y": 4864,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0123.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4096,
+    "y": 768,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0124.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 6144,
+    "y": 5120,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0125.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 1024,
+    "y": 2816,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0126.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 768,
+    "y": 3584,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0127.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5376,
+    "y": 2560,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0128.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5120,
+    "y": 5888,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0129.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4096,
+    "y": 4608,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0130.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4608,
+    "y": 4608,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0131.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 2816,
+    "y": 3328,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0132.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3840,
+    "y": 3328,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0133.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 2048,
+    "y": 1280,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0134.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3072,
+    "y": 3840,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0135.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 6400,
+    "y": 5888,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0136.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 256,
+    "y": 3328,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0137.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4864,
+    "y": 1280,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0138.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 6144,
+    "y": 2816,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0139.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 7424,
+    "y": 4864,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0140.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3840,
+    "y": 2048,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0141.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3072,
+    "y": 256,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0142.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 2560,
+    "y": 2048,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0143.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 1024,
+    "y": 2560,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0144.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4864,
+    "y": 3584,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0145.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5632,
+    "y": 4096,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0146.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 6144,
+    "y": 5632,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0147.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3072,
+    "y": 2048,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0148.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4352,
+    "y": 5120,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0149.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4608,
+    "y": 5376,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0150.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 2304,
+    "y": 3328,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0151.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 2560,
+    "y": 3840,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0152.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 6400,
+    "y": 3072,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0153.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4608,
+    "y": 4096,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0154.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5120,
+    "y": 3840,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0155.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3584,
+    "y": 2048,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0156.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3072,
+    "y": 2560,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0157.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3584,
+    "y": 256,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0158.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 6656,
+    "y": 5632,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0159.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3584,
+    "y": 512,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0160.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 7168,
+    "y": 6144,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0161.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5120,
+    "y": 2304,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0162.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3072,
+    "y": 3072,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0163.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3328,
+    "y": 512,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0164.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4864,
+    "y": 4608,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0165.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5888,
+    "y": 6400,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0166.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 2304,
+    "y": 3840,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0167.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5888,
+    "y": 6656,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0168.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3840,
+    "y": 5120,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0169.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 1024,
+    "y": 3072,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0170.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 6656,
+    "y": 4352,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0171.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5376,
+    "y": 4096,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0172.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3584,
+    "y": 4352,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0173.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 1280,
+    "y": 2560,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0174.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5632,
+    "y": 5632,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0175.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4608,
+    "y": 5632,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0176.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5632,
+    "y": 5376,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0177.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3840,
+    "y": 4864,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0178.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 4096,
+    "y": 1792,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0179.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 6912,
+    "y": 4352,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0180.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5120,
+    "y": 3072,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0181.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 1536,
+    "y": 2816,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0182.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 1792,
+    "y": 2048,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0183.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3328,
+    "y": 1536,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0184.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 7168,
+    "y": 3328,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0185.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3584,
+    "y": 3072,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0186.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 6400,
+    "y": 6144,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0187.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3328,
+    "y": 256,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0188.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 6912,
+    "y": 4864,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0189.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3328,
+    "y": 2048,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0190.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 6400,
+    "y": 3584,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0191.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5376,
+    "y": 6144,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0192.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 2560,
+    "y": 4608,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0193.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 6144,
+    "y": 3072,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0194.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 6144,
+    "y": 6656,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0195.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 3584,
+    "y": 4864,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0196.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 5888,
+    "y": 6144,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0197.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 7936,
+    "y": 5120,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0198.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 2560,
+    "y": 1280,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0199.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 6400,
+    "y": 5376,
+    "patch_size": 1024
+  },
+  {
+    "file": "images/120m_0200.jpg",
+    "altitude_m": 120,
+    "source_entry": "Batis-Processed/120m-Before/RGB-Ortho-DSM-map/RGB-120m-Before-orthomosaic.tiff",
+    "x": 7424,
+    "y": 5120,
+    "patch_size": 1024
+  }
+]

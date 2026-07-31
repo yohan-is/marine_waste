@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>해양쓰레기 탐지 데이터 구성</title>
+  <style>
+    :root {
+      --ink: #eaf7f7;
+      --muted: #9bb8bd;
+      --deep: #061b24;
+      --sea: #0b3440;
+      --cyan: #39d6d0;
+      --sand: #e7c88a;
+      --coral: #ff735f;
+      --line: rgba(183, 233, 231, .2);
+      --panel: rgba(8, 45, 56, .76);
+    }
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y mandatory;
+      background: var(--deep);
+    }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 82% 14%, rgba(57, 214, 208, .12), transparent 26rem),
+        linear-gradient(rgba(142, 205, 204, .045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(142, 205, 204, .045) 1px, transparent 1px),
+        var(--deep);
+      background-size: auto, 48px 48px, 48px 48px, auto;
+      font-family: "Pretendard Variable", Pretendard, "Noto Sans KR",
+        "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.55;
+    }
+    a { color: var(--cyan); text-underline-offset: 3px; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--sand); outline-offset: 3px; }
+    .slide {
+      min-height: 100vh;
+      scroll-snap-align: start;
+      padding: clamp(42px, 6vw, 86px) clamp(24px, 7vw, 112px);
+      display: grid;
+      align-content: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+    .slide::after {
+      content: attr(data-slide);
+      position: absolute;
+      top: 22px;
+      right: clamp(24px, 4vw, 64px);
+      color: var(--muted);
+      font: 500 12px/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: .12em;
+    }
+    .eyebrow {
+      margin: 0 0 16px;
+      color: var(--cyan);
+      font: 500 12px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 1040px;
+      margin-bottom: 22px;
+      font-size: clamp(42px, 7vw, 92px);
+      line-height: .98;
+      letter-spacing: -.055em;
+      font-weight: 500;
+    }
+    h2 {
+      margin-bottom: 28px;
+      font-size: clamp(32px, 4.4vw, 64px);
+      line-height: 1.05;
+      letter-spacing: -.04em;
+      font-weight: 500;
+    }
+    h3 {
+      margin-bottom: 10px;
+      font-size: clamp(18px, 2vw, 26px);
+      line-height: 1.25;
+      font-weight: 500;
+    }
+    .lead {
+      max-width: 850px;
+      color: #c5dcdf;
+      font-size: clamp(17px, 2vw, 24px);
+    }
+    .accent { color: var(--sand); }
+    .coral { color: var(--coral); }
+    .muted { color: var(--muted); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .hero-grid,
+    .split,
+    .three-col,
+    .four-col {
+      display: grid;
+      gap: clamp(22px, 3vw, 42px);
+      align-items: start;
+    }
+    .hero-grid { grid-template-columns: minmax(0, 1.45fr) minmax(300px, .55fr); }
+    .split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .three-col { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .four-col { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .metric {
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .metric strong {
+      display: block;
+      color: var(--sand);
+      font-size: clamp(46px, 7vw, 84px);
+      line-height: 1;
+      letter-spacing: -.05em;
+      font-weight: 500;
+    }
+    .metric span {
+      display: block;
+      margin-top: 10px;
+      color: var(--muted);
+    }
+    .horizon {
+      margin-top: clamp(30px, 6vh, 64px);
+      position: relative;
+      height: 86px;
+      border-top: 1px solid var(--cyan);
+    }
+    .horizon::before,
+    .horizon::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(57, 214, 208, .24);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      left: 76%;
+      top: 0;
+    }
+    .horizon::before { width: 240px; height: 240px; }
+    .horizon::after { width: 410px; height: 410px; }
+    .horizon-label {
+      display: inline-block;
+      transform: translateY(-50%);
+      padding-right: 14px;
+      color: var(--cyan);
+      background: var(--deep);
+      font: 500 12px/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: .12em;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .legend span::before {
+      content: "";
+      display: inline-block;
+      width: 20px;
+      height: 4px;
+      margin: 0 8px 3px 0;
+      background: var(--cyan);
+    }
+    .legend .planned::before { background: var(--sand); }
+    .dataset-list { display: grid; gap: 22px; }
+    .dataset-row {
+      display: grid;
+      grid-template-columns: minmax(170px, .85fr) minmax(260px, 2fr) 100px;
+      gap: 20px;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .dataset-row strong { font-weight: 500; }
+    .bar {
+      height: 17px;
+      background: rgba(155, 184, 189, .13);
+      overflow: hidden;
+    }
+    .bar > i {
+      display: block;
+      height: 100%;
+      width: var(--w);
+      background: var(--cyan);
+    }
+    .bar.planned > i {
+      background: repeating-linear-gradient(
+        135deg,
+        var(--sand) 0 8px,
+        rgba(231, 200, 138, .32) 8px 16px
+      );
+    }
+    .count { text-align: right; font: 500 18px/1 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .status {
+      display: inline-block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .status::before {
+      content: "●";
+      margin-right: 7px;
+      color: var(--cyan);
+    }
+    .status.wait::before { color: var(--sand); }
+    .note {
+      padding: 18px 20px;
+      border-left: 4px solid var(--coral);
+      color: #d8e9ea;
+      background: rgba(255, 115, 95, .07);
+    }
+    .sample-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    figure { margin: 0; }
+    .sample {
+      position: relative;
+      min-height: 210px;
+      overflow: hidden;
+      background: var(--sea);
+      border: 1px solid var(--line);
+    }
+    .sample img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 210px;
+      max-height: 340px;
+      object-fit: cover;
+    }
+    .sample figcaption {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      padding: 8px 12px;
+      color: white;
+      background: rgba(2, 20, 27, .76);
+      font: 500 12px/1.3 ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 20px 0 28px;
+    }
+    .fact {
+      padding-top: 12px;
+      border-top: 3px solid var(--cyan);
+    }
+    .fact strong {
+      display: block;
+      color: var(--sand);
+      font: 500 clamp(24px, 3vw, 40px)/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    .fact span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .rank { display: grid; gap: 10px; margin-top: 20px; }
+    .rank-row {
+      display: grid;
+      grid-template-columns: 126px minmax(0, 1fr) 64px;
+      gap: 12px;
+      align-items: center;
+      font-size: 14px;
+    }
+    .rank-row .bar { height: 10px; }
+    .rank-row .bar > i { background: var(--coral); }
+    .rank-row b {
+      text-align: right;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-weight: 500;
+    }
+    .altitude-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .altitude {
+      position: relative;
+      min-height: 390px;
+      overflow: hidden;
+      background: var(--sea);
+      border-top: 4px solid var(--cyan);
+    }
+    .altitude img {
+      width: 100%;
+      height: 100%;
+      min-height: 390px;
+      object-fit: cover;
+      display: block;
+    }
+    .altitude-label {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 18px;
+      background: linear-gradient(transparent, rgba(3, 22, 29, .96) 45%);
+    }
+    .altitude-label strong {
+      display: block;
+      color: var(--sand);
+      font: 500 36px/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    .altitude-label span { color: #d6e8e8; font-size: 14px; }
+    .process {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      margin-top: 22px;
+      background: var(--line);
+    }
+    .process div {
+      padding: 18px;
+      background: var(--deep);
+    }
+    .process b {
+      display: block;
+      color: var(--cyan);
+      font: 500 13px/1.3 ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    .process span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .role {
+      padding-top: 16px;
+      border-top: 4px solid var(--cyan);
+    }
+    .role:nth-child(2) { border-color: var(--sand); }
+    .role:nth-child(3) { border-color: var(--coral); }
+    .role:nth-child(4) { border-color: #7ca9ff; }
+    .role .number {
+      display: block;
+      color: var(--muted);
+      font: 500 12px/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+      margin-bottom: 18px;
+    }
+    .role p { color: var(--muted); font-size: 15px; }
+    .pitch {
+      margin-top: 42px;
+      max-width: 1080px;
+      padding: 26px 0 0;
+      border-top: 1px solid var(--cyan);
+      color: #dceced;
+      font-size: clamp(19px, 2.5vw, 31px);
+      line-height: 1.45;
+    }
+    .source-list {
+      display: grid;
+      gap: 15px;
+      margin-top: 24px;
+    }
+    .source-list div {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .source-list dt { color: var(--muted); }
+    .source-list dd { margin: 0; }
+    .deck-nav {
+      position: fixed;
+      z-index: 20;
+      right: 18px;
+      bottom: 18px;
+      display: flex;
+      gap: 6px;
+      padding: 8px;
+      background: rgba(3, 22, 29, .78);
+      backdrop-filter: blur(8px);
+    }
+    .deck-nav button {
+      width: 12px;
+      height: 12px;
+      padding: 0;
+      border: 1px solid var(--muted);
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+    }
+    .deck-nav button[aria-current="true"] {
+      border-color: var(--cyan);
+      background: var(--cyan);
+    }
+    .keys {
+      position: absolute;
+      left: clamp(24px, 7vw, 112px);
+      bottom: 24px;
+      color: var(--muted);
+      font: 500 11px/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: .08em;
+    }
+    @media (max-width: 900px) {
+      html { scroll-snap-type: none; }
+      .slide { min-height: auto; padding: 72px 24px; }
+      .hero-grid, .split, .three-col, .four-col, .altitude-grid { grid-template-columns: 1fr; }
+      .dataset-row { grid-template-columns: 1fr 88px; }
+      .dataset-row .bar { grid-column: 1 / -1; grid-row: 2; }
+      .sample-grid { grid-template-columns: 1fr; }
+      .process { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .source-list div { grid-template-columns: 1fr; gap: 4px; }
+      .deck-nav, .keys { display: none; }
+    }
+    @media (max-width: 520px) {
+      .facts, .process { grid-template-columns: 1fr; }
+      .rank-row { grid-template-columns: 105px minmax(0, 1fr) 54px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+    @media print {
+      :root { --ink: #102c35; --muted: #48646b; --deep: #fff; --sea: #e7f2f2; --line: #b9cecf; --panel: #fff; }
+      body { background: white; }
+      .slide { min-height: 100vh; page-break-after: always; overflow: hidden; }
+      .deck-nav, .keys { display: none; }
+      a { color: #0b6c73; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="slide" id="slide-1" data-slide="01 / 06">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Preliminary round · data strategy</p>
+          <h1>쓰레기 객체와<br><span class="accent">깨끗한 배경</span>을 함께</h1>
+          <p class="lead">
+            단일 데이터셋으로 모든 상황을 해결하지 않는다.
+            객체 모양, 해안 적치 환경, 깨끗한 해안 배경, 수면 하드네거티브를 서로 다른 데이터로 보완한다.
+          </p>
+        </div>
+        <div class="metric">
+          <strong>2,974</strong>
+          <span>예선 학습 데이터 목표</span>
+          <div style="margin-top:28px">
+            <b class="mono" style="color:var(--cyan)">1,774장 확보</b>
+            <p class="muted" style="margin:8px 0 0">59.7% · 해안쓰레기 1,200장 추가 예정</p>
+          </div>
+        </div>
+      </div>
+      <div class="horizon" aria-hidden="true">
+        <span class="horizon-label">OBJECT → COAST BACKGROUND → OPEN WATER</span>
+      </div>
+      <div class="legend" aria-label="상태 범례">
+        <span>확보 완료</span>
+        <span class="planned">추가 예정</span>
+      </div>
+      <div class="keys">← → / SPACE 로 이동 · 인쇄 시 슬라이드별 페이지 분리</div>
+    </section>
+
+    <section class="slide" id="slide-2" data-slide="02 / 06">
+      <p class="eyebrow">Dataset composition</p>
+      <h2>4종 데이터가 맡는 역할이 다르다</h2>
+      <div class="dataset-list" aria-label="데이터셋별 이미지 수">
+        <div class="dataset-row">
+          <div>
+            <strong>AI Hub 부유쓰레기</strong>
+            <span class="status">확보 완료 · Bbox JSON</span>
+          </div>
+          <div class="bar" aria-label="1,200장"><i style="--w:100%"></i></div>
+          <div class="count">1,200</div>
+        </div>
+        <div class="dataset-row">
+          <div>
+            <strong>AI Hub 해안쓰레기</strong>
+            <span class="status wait">사용자 추가 예정</span>
+          </div>
+          <div class="bar planned" aria-label="1,200장 예정"><i style="--w:100%"></i></div>
+          <div class="count">1,200</div>
+        </div>
+        <div class="dataset-row">
+          <div>
+            <strong>깨끗한 해안 배경</strong>
+            <span class="status">사용자 선별 · 하드네거티브 후보</span>
+          </div>
+          <div class="bar" aria-label="274장"><i style="--w:22.8%"></i></div>
+          <div class="count">274</div>
+        </div>
+        <div class="dataset-row">
+          <div>
+            <strong>깨끗한 해상·부표</strong>
+            <span class="status">확보 완료 · 하드네거티브</span>
+          </div>
+          <div class="bar" aria-label="300장"><i style="--w:25%"></i></div>
+          <div class="count">300</div>
+        </div>
+      </div>
+      <div class="three-col" style="margin-top:38px">
+        <div>
+          <h3>객체를 배운다</h3>
+          <p class="muted">부표, 로프, 페트병 등 쓰레기의 형태와 클래스를 학습한다.</p>
+        </div>
+        <div>
+          <h3>스케일을 배운다</h3>
+          <p class="muted">쓰레기가 없는 해안 장면으로 모래·식생·시설물 오탐을 줄인다.</p>
+        </div>
+        <div>
+          <h3>오탐을 줄인다</h3>
+          <p class="muted">파도, 반사광, 정상 부표를 쓰레기로 오인하지 않도록 학습한다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-3" data-slide="03 / 06">
+      <p class="eyebrow">01 · labeled object data</p>
+      <h2>AI Hub 부유쓰레기 <span class="accent">1,200장</span></h2>
+      <div class="split">
+        <div>
+          <div class="sample-grid">
+            <figure class="sample">
+              <img src="../data/floating_waste/images/FD_7.jpg" alt="수면 위 부표와 페트병 등 다양한 부유쓰레기">
+              <figcaption>FD_7 · 11 objects</figcaption>
+            </figure>
+            <figure class="sample">
+              <img src="../data/floating_waste/images/FD_14679.jpg" alt="그물, 로프, 다수의 플라스틱 부표">
+              <figcaption>FD_14679 · 30 objects</figcaption>
+            </figure>
+          </div>
+          <p class="muted" style="margin-top:12px">
+            출처:
+            <a href="https://aihub.or.kr/aihubdata/data/view.do?dataSetSn=506" target="_blank" rel="noreferrer">AI Hub 해안 오염물질 데이터</a>
+            · 샘플 폴더에서 이미지–JSON 쌍 1,200개 선별
+          </p>
+        </div>
+        <div>
+          <div class="facts">
+            <div class="fact"><strong>9,407</strong><span>표시된 쓰레기 객체</span></div>
+            <div class="fact"><strong>11</strong><span>쓰레기 클래스</span></div>
+            <div class="fact"><strong>1:1</strong><span>이미지–Bbox JSON</span></div>
+          </div>
+          <h3>가장 많이 포함된 객체</h3>
+          <div class="rank" aria-label="상위 6개 클래스 객체 수">
+            <div class="rank-row"><span>Plastic buoy</span><div class="bar"><i style="--w:100%"></i></div><b>4,370</b></div>
+            <div class="rank-row"><span>Rope</span><div class="bar"><i style="--w:26.9%"></i></div><b>1,175</b></div>
+            <div class="rank-row"><span>PET bottle</span><div class="bar"><i style="--w:23.4%"></i></div><b>1,022</b></div>
+            <div class="rank-row"><span>Net</span><div class="bar"><i style="--w:17%"></i></div><b>742</b></div>
+            <div class="rank-row"><span>Metal</span><div class="bar"><i style="--w:11.1%"></i></div><b>484</b></div>
+            <div class="rank-row"><span>Styrofoam</span><div class="bar"><i style="--w:9.9%"></i></div><b>431</b></div>
+          </div>
+          <div class="note" style="margin-top:28px">
+            장점은 라벨과 클래스가 있다는 것. 한계는 확대·근거리 이미지가 많아
+            실제 본선 원거리 드론 영상과 스케일 차이가 있다는 것이다.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-4" data-slide="04 / 06">
+      <p class="eyebrow">02 · selected coast background</p>
+      <h2>깨끗한 해안 배경 <span class="accent">274장</span></h2>
+      <div class="altitude-grid">
+        <figure class="altitude">
+          <img src="../data/clean_sea/images/060m_0001.jpg" alt="60미터 고도의 깨끗한 해안 배경 패치">
+          <figcaption class="altitude-label"><strong>60m</strong><span>1,024×1,024 · 95장</span></figcaption>
+        </figure>
+        <figure class="altitude">
+          <img src="../data/clean_sea/images/090m_0100.jpg" alt="90미터 고도의 깨끗한 해안 배경 패치">
+          <figcaption class="altitude-label"><strong>90m</strong><span>1,024×1,024 · 86장</span></figcaption>
+        </figure>
+        <figure class="altitude">
+          <img src="../data/clean_sea/images/120m_0001.jpg" alt="120미터 고도의 깨끗한 해안 배경 패치">
+          <figcaption class="altitude-label"><strong>120m</strong><span>1,024×1,024 · 93장</span></figcaption>
+        </figure>
+      </div>
+      <div class="process" aria-label="깨끗한 해안 배경 선별 과정">
+        <div><b>SOURCE</b><span>Zenodo 7.4GB 아카이브</span></div>
+        <div><b>SELECT</b><span>해안 장면만 사용자 선별</span></div>
+        <div><b>FILTER</b><span>비해안·부적합 패치 제외</span></div>
+        <div><b>OUTPUT</b><span>해안 배경 후보 274장</span></div>
+      </div>
+      <p class="muted" style="margin-top:16px">
+        출처:
+        <a href="https://zenodo.org/records/17805043" target="_blank" rel="noreferrer">Drone Processed Images for Coastal Litter Detection</a>
+        · DOI 10.5281/zenodo.17805043 · CC BY 4.0
+      </p>
+      <div class="note">
+        기존 원거리 후보 600장 전체는 학습에서 제외했다. 선별한 274장도 쓰레기 양성이 아니라
+        해안 배경 하드네거티브 후보이며, 작은 쓰레기가 보이면 음성 학습에서 제외한다.
+      </div>
+    </section>
+
+    <section class="slide" id="slide-5" data-slide="05 / 06">
+      <p class="eyebrow">03 · hard negative data</p>
+      <h2>깨끗한 해상·정상 부표 <span class="accent">300장</span></h2>
+      <div class="split">
+        <div class="sample-grid">
+          <figure class="sample">
+            <img src="../data/clean_sea/images/0001.jpg" alt="수면 반사와 작은 정상 부표가 포함된 원거리 항공 이미지">
+            <figcaption>30m · water reflection</figcaption>
+          </figure>
+          <figure class="sample">
+            <img src="../data/clean_sea/images/0100.jpg" alt="잔물결과 작은 정상 부표가 포함된 항공 이미지">
+            <figcaption>30m · normal buoy</figcaption>
+          </figure>
+          <figure class="sample">
+            <img src="../data/clean_sea/images/0200.jpg" alt="복잡한 수면 패턴이 포함된 항공 이미지">
+            <figcaption>30m · wave texture</figcaption>
+          </figure>
+          <figure class="sample">
+            <img src="../data/clean_sea/images/0300.jpg" alt="빛 반사가 있는 해상 항공 이미지">
+            <figcaption>30m · glare</figcaption>
+          </figure>
+        </div>
+        <div>
+          <div class="facts">
+            <div class="fact"><strong>300</strong><span>Train 이미지 선별</span></div>
+            <div class="fact"><strong>334</strong><span>정상 부표 ignore 박스</span></div>
+            <div class="fact"><strong>30m</strong><span>UAV 촬영 고도</span></div>
+          </div>
+          <h3>왜 쓰레기 없는 장면이 필요한가?</h3>
+          <p class="lead" style="font-size:clamp(17px,1.8vw,23px)">
+            쓰레기 이미지만 학습하면 파도, 반사광, 암초, 정상 부표까지 쓰레기로 잡을 수 있다.
+            깨끗한 해상은 모델에게 <span class="coral">“탐지하지 말아야 할 것”</span>을 가르친다.
+          </p>
+          <p class="muted">
+            출처:
+            <a href="https://zenodo.org/records/7755621" target="_blank" rel="noreferrer">Aerial Water Buoys Dataset</a>
+            · 30m.zip Train 일부 · DOI 10.5281/zenodo.7755621 · CC BY 4.0
+          </p>
+          <div class="note">
+            정상 부표는 실제 쓰레기가 아니므로 폐부표 클래스와 충돌할 수 있다.
+            현재는 부표 위치 334개를 <span class="mono">ignore</span> 영역으로 별도 저장했다.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-6" data-slide="06 / 06">
+      <p class="eyebrow">Training plan · transfer learning</p>
+      <h2>예선에서 기반을 만들고<br><span class="accent">본선 데이터로 전이학습</span></h2>
+      <div class="four-col">
+        <article class="role">
+          <span class="number">01 / SHAPE</span>
+          <h3>부유쓰레기 1,200</h3>
+          <p>객체 모양, 11개 클래스, Bbox 탐지를 먼저 학습한다.</p>
+        </article>
+        <article class="role">
+          <span class="number">02 / COAST</span>
+          <h3>해안쓰레기 1,200</h3>
+          <p>사용자 확보 후 모래·자갈·퇴적 환경의 쓰레기를 추가한다.</p>
+        </article>
+        <article class="role">
+          <span class="number">03 / SCALE</span>
+          <h3>해안 배경 274</h3>
+          <p>모래·식생·시설물 등 비쓰레기 해안 배경의 오탐을 줄인다.</p>
+        </article>
+        <article class="role">
+          <span class="number">04 / NEGATIVE</span>
+          <h3>깨끗한 해상 300</h3>
+          <p>파도·반사광·정상 부표에 대한 오탐을 줄인다.</p>
+        </article>
+      </div>
+      <div class="pitch">
+        “예선에서는 공개 데이터 2,974장 규모로 객체 형태·해안 배경·해상 오탐 억제까지
+        미리 학습하고, 본선에서 제공되는 실제 드론 영상은 이 기반 모델에 파인튜닝해
+        적은 데이터로 빠르게 현장 적응하겠습니다.”
+      </div>
+      <dl class="source-list">
+        <div>
+          <dt>현재 확보</dt>
+          <dd>부유쓰레기 1,200 + 깨끗한 해안 274 + 깨끗한 해상 300 = <strong>1,774장</strong></dd>
+        </div>
+        <div>
+          <dt>추가 예정</dt>
+          <dd>AI Hub 해안쓰레기 <strong>1,200장</strong> · 사용자 별도 준비</dd>
+        </div>
+        <div>
+          <dt>분할 원칙</dt>
+          <dd>같은 정사영상·같은 비행의 인접 패치는 학습/검증에 동시에 넣지 않는다.</dd>
+        </div>
+        <div>
+          <dt>출처 표기</dt>
+          <dd>AI Hub/NIA 및 Zenodo DOI·CC BY 4.0을 발표 자료와 결과 문서에 명시한다.</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <nav class="deck-nav" aria-label="슬라이드 이동"></nav>
+
+  <script>
+    (() => {
+      const slides = [...document.querySelectorAll(".slide")];
+      const nav = document.querySelector(".deck-nav");
+      const buttons = slides.map((slide, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.setAttribute("aria-label", `${index + 1}번 슬라이드로 이동`);
+        button.addEventListener("click", () => slide.scrollIntoView({ behavior: "smooth" }));
+        nav.appendChild(button);
+        return button;
+      });
+
+      const setCurrent = (index) => {
+        buttons.forEach((button, i) => button.setAttribute("aria-current", i === index ? "true" : "false"));
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setCurrent(slides.indexOf(visible.target));
+      }, { threshold: [0.45, 0.7] });
+      slides.forEach((slide) => observer.observe(slide));
+      setCurrent(0);
+
+      document.addEventListener("keydown", (event) => {
+        const current = buttons.findIndex((button) => button.getAttribute("aria-current") === "true");
+        const forward = ["ArrowRight", "ArrowDown", "PageDown", " "].includes(event.key);
+        const backward = ["ArrowLeft", "ArrowUp", "PageUp"].includes(event.key);
+        if (!forward && !backward && event.key !== "Home" && event.key !== "End") return;
+        event.preventDefault();
+        const target = event.key === "Home" ? 0
+          : event.key === "End" ? slides.length - 1
+          : Math.max(0, Math.min(slides.length - 1, current + (forward ? 1 : -1)));
+        slides[target].scrollIntoView({ behavior: "smooth" });
+      });
+    })();
+  </script>
+</body>
+</html>

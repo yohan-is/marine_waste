@@ -1,0 +1,12 @@
+data/*
+!data/README.md
+!data/SOURCES.md
+remote_coastal_litter_data/images/
+tmp/
+.claude/
+.ultralytics/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+debug.log

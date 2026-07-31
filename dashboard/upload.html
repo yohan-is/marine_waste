@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F4FAFC">
+<title>해양쓰레기 AI 분석 접수</title>
+<style>
+:root{
+  --ink:#102B3A;--sub:#385466;--mut:#576E7D;--ocean:#0F6E86;--ocean-dark:#0A5265;
+  --signal:#D25B3F;--line:#C8DBE4;--panel:#EAF4F7;--pale:#F4FAFC;--white:#fff;
+}
+*{box-sizing:border-box}
+html{min-height:100%;scroll-behavior:smooth}
+body{margin:0;min-height:100%;font-family:"SUIT","Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif;
+  color:var(--ink);background:linear-gradient(145deg,#fff 0,#F4FAFC 56%,#DDEFF3 100%);font-size:15px;
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:rgba(15,110,134,.16)}
+button,a,input,select{touch-action:manipulation}
+button,input,select{font:inherit}
+a,button,input,select{outline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
+  outline:3px solid #F0A24A;outline-offset:3px}
+.skip{position:fixed;z-index:100;left:16px;top:12px;padding:10px 14px;background:var(--ink);color:#fff;
+  transform:translateY(-160%);transition:transform .16s ease}
+.skip:focus{transform:translateY(0)}
+.page{min-height:100vh;max-width:1160px;margin:auto;padding:
+  max(30px,env(safe-area-inset-top)) max(28px,env(safe-area-inset-right))
+  max(30px,env(safe-area-inset-bottom)) max(28px,env(safe-area-inset-left));display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.brand{font-size:11px;letter-spacing:.18em;font-weight:850;color:var(--ocean);text-transform:uppercase}
+.result-link{min-height:44px;display:inline-flex;align-items:center;font-size:14px;font-weight:800;color:var(--ocean);
+  text-decoration-thickness:1px;text-underline-offset:4px}
+.result-link:hover{color:var(--ocean-dark)}
+.stage{flex:1;display:grid;grid-template-columns:minmax(0,.82fr) minmax(480px,1.18fr);gap:72px;
+  align-items:center;padding:56px 0}
+.hero{min-width:0}
+.signal{width:52px;height:5px;background:linear-gradient(90deg,var(--signal) 0 14px,var(--ocean) 14px 100%);
+  margin:17px 0 20px}
+h1{font-size:clamp(34px,4.2vw,52px);line-height:1.12;letter-spacing:-.045em;margin:0;text-wrap:balance}
+.lede{font-size:15px;line-height:1.75;color:var(--sub);max-width:480px;margin:22px 0 0;text-wrap:pretty}
+.flow{margin-top:32px;border-top:1px solid var(--line)}
+.flow div{display:grid;grid-template-columns:32px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);
+  align-items:baseline}
+.flow b{font-size:11px;color:var(--ocean);letter-spacing:.1em;font-variant-numeric:tabular-nums}
+.flow span{font-size:14px;font-weight:800}.flow em{font-style:normal;font-size:11px;color:var(--mut)}
+.card{background:rgba(255,255,255,.94);border:1px solid var(--line);padding:32px;
+  box-shadow:0 24px 70px rgba(16,43,58,.1);min-width:0}
+.card-title{font-size:22px;font-weight:850;margin:0 0 7px;letter-spacing:-.025em}
+.card-copy{font-size:13px;color:var(--mut);line-height:1.65;margin:0 0 23px}
+.field{display:block;margin-top:17px}
+.field-label{display:block;font-size:13px;font-weight:800;color:var(--sub);margin-bottom:8px}
+.field-hint{font-size:12px;font-weight:600;color:var(--mut)}
+input[type=file],input[type=number],input[type=text],input[type=date],input[type=time],select{
+  width:100%;min-height:44px;border:1px solid var(--line);border-radius:4px;
+  background:#fff;padding:9px 11px;color:var(--ink)}
+input[type=file]{padding:7px}
+input[type=file]::file-selector-button{font:inherit;font-size:13px;font-weight:800;border:0;border-right:1px solid var(--line);
+  background:#fff;color:var(--ocean);padding:5px 14px 5px 3px;margin-right:13px;cursor:pointer}
+input:disabled{background:#EEF4F6;color:#6B7D87;cursor:not-allowed}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.meta-fieldset{border:0;border-top:1px solid var(--line);padding:18px 0 0;margin:22px 0 0}
+.meta-fieldset legend{padding:0 10px 0 0;font-size:13px;font-weight:850;color:var(--ocean)}
+.meta-copy{margin:2px 0 0;font-size:12px;line-height:1.55;color:var(--mut)}
+.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.meta-grid .wide{grid-column:1/-1}
+.file-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:7px;max-height:190px;overflow:auto}
+.file-item{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:11px;
+  padding:8px;background:var(--pale);border:1px solid transparent}
+.file-item:focus-within{border-color:var(--ocean)}
+.thumb{width:48px;height:48px;display:grid;place-items:center;background:var(--panel);color:var(--ocean);font-size:11px;
+  font-weight:850;letter-spacing:.05em;overflow:hidden}
+.thumb img{width:48px;height:48px;object-fit:cover;display:block}
+.file-meta{min-width:0}.file-name{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file-size{font-size:12px;color:var(--mut);margin-top:3px;font-variant-numeric:tabular-nums}
+.remove{min-width:44px;min-height:44px;border:0;background:transparent;color:var(--sub);font-size:13px;font-weight:800;
+  cursor:pointer;border-radius:4px}
+.remove:hover{background:#DCECF1;color:var(--ink)}
+.actions{display:grid;grid-template-columns:1fr auto;gap:9px;margin-top:23px}
+.submit,.cancel{min-height:48px;border-radius:4px;font-size:14px;font-weight:850;cursor:pointer}
+.submit{border:1px solid var(--ocean);background:var(--ocean);color:#fff;padding:0 20px}
+.submit:hover{background:var(--ocean-dark);border-color:var(--ocean-dark)}
+.submit:disabled{opacity:.58;cursor:wait}
+.cancel{border:1px solid var(--line);background:#fff;color:var(--sub);padding:0 16px}
+.cancel:hover{border-color:var(--sub);color:var(--ink)}
+.cancel[hidden]{display:none}
+.spinner{display:none;width:16px;height:16px;margin-right:8px;border:2px solid rgba(255,255,255,.45);
+  border-top-color:#fff;border-radius:50%;vertical-align:-3px;animation:spin .75s linear infinite}
+.busy .spinner{display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.progress{width:100%;height:7px;margin-top:13px;accent-color:var(--ocean)}
+.progress[hidden]{display:none}
+.status{min-height:43px;margin:10px 0 0;padding:11px 13px;background:var(--pale);font-size:13px;color:var(--mut);
+  line-height:1.55;overflow-wrap:anywhere;border-left:3px solid var(--line)}
+.status.busy{color:var(--ocean-dark);font-weight:800;border-left-color:var(--ocean)}
+.status.err{color:#8C2F2F;font-weight:800;background:#FFF5F2;border-left-color:var(--signal)}
+.status.ok{color:#245D46;font-weight:800;border-left-color:#2D8462}
+.foot{padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
+@media(max-width:860px){
+  .page{padding:26px 20px 34px}.stage{grid-template-columns:1fr;gap:38px;padding:45px 0}.hero{max-width:650px}
+}
+@media(max-width:560px){
+  .top{align-items:flex-start}.brand{max-width:170px;line-height:1.45}.result-link{font-size:13px;white-space:nowrap}
+  .stage{padding:36px 0}.row,.meta-grid{grid-template-columns:1fr}.meta-grid .wide{grid-column:auto}.card{padding:22px 18px}
+  .flow em{display:none}.actions{grid-template-columns:1fr}.cancel{grid-row:2}.file-list{max-height:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}.skip,.spinner{transition:none;animation:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<main class="page" id="main">
+  <header class="top">
+    <div class="brand" translate="no">Marine Debris Intelligence</div>
+    <a class="result-link" href="./index.html">분석 결과 보기 →</a>
+  </header>
+  <div class="stage">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="signal" aria-hidden="true"></div>
+      <h1 id="page-title">해양 영상에서<br>수거할 쓰레기를 찾습니다.</h1>
+      <p class="lede">이미지와 영상을 분석해 쓰레기 위치·유형·위험도를 찾고, 수거 우선순위까지 한 화면에 정리합니다.</p>
+      <div class="flow" aria-label="분석 과정">
+        <div><b>01</b><span>파일 선택</span><em>이미지 · 영상</em></div>
+        <div><b>02</b><span>AI 탐지</span><em>위치 · 유형 · 위험도</em></div>
+        <div><b>03</b><span>수거 판단</span><em>우선순위 · 방문 순서</em></div>
+      </div>
+    </section>
+    <form class="card" id="analysis-form" autocomplete="off">
+      <h2 class="card-title">새 분석 시작</h2>
+      <p class="card-copy">최대 20개, 합계 500&nbsp;MB까지 분석합니다. 영상은 파일당 최대 300프레임을 사용합니다.</p>
+      <label class="field" for="media">
+        <span class="field-label">이미지 또는 영상</span>
+        <input id="media" name="media" type="file"
+          accept=".jpg,.jpeg,.png,.webp,.bmp,.mp4,.mov,.avi,.mkv,.webm,.m4v,image/*,video/*" multiple required>
+      </label>
+      <ul class="file-list" id="file-list" aria-label="선택한 파일"></ul>
+      <fieldset class="meta-fieldset">
+        <legend>촬영 정보</legend>
+        <p class="meta-copy">선택한 파일 전체에 적용됩니다. 위도·경도를 비우면 지도에 시연 좌표를 사용합니다.</p>
+        <div class="meta-grid">
+          <label class="field wide" for="site-name">
+            <span class="field-label">현장명 <span class="field-hint">(선택)</span></span>
+            <input id="site-name" name="site_name" type="text" maxlength="100" placeholder="예: 완도 노화읍 조사구역">
+          </label>
+          <label class="field" for="capture-date">
+            <span class="field-label">촬영일</span>
+            <input id="capture-date" name="capture_date" type="date" required>
+          </label>
+          <label class="field" for="capture-time">
+            <span class="field-label">촬영시각 <span class="field-hint">(선택)</span></span>
+            <input id="capture-time" name="capture_time" type="time">
+          </label>
+          <label class="field" for="device">
+            <span class="field-label">촬영 장비</span>
+            <input id="device" name="device" type="text" maxlength="100" value="사용자 업로드" required>
+          </label>
+          <label class="field" for="camera">
+            <span class="field-label">카메라 <span class="field-hint">(선택)</span></span>
+            <input id="camera" name="camera" type="text" maxlength="100" placeholder="예: L1D-20c">
+          </label>
+          <label class="field" for="altitude">
+            <span class="field-label">촬영 고도 <span class="field-hint">(m)</span></span>
+            <input id="altitude" name="altitude" type="number" min="0" max="1000" step="0.1" value="0" required>
+          </label>
+          <label class="field" for="lat">
+            <span class="field-label">위도 <span class="field-hint">(-90~90)</span></span>
+            <input id="lat" name="lat" type="number" inputmode="decimal" min="-90" max="90" step="any" placeholder="34.3111">
+          </label>
+          <label class="field" for="lon">
+            <span class="field-label">경도 <span class="field-hint">(-180~180)</span></span>
+            <input id="lon" name="lon" type="number" inputmode="decimal" min="-180" max="180" step="any" placeholder="126.7551">
+          </label>
+        </div>
+      </fieldset>
+      <div class="row">
+        <label class="field" for="dataset">
+          <span class="field-label">촬영 환경</span>
+          <select id="dataset" name="dataset" autocomplete="off">
+            <option value="coast">해안</option><option value="float">수면</option>
+          </select>
+        </label>
+        <label class="field" for="interval">
+          <span class="field-label">영상 분석 간격 <span class="field-hint">(초)</span></span>
+          <input id="interval" name="interval" type="number" inputmode="decimal" min=".25" max="10" step=".25"
+            value="1" autocomplete="off" required>
+        </label>
+      </div>
+      <input name="confidence" type="hidden" value="25">
+      <div class="actions">
+        <button class="submit" id="submit" type="submit"><span class="spinner" aria-hidden="true"></span><span id="submit-label">파일 분석하기</span></button>
+        <button class="cancel" id="cancel" type="button" hidden>업로드 취소</button>
+      </div>
+      <progress class="progress" id="progress" max="100" hidden aria-label="파일 업로드 진행률"></progress>
+      <p class="status" id="status" role="status" aria-live="polite" tabindex="-1">JPG·PNG·WEBP·BMP / MP4·MOV·AVI·MKV·WEBM·M4V</p>
+    </form>
+  </div>
+  <footer class="foot">지능형 해양쓰레기 관리시스템 · 탐지 모델 시험 운영</footer>
+</main>
+<script>
+const MAX_FILES=20,MAX_BYTES=500*1024*1024;
+const form=document.querySelector('#analysis-form'),media=document.querySelector('#media');
+const interval=document.querySelector('#interval'),submit=document.querySelector('#submit');
+const submitLabel=document.querySelector('#submit-label'),cancel=document.querySelector('#cancel');
+const status=document.querySelector('#status'),fileList=document.querySelector('#file-list');
+const progress=document.querySelector('#progress');
+const captureDate=document.querySelector('#capture-date'),captureTime=document.querySelector('#capture-time');
+let xhr=null,busy=false,navigating=false,previewUrls=[];
+const esc=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const image=file=>file.type.startsWith('image/')||/\.(jpg|jpeg|png|webp|bmp)$/i.test(file.name);
+const supported=file=>/\.(jpg|jpeg|png|webp|bmp|mp4|mov|avi|mkv|webm|m4v)$/i.test(file.name);
+const size=bytes=>new Intl.NumberFormat('ko-KR',{maximumFractionDigits:1}).format(bytes/1024/1024)+' MB';
+const now=new Date(),pad=value=>String(value).padStart(2,'0');
+captureDate.value=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+captureTime.value=`${pad(now.getHours())}:${pad(now.getMinutes())}`;
+function setStatus(message,kind=''){
+  status.className='status'+(kind?' '+kind:'');status.textContent=message;
+}
+function clearPreviewUrls(){previewUrls.forEach(URL.revokeObjectURL);previewUrls=[];}
+function renderFiles(){
+  clearPreviewUrls();
+  const files=[...media.files],videos=files.filter(file=>!image(file)).length;
+  interval.disabled=!videos;
+  fileList.innerHTML=files.map((file,index)=>{
+    const thumb=image(file)?`<img src="${previewUrls[index]=URL.createObjectURL(file)}" width="48" height="48" alt="">`
+      :'<span aria-hidden="true">VIDEO</span>';
+    return `<li class="file-item"><span class="thumb">${thumb}</span><span class="file-meta">
+      <span class="file-name" title="${esc(file.name)}">${esc(file.name)}</span>
+      <span class="file-size">${size(file.size)}</span></span>
+      <button class="remove" type="button" data-remove="${index}" aria-label="${esc(file.name)} 제거">제거</button></li>`;
+  }).join('');
+  if(files.length)setStatus(`${files.length}개 · 이미지 ${files.length-videos}개 · 영상 ${videos}개 · 합계 ${size(files.reduce((sum,file)=>sum+file.size,0))}`);
+}
+function validate(){
+  const files=[...media.files],total=files.reduce((sum,file)=>sum+file.size,0);
+  const lat=form.elements.lat.value.trim(),lon=form.elements.lon.value.trim();
+  if(!files.length)return '분석할 파일을 1개 이상 선택하세요.';
+  if(files.length>MAX_FILES)return `파일은 최대 ${MAX_FILES}개까지 선택할 수 있습니다.`;
+  if(total>MAX_BYTES)return `선택한 파일 합계가 ${size(total)}입니다. 500 MB 이하로 줄이세요.`;
+  const invalid=files.find(file=>!supported(file));
+  if(invalid)return `${invalid.name}은 지원하지 않는 형식입니다. JPG·PNG·WEBP·BMP 또는 MP4·MOV·AVI·MKV·WEBM·M4V를 선택하세요.`;
+  if(Boolean(lat)!==Boolean(lon))return '위도와 경도는 함께 입력하거나 둘 다 비워주세요.';
+  if(lat&&(Number(lat)<-90||Number(lat)>90||Number(lon)<-180||Number(lon)>180))
+    return '위도는 -90~90, 경도는 -180~180 범위로 입력하세요.';
+  return '';
+}
+media.addEventListener('change',()=>{
+  const error=validate();renderFiles();
+  if(error){setStatus(error,'err');media.focus();}
+});
+fileList.addEventListener('click',event=>{
+  const button=event.target.closest('[data-remove]');if(!button||busy)return;
+  const transfer=new DataTransfer();
+  [...media.files].forEach((file,index)=>{if(index!==+button.dataset.remove)transfer.items.add(file);});
+  media.files=transfer.files;renderFiles();
+  if(!media.files.length)setStatus('분석할 이미지 또는 영상을 선택하세요.');
+});
+function finish(){
+  busy=false;submit.disabled=false;submit.classList.remove('busy');submitLabel.textContent='파일 분석하기';
+  cancel.hidden=true;progress.hidden=true;xhr=null;
+}
+form.addEventListener('submit',event=>{
+  event.preventDefault();
+  if(!form.checkValidity()){form.reportValidity();return;}
+  const error=validate();
+  if(error){setStatus(error,'err');media.focus();return;}
+  busy=true;submit.disabled=true;submit.classList.add('busy');submitLabel.textContent='업로드 중…';
+  cancel.hidden=false;progress.hidden=false;progress.value=0;setStatus('파일을 업로드하고 있습니다…','busy');
+  xhr=new XMLHttpRequest();xhr.open('POST','/api/analyze');xhr.responseType='json';
+  xhr.upload.addEventListener('progress',event=>{
+    if(!event.lengthComputable)return;
+    const pct=Math.round(event.loaded/event.total*100);progress.value=pct;
+    if(pct===100){progress.removeAttribute('value');cancel.hidden=true;submitLabel.textContent='AI 분석 중…';
+      setStatus('업로드 완료 · 쓰레기를 탐지하고 우선순위를 계산하고 있습니다…','busy');}
+    else setStatus(`파일 업로드 ${pct}%…`,'busy');
+  });
+  xhr.addEventListener('load',()=>{
+    const result=xhr.response;
+    if(xhr.status<200||xhr.status>=300){
+      const message=result?.error||'분석 요청을 처리하지 못했습니다. 파일 형식과 서버 상태를 확인한 뒤 다시 시도하세요.';
+      finish();setStatus(message,'err');status.focus();return;
+    }
+    sessionStorage.setItem('marine-analysis-result',JSON.stringify(result));
+    setStatus('분석이 완료되었습니다. 결과 화면으로 이동합니다…','ok');
+    navigating=true;busy=false;
+    location.href='./index.html';
+  });
+  xhr.addEventListener('error',()=>{finish();setStatus('서버에 연결하지 못했습니다. 로컬 분석 서버가 실행 중인지 확인한 뒤 다시 시도하세요.','err');status.focus();});
+  xhr.addEventListener('abort',()=>{finish();setStatus('업로드를 취소했습니다. 파일을 다시 선택하거나 분석을 재시작하세요.');status.focus();});
+  xhr.send(new FormData(form));
+});
+cancel.addEventListener('click',()=>xhr?.abort());
+window.addEventListener('beforeunload',event=>{
+  if(navigating||(!busy&&!media.files.length))return;
+  event.preventDefault();event.returnValue='';
+});
+</script>
+</body>
+</html>

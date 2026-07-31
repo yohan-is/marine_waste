@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+<title>지능형 해양쓰레기 관리시스템 · 통합 대시보드</title>
+<link rel="preconnect" href="https://unpkg.com">
+<link rel="preconnect" href="https://tile.openstreetmap.org">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --ink:#102B3A; --mut:#576E7D; --sub:#385466;
+  --accent:#8EC8D5; --accent-deep:#0F6E86; --accent-deep-hover:#0A5265;
+  --signal:#D25B3F; --line:#C8DBE4; --line2:#E4EFF3;
+  --panel:#EAF4F7; --track:#D7E8ED;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#fff;color:var(--ink);
+  font-family:"SUIT","Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:rgba(15,110,134,.16);font-size:14px}
+a,button,input,select,summary{touch-action:manipulation}
+a,button,input,select,summary{outline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid #F0A24A;outline-offset:3px}
+.skip{position:fixed;z-index:2000;left:16px;top:12px;padding:10px 14px;background:var(--ink);color:#fff;
+  transform:translateY(-160%);transition:transform .16s ease}
+.skip:focus{transform:translateY(0)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);
+  white-space:nowrap;border:0}
+.wrap{max-width:1220px;margin:0 auto;padding:
+  max(40px,env(safe-area-inset-top)) max(46px,env(safe-area-inset-right))
+  max(64px,env(safe-area-inset-bottom)) max(46px,env(safe-area-inset-left))}
+.eyebrow{font-size:11px;letter-spacing:.18em;font-weight:850;color:var(--accent-deep);text-transform:uppercase}
+h1{font-size:34px;line-height:1.25;font-weight:850;margin:15px 0 0;letter-spacing:-.035em;text-wrap:balance;scroll-margin-top:24px}
+.lede{font-size:14px;color:var(--sub);line-height:1.75;max-width:860px;margin:14px 0 0;text-wrap:pretty}
+.rule{border:0;border-top:1px solid var(--line);margin:26px 0}
+
+.result-nav{margin-top:23px;padding:11px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:16px}
+.result-nav a{min-height:44px;display:inline-flex;align-items:center;font-size:13px;font-weight:800;color:var(--accent-deep);
+  text-decoration-thickness:1px;text-underline-offset:4px}
+.result-nav a:hover{text-decoration:underline}
+.result-status{font-size:12px;color:var(--mut);text-align:right;overflow-wrap:anywhere}
+.result-empty{display:none;margin:24px 0;padding:28px;border:1px solid var(--line);background:var(--panel)}
+.result-empty b{display:block;font-size:19px;margin-bottom:8px}
+.result-empty span{font-size:13px;color:var(--sub);line-height:1.7}
+.result-empty a{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;color:#fff;background:var(--accent-deep);
+  padding:0 15px;text-decoration:none;font-weight:800;border-radius:3px}
+.no-analysis #kpis{display:none}
+.no-analysis .result-empty{display:block}
+.upload-result{margin:24px 0;padding:22px;border:1px solid var(--line);border-top:4px solid var(--accent-deep);background:#fff}
+.upload-result[hidden]{display:none}
+.upload-result-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:18px}
+.upload-result h2{font-size:22px;margin:0}.upload-result-summary{font-size:13px;color:var(--sub);margin:7px 0 0}
+.analysis-files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.analysis-file{border:1px solid var(--line);padding:13px;min-width:0}
+.analysis-file b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.analysis-file span{display:block;color:var(--mut);font-size:12px;margin-top:5px}
+.preview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.preview{margin:0;min-width:0}.preview-media{position:relative;overflow:hidden;background:var(--panel);aspect-ratio:3/2}
+.preview img{width:100%;height:100%;display:block;object-fit:contain}
+.box{position:absolute;border:2px solid #F0A24A;box-shadow:0 0 0 1px rgba(16,43,58,.45) inset}
+.box span{position:absolute;left:-2px;top:-2px;max-width:190px;padding:3px 5px;background:#102B3A;color:#fff;
+  font-size:10px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.preview figcaption{font-size:11px;color:var(--mut);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reference-head{margin:34px 0 18px;padding:18px 20px;background:var(--panel);border-left:4px solid var(--signal)}
+.reference-head h2{font-size:19px;margin:0}.reference-head p{font-size:13px;color:var(--sub);line-height:1.65;margin:7px 0 0}
+.weight-total{font-size:12px;font-weight:800;color:var(--accent-deep);margin-left:auto}
+.weight-total.warn{color:#8C2F2F}
+
+/* 데이터 제약 배너 */
+.limits{border:1px solid var(--line);border-left:2px solid var(--accent-deep);margin-top:24px}
+.limits summary{list-style:none;cursor:pointer;padding:13px 18px;display:flex;align-items:center;gap:12px;
+  min-height:44px;font-size:13px;font-weight:800}
+.limits summary::-webkit-details-marker{display:none}
+.limits summary .k{font-size:11px;letter-spacing:.08em;color:var(--accent-deep)}
+.limits summary .arw{margin-left:auto;color:var(--mut);font-weight:700;font-size:12px}
+.limits[open] summary .arw::after{content:'닫기 —'} .limits:not([open]) summary .arw::after{content:'펼치기 +'}
+.lbody{padding:0 18px 16px;border-top:1px solid var(--line2)}
+.lrow{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:11px 0;border-bottom:1px solid var(--line2);font-size:13px;line-height:1.7}
+.lrow:last-child{border-bottom:0}
+.lrow b{font-weight:800;color:var(--accent-deep);font-size:12px;letter-spacing:.02em}
+.lrow span{color:var(--sub)}
+
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kpi{padding:17px 18px;border-left:1px solid var(--line2)}
+.kpi:first-child{border-left:0;padding-left:0}
+.kpi .lab{font-size:11px;letter-spacing:.06em;color:var(--mut);font-weight:750}
+.kpi .val{font-size:24px;font-weight:850;margin-top:9px;letter-spacing:-.025em;white-space:nowrap}
+.kpi .val u{text-decoration:none;font-size:13px;font-weight:700;color:var(--mut);margin-left:2px}
+.kpi .sub{font-size:11px;color:var(--mut);margin-top:6px;font-weight:650}
+.kpi .sub em{font-style:normal;color:var(--accent-deep);font-weight:800}
+
+/* tabs */
+.tabs{display:flex;gap:7px;margin:22px 0 0;flex-wrap:wrap}
+.tab{min-height:44px;font-size:13px;font-weight:750;padding:9px 14px;border:1px solid var(--line);background:#fff;
+  color:var(--mut);cursor:pointer;border-radius:3px;transition:color .12s ease,background-color .12s ease,border-color .12s ease}
+.tab:hover{border-color:#BBCBD9;color:var(--ink)}
+.tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+
+.snum{font-size:11px;letter-spacing:.16em;font-weight:850;color:var(--accent-deep)}
+h2{font-size:27px;font-weight:850;margin:11px 0 0;letter-spacing:-.03em;text-wrap:balance;scroll-margin-top:24px}
+.sdesc{font-size:13px;color:var(--mut);margin:9px 0 0;line-height:1.7;text-wrap:pretty}
+.grid{display:grid;gap:30px}
+.g3{grid-template-columns:1fr 1fr .82fr}
+.g2{grid-template-columns:1fr 1fr}
+.g21{grid-template-columns:1.35fr 1fr}
+.g12{grid-template-columns:1.25fr 1fr}
+.ctitle{font-size:13px;font-weight:850;margin:0 0 14px;padding-bottom:9px;border-bottom:1px solid var(--ink);
+  display:flex;align-items:center;gap:10px}
+.ctitle .sfx{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--mut)}
+.cnote{font-size:12px;color:var(--mut);margin-top:11px;line-height:1.7}
+
+/* 출처 배지 */
+.src{display:inline-block;font-size:10px;font-weight:850;letter-spacing:.04em;padding:3px 7px;border-radius:2px}
+.src.off{background:var(--ink);color:#fff}
+.src.smp{background:#E1ECF4;color:#5A6C7C}
+.src.demo{background:var(--accent-deep);color:#fff}
+
+/* bars */
+.bar{display:grid;grid-template-columns:112px 1fr 48px 56px;align-items:center;gap:9px;margin:0 0 10px;font-size:12px}
+.bar.nodev{grid-template-columns:112px 1fr 46px}
+.bar .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .tk{height:7px;background:var(--track);position:relative}
+.bar .fl{height:7px;background:var(--accent-deep);position:absolute;left:0;top:0}
+.bar .sm{height:3px;background:#9FB4C4;position:absolute;left:0;top:9px}
+.bar .pc{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;font-size:12px}
+.bar .dv{text-align:right;font-size:11px;font-variant-numeric:tabular-nums;color:var(--mut)}
+.bar .dv.warn{color:var(--accent-deep);font-weight:700}
+.bar.alt .fl{background:var(--ink)}
+
+.panel{background:var(--panel);padding:20px 22px}
+.panel .ptitle{font-size:12px;font-weight:850;letter-spacing:.08em;color:var(--accent-deep);margin:0 0 15px}
+.prow{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;padding:7px 0;border-bottom:1px solid #D6E7EC}
+.prow:last-of-type{border-bottom:0}
+.prow b{font-weight:800;font-variant-numeric:tabular-nums}
+.pfoot{margin-top:14px;padding-top:13px;border-top:1px solid var(--line);font-size:12px;color:var(--sub);line-height:1.8}
+
+.vbars{display:flex;align-items:flex-end;gap:8px;height:130px;padding-top:6px}
+.vb{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.vb .col{width:100%;background:var(--accent-deep);min-height:2px}
+.vb .cv{font-size:11px;font-weight:700;margin-bottom:5px}
+.vlabs{display:flex;gap:8px;margin-top:8px}
+.vlabs span{flex:1;text-align:center;font-size:11px;color:var(--mut)}
+
+.stack{display:flex;height:14px;width:100%;overflow:hidden}
+.stack i{display:block;height:100%}
+.legend div{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:7px}
+.legend b{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.sw{width:9px;height:9px;display:inline-block}
+
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{font-size:11px;letter-spacing:.03em;color:var(--mut);font-weight:750;text-align:left;
+  padding:0 10px 10px 0;border-bottom:1px solid var(--ink);white-space:nowrap}
+th.s{user-select:none} th.s:hover{color:var(--ink)}
+.sort-btn{min-height:44px;border:0;background:transparent;color:inherit;font:inherit;font-weight:inherit;padding:0 4px;
+  cursor:pointer;text-align:inherit}
+.sort-btn::after{content:' ↕';color:var(--mut)}
+th[aria-sort=ascending] .sort-btn::after{content:' ↑';color:var(--accent-deep)}
+th[aria-sort=descending] .sort-btn::after{content:' ↓';color:var(--accent-deep)}
+th.num,td.num{text-align:right;padding-right:14px;font-variant-numeric:tabular-nums}
+td{padding:11px 10px 11px 0;border-bottom:1px solid var(--line2);vertical-align:middle}
+tbody tr:hover{background:#F3F9FD}
+tbody tr.sel{background:#E8F2FB}
+.table-scroll{width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+.table-scroll table{min-width:680px}
+.row-btn{border:0;background:transparent;color:inherit;font:inherit;padding:4px;text-align:left;cursor:pointer}
+.row-btn:hover{text-decoration:underline;text-underline-offset:3px}
+.hot{color:var(--accent-deep);font-weight:800}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 7px;border:1px solid var(--line);color:var(--mut);border-radius:2px;white-space:nowrap}
+.tag.y{border-color:var(--accent-deep);color:var(--accent-deep)}
+.tag.hi{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
+.tag.mi{border-color:#B7C7D3;color:#5A6C7C}
+.mini{width:60px;height:5px;background:var(--track);display:inline-block;position:relative;vertical-align:middle}
+.mini i{position:absolute;left:0;top:0;height:5px;background:var(--accent-deep);display:block}
+
+.ctrls{display:flex;gap:24px;align-items:flex-end;flex-wrap:wrap;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ctrl{min-width:128px}
+.ctrl label{display:block;font-size:12px;letter-spacing:.03em;color:var(--mut);font-weight:750;margin-bottom:7px}
+.ctrl label span{color:var(--accent-deep);font-weight:800;margin-left:5px}
+input[type=range]{width:128px;accent-color:var(--accent);min-height:44px}
+input[type=checkbox]{accent-color:var(--accent-deep);width:20px;height:20px}
+.check-hit{width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
+select,input[type=text]{min-height:44px;font-family:inherit;font-size:13px;padding:7px 9px;border:1px solid var(--line);
+  background:#fff;color:var(--ink);border-radius:3px}
+.btn{min-height:44px;font-family:inherit;font-size:12px;font-weight:750;padding:8px 14px;border:1px solid var(--ink);
+  background:#fff;color:var(--ink);cursor:pointer;border-radius:3px}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.pri{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
+.btn.pri:hover{background:var(--accent-deep-hover);border-color:var(--accent-deep-hover)}
+.btn.sm{padding:7px 11px;font-size:12px}
+.btn.on{background:var(--ink);color:#fff}
+
+/* map */
+.mapwrap{position:relative;border:1px solid var(--line)}
+#lmap{height:540px;width:100%;background:#E7F0F8}
+#svgmap{display:none} #svgmap svg{display:block;width:100%;height:auto;background:#F8FBFE}
+.mbadge{position:absolute;z-index:500;top:10px;right:10px;background:var(--accent-deep);color:#fff;
+  font-size:11px;font-weight:850;letter-spacing:.06em;padding:6px 9px;border-radius:2px}
+.mtools{position:absolute;z-index:500;bottom:10px;left:10px;display:flex;gap:6px}
+.mtools .btn{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.file-trigger:focus-within{outline:3px solid #F0A24A;outline-offset:3px}
+.leaflet-popup-content{margin:11px 13px;font-family:inherit;font-size:12px;line-height:1.7}
+.leaflet-popup-content b{font-weight:800}
+.leaflet-container{font-family:inherit}
+.site{cursor:pointer}
+.site:focus-visible circle{stroke:#F0A24A;stroke-width:3px}
+.dot-lab{font-size:9px;fill:#385466;font-weight:700}
+
+.detail{border-top:1px solid var(--ink);padding-top:16px}
+.dhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.dhead .id{font-size:11px;font-weight:850;letter-spacing:.1em;color:var(--accent-deep)}
+.dhead .rg{font-size:18px;font-weight:850;letter-spacing:-.02em}
+.dmeta{font-size:12px;color:var(--mut);margin-top:7px;line-height:1.8}
+.dstats{display:grid;grid-template-columns:repeat(4,1fr);margin:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dstats>div{padding:12px;border-left:1px solid var(--line2)}
+.dstats>div:first-child{border-left:0;padding-left:0}
+.dstats .l{font-size:11px;letter-spacing:.03em;color:var(--mut);font-weight:750}
+.dstats .v{font-size:17px;font-weight:800;margin-top:6px;font-variant-numeric:tabular-nums}
+.rstep{display:grid;grid-template-columns:24px 1fr auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line2);align-items:baseline;font-size:12px}
+.rstep .n{font-weight:850;color:var(--accent-deep);font-size:11px}
+.rstep .km{color:var(--mut);font-size:11px;font-variant-numeric:tabular-nums}
+
+.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:46px;padding-top:14px;
+  border-top:1px solid var(--line);font-size:11px;color:var(--mut)}
+.view{display:none} .view.on{display:block}
+.mt26{margin-top:26px}.mt34{margin-top:34px}.mb26{margin-bottom:26px}
+.disc{font-size:12px;color:var(--mut);line-height:1.75;background:var(--panel);padding:13px 15px;border-left:3px solid var(--accent-deep)}
+@media(max-width:980px){
+  .wrap{padding:26px 20px 44px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .kpi{border-left:0;padding-left:0}
+  .g3,.g2,.g21,.g12{grid-template-columns:1fr}
+  h1{font-size:28px}h2{font-size:23px}
+  .lrow{grid-template-columns:1fr;gap:4px}
+  .analysis-files{grid-template-columns:1fr}.preview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  .wrap{padding:24px 16px 38px}.result-nav{align-items:flex-start;flex-direction:column;gap:4px}
+  .result-status{text-align:left}.kpis{grid-template-columns:1fr}.kpi{border-bottom:1px solid var(--line2)}
+  .tabs{display:grid;grid-template-columns:1fr}.tab{width:100%;text-align:left}
+  .upload-result{padding:17px}.upload-result-head{display:block}.preview-grid{grid-template-columns:1fr}
+  #lmap{height:420px}.mtools{position:static;padding:10px;display:grid;grid-template-columns:1fr 1fr}
+  .mtools .file-trigger{grid-column:1/-1}.mapwrap{overflow:hidden}.mbadge{top:8px;right:8px}
+  .dstats{grid-template-columns:repeat(2,1fr)}.dstats>div:nth-child(3){border-left:0}
+  .ctitle{align-items:flex-start;flex-wrap:wrap}.ctitle .sfx{margin-left:0;width:100%}
+  .bar{grid-template-columns:92px 1fr 44px}.bar .dv{grid-column:2/-1;text-align:left}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}.skip,.tab{transition:none}
+}
+</style>
+</head>
+<body class="no-analysis">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<main class="wrap" id="main">
+
+  <div class="eyebrow" translate="no">Marine Debris Intelligence</div>
+  <h1>드론·항공영상 활용 AI<br>해양쓰레기·자원순환 연계 분석</h1>
+  <p class="lede">AI Hub 해안 오염물질 데이터를 판독해 쓰레기를 자동 탐지·정량화하고, 재질 기반 재활용 가능성으로 유형을
+  분류하여 권역별 수거 우선순위와 동선을 산출합니다. 모든 지표에 <span class="src off">전체</span>
+  <span class="src smp">표본</span> <span class="src demo">시연</span> 출처를 표기합니다.</p>
+
+  <div class="result-nav">
+    <a href="./upload.html">← 새 파일 분석</a>
+    <span class="result-status" id="analysis-result" role="status" aria-live="polite">최근 분석 결과를 확인하세요.</span>
+  </div>
+
+  <section class="upload-result" id="upload-result" aria-labelledby="upload-result-title" hidden></section>
+
+  <div class="result-empty" id="result-empty"><b>아직 분석한 파일이 없습니다.</b>
+    <span>이미지나 영상을 올리면 파일별 탐지 결과와 수거 판단 지표를 이곳에 표시합니다.</span>
+    <a href="./upload.html">파일 분석하기</a></div>
+
+  <div class="kpis" id="kpis" style="margin-top:24px" aria-label="최근 분석 핵심 지표"></div>
+
+  <section class="reference-head" id="reference-head" aria-labelledby="reference-title">
+    <h2 id="reference-title">공식·표본 참고 분석</h2>
+    <p>아래 차트는 이번 업로드 파일이 아니라 AI Hub 공식 구축 통계와 보유 표본을 비교한 참고 자료입니다. 각 지표의 <b>전체·표본·시연</b> 배지를 확인하세요.</p>
+  </section>
+
+  <details class="limits">
+    <summary><span class="k">데이터 한계</span>
+      <span>이 대시보드가 근거로 삼은 데이터의 한계</span><span class="arw"></span></summary>
+    <div class="lbody" id="limits"></div>
+  </details>
+
+  <div class="tabs" id="tabs" role="tablist" aria-label="참고 분석 보기">
+    <button class="tab on" id="tab-v0" type="button" role="tab" aria-selected="true" aria-controls="v0" data-v="v0">참고 데이터 현황</button>
+    <button class="tab" id="tab-v1" type="button" role="tab" aria-selected="false" aria-controls="v1" tabindex="-1" data-v="v1">탐지 상세</button>
+    <button class="tab" id="tab-v2" type="button" role="tab" aria-selected="false" aria-controls="v2" tabindex="-1" data-v="v2">재활용 분류</button>
+    <button class="tab" id="tab-v3" type="button" role="tab" aria-selected="false" aria-controls="v3" tabindex="-1" data-v="v3">수거 계획</button>
+  </div>
+  <hr class="rule" id="analysis-rule">
+
+  <!-- 통합 현황 -->
+  <section class="view on" id="v0" role="tabpanel" aria-labelledby="tab-v0">
+    <div class="snum">O V E R V I E W</div>
+    <h2>분석 데이터 통합 현황</h2>
+    <p class="sdesc" id="ov-desc"></p>
+    <hr class="rule">
+    <div class="grid g21 mb26">
+      <div>
+        <div class="ctitle">클래스별 탐지 객체 분포 <span class="src off">전체</span>
+          <span class="sfx">막대=전체 · 얇은선=표본</span></div>
+        <div id="ov-cls"></div>
+        <p class="cnote" id="ov-cls-n"></p>
+      </div>
+      <div>
+        <div class="ctitle">표본 촬영 시기 <span class="src smp">표본</span></div>
+        <div class="vbars" id="ov-mon"></div><div class="vlabs" id="ov-monl"></div>
+        <div class="ctitle" style="margin-top:28px">이미지당 탐지 객체 수 <span class="src smp">표본</span></div>
+        <div class="vbars" id="ov-hist"></div><div class="vlabs" id="ov-histl"></div>
+      </div>
+    </div>
+    <hr class="rule">
+    <div class="grid g3">
+      <div><div class="ctitle">쓰레기 기인 <span class="src smp">표본</span></div><div id="ov-org"></div></div>
+      <div><div class="ctitle">촬영 배경 유형 <span class="src smp">표본</span></div><div id="ov-gt"></div></div>
+      <div class="panel"><div class="ptitle">촬영 조건 · 표본</div><div id="ov-alt"></div>
+        <div class="pfoot" id="ov-dev"></div></div>
+    </div>
+  </section>
+
+  <!-- 01 -->
+  <section class="view" id="v1" role="tabpanel" aria-labelledby="tab-v1" hidden>
+    <div class="snum">0 1</div>
+    <h2>해양쓰레기 자동 탐지 및 정량화</h2>
+    <p class="sdesc" id="s1-desc"></p>
+    <hr class="rule">
+    <div class="grid g3 mb26">
+      <div>
+        <div class="ctitle">해안쓰레기 (Bbox) 상위 클래스 <span class="src off">전체</span></div>
+        <div id="s1-coast"></div><div class="cnote" id="s1-coast-t"></div>
+      </div>
+      <div>
+        <div class="ctitle">부유쓰레기 (Bbox) 상위 클래스 <span class="src off">전체</span></div>
+        <div id="s1-float"></div><div class="cnote" id="s1-float-t"></div>
+      </div>
+      <div class="panel">
+        <div class="ptitle">자원순환 지표 · 전체</div>
+        <div id="s1-recy"></div><div class="pfoot" id="s1-foot"></div>
+      </div>
+    </div>
+    <hr class="rule">
+    <div class="ctitle">클래스별 정량화 상세 <span class="sfx">열 제목 버튼으로 정렬</span></div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="클래스별 정량화 상세 표">
+    <table id="t-cls"><thead><tr>
+      <th class="s" aria-sort="none"><button class="sort-btn" type="button" data-k="ko">클래스</button></th>
+      <th class="s num" aria-sort="descending"><button class="sort-btn" type="button" data-k="off_n">전체 객체 수</button></th>
+      <th class="s num" aria-sort="none"><button class="sort-btn" type="button" data-k="off_pct">구성비</button></th>
+      <th class="num">분포</th>
+      <th class="s num" aria-sort="none"><button class="sort-btn" type="button" data-k="n">표본 객체</button></th>
+      <th class="s num" aria-sort="none"><button class="sort-btn" type="button" data-k="dev_coast">표본 편차</button></th>
+      <th class="s" aria-sort="none"><button class="sort-btn" type="button" data-k="recy">자원순환</button></th>
+      <th class="s" aria-sort="none"><button class="sort-btn" type="button" data-k="haz">위험도</button></th>
+    </tr></thead><tbody></tbody></table></div>
+    <p class="cnote" id="s1-note"></p>
+  </section>
+
+  <!-- 02 -->
+  <section class="view" id="v2" role="tabpanel" aria-labelledby="tab-v2" hidden>
+    <div class="snum">0 2</div>
+    <h2>재활용 가능성 기반 유형 분류</h2>
+    <p class="sdesc" id="s2-desc"></p>
+    <hr class="rule">
+    <div class="grid g21 mb26">
+      <div>
+        <div class="ctitle">재질 계열별 발생량과 처리 경로 <span class="src off">전체</span></div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="재질별 발생량과 처리 경로 표">
+        <table id="t-mat"><thead><tr>
+          <th>유형</th><th class="num">탐지 객체</th><th class="num">구성비</th>
+          <th class="num">재활용 전환</th><th>처리 경로</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div>
+        <div class="ctitle">자원순환 시나리오 <span class="src off">전체</span></div>
+        <p class="cnote" style="margin:0 0 16px">탐지 결과를 재질 기준 3단계로 분기해 처리 경로별 물량을 추정합니다.</p>
+        <div class="stack" id="s2-stack"></div>
+        <div class="legend" id="s2-leg" style="display:flex;flex-direction:column;gap:11px;margin-top:14px"></div>
+      </div>
+    </div>
+    <hr class="rule">
+    <div class="grid g2">
+      <div>
+        <div class="ctitle">위험도 × 자원순환 매트릭스 <span class="src off">전체</span></div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="위험도와 자원순환 매트릭스 표">
+        <table id="t-mtx"><thead><tr><th>위험도</th><th class="num">자원순환 가능 (Y)</th>
+          <th class="num">전문처리 (N)</th><th class="num">합계</th></tr></thead><tbody></tbody></table></div>
+        <p class="cnote">위험도 높음(유리·금속·폐그물·밧줄) 객체는 수거 시 안전장비와 전용 적재가 필요하며 우선순위 점수에 30% 가중됩니다.</p>
+      </div>
+      <div>
+        <div class="ctitle">클래스별 재활용 판정 근거 <span class="src off">전체</span></div>
+        <div id="s2-cls"></div>
+      </div>
+    </div>
+    <p class="cnote mt26">※ 자원순환 판정은 확정이 아니라 재질 기반 선별 안내입니다. 오염도·내용물·파손 상태는 현장 확인이 필요합니다. (PRD 8.4)</p>
+  </section>
+
+  <!-- 03 -->
+  <section class="view" id="v3" role="tabpanel" aria-labelledby="tab-v3" hidden>
+    <div class="snum">0 3</div>
+    <h2>수거 최적화 통합 대시보드</h2>
+    <p class="sdesc">퇴적 밀도·위험도·자원순환성·최신성을 결합한 우선순위 점수로 수거 일정과 방문 동선을 배분합니다.</p>
+
+    <div class="disc mt26" id="coord-disc"></div>
+
+    <div class="ctrls mt26">
+      <div class="ctrl"><label for="w1">오염도 <span id="w1v">35%</span></label><input name="pollution_weight" type="range" id="w1" min="0" max="60" value="35"></div>
+      <div class="ctrl"><label for="w2">위험도 <span id="w2v">30%</span></label><input name="hazard_weight" type="range" id="w2" min="0" max="60" value="30"></div>
+      <div class="ctrl"><label for="w3">자원순환성 <span id="w3v">20%</span></label><input name="recycle_weight" type="range" id="w3" min="0" max="60" value="20"></div>
+      <div class="ctrl"><label for="w4">최신성 <span id="w4v">15%</span></label><input name="freshness_weight" type="range" id="w4" min="0" max="60" value="15"></div>
+      <div class="ctrl" style="min-width:auto"><label for="topn">표시 권역</label>
+        <select id="topn" name="site_count"><option value="12">상위 12</option><option value="20">상위 20</option>
+        <option value="40">상위 40</option><option value="999" id="topn-all">전체</option></select></div>
+      <div class="ctrl" style="min-width:auto"><label for="fgt">배경 필터</label><select id="fgt" name="background_filter"></select></div>
+      <button class="btn" type="button" id="btn-reset">가중치 초기화</button>
+      <span class="weight-total" id="weight-total" role="status" aria-live="polite">합계 100%</span>
+    </div>
+
+    <div class="grid g12 mt34">
+      <div>
+        <div class="ctitle">전남 연안 권역 지도 <span id="mapsrc" class="src demo">시연 좌표</span>
+          <span class="sfx" id="mapstat"></span></div>
+        <div class="mapwrap">
+          <div id="lmap"></div>
+          <div id="svgmap"><svg id="map" viewBox="0 0 420 470" xmlns="http://www.w3.org/2000/svg"></svg></div>
+          <div class="mbadge" id="mbadge">DEMO COORDINATES</div>
+          <div class="mtools">
+            <button class="btn sm" type="button" id="btn-fit">전체 보기</button>
+            <button class="btn sm" type="button" id="btn-mode" aria-pressed="false">좌표 그리드</button>
+            <label class="btn sm file-trigger" for="csvin" style="cursor:pointer">실좌표 CSV 적용
+              <input class="sr-only" type="file" id="csvin" name="coordinates_csv" accept=".csv,text/csv"></label>
+          </div>
+        </div>
+        <p class="cnote">원 크기 = 퇴적 밀도(이미지당 객체 수) · 색 농도 = 우선순위 점수. 마커를 클릭하면 상세가 표시됩니다.
+        밀도·면적비·클래스 구성은 실제 라벨 집계값이며, 위치만 시연용입니다.</p>
+        <p class="cnote" id="coord-status" role="status" aria-live="polite"></p>
+      </div>
+      <div>
+        <div class="ctitle">수거 우선순위 <span class="src smp">표본</span></div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="수거 우선순위 표">
+        <table id="t-site"><thead><tr>
+          <th style="width:24px"></th><th class="num" style="width:30px">#</th><th>권역</th>
+          <th class="s num" aria-sort="none"><button class="sort-btn" type="button" data-k="dens">밀도</button></th>
+          <th class="s num" aria-sort="none"><button class="sort-btn" type="button" data-k="recy_pct">자원순환</button></th>
+          <th class="s num" aria-sort="none"><button class="sort-btn" type="button" data-k="dens_pred">예측밀집도</button></th>
+          <th class="s num" aria-sort="descending"><button class="sort-btn" type="button" data-k="score">우선순위</button></th>
+          <th class="num">시점</th></tr></thead><tbody></tbody></table></div>
+        <p class="cnote" id="wx-note"></p>
+      </div>
+    </div>
+
+    <div class="grid g21 mt34">
+      <div class="detail" id="detail" tabindex="-1"></div>
+      <div class="detail">
+        <div class="dhead"><span class="id">R O U T E</span><span class="rg">권장 방문 순서</span></div>
+        <p class="dmeta">체크한 권역을 출발지 기준 최근접 순서로 배치합니다. 직선거리(Haversine) 추정치이며,
+        좌표가 시연용인 동안 거리 값도 시연용입니다.</p>
+        <div style="display:flex;gap:8px;align-items:center;margin:14px 0;flex-wrap:wrap">
+          <label class="sr-only" for="depot">수거 출발지</label><select id="depot" name="depot"></select>
+          <button class="btn" type="button" id="btn-top5">상위 5개 선택</button>
+          <button class="btn pri" type="button" id="btn-csv">CSV 내보내기</button>
+        </div>
+        <div id="route" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">
+    <span>지능형 해양쓰레기 관리시스템 · LX 한국국토정보공사 광주전남지역본부 공모사업</span>
+    <span id="foot-src"></span>
+  </div>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const D = __DATA__;
+const OF = D.official, CV = D.coverage, WX = D.meta.weather_pred;
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const numberFormat=new Intl.NumberFormat('ko-KR');
+const decimalFormat=new Intl.NumberFormat('ko-KR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const dateFormat=new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'short',day:'numeric'});
+const nf=n=>numberFormat.format(n), n1=n=>decimalFormat.format(n);
+const df=value=>{const date=new Date(`${value}T00:00:00`);return Number.isNaN(date.valueOf())?value:dateFormat.format(date);};
+const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+let latest=null;
+try{latest=JSON.parse(sessionStorage.getItem('marine-analysis-result'));}catch(error){sessionStorage.removeItem('marine-analysis-result');}
+if(latest){
+  const details=latest.details||[],previews=details.flatMap(detail=>detail.previews||[]);
+  $('#analysis-result').textContent=`분석 완료 · 파일 ${nf(latest.files)}개 · ${nf(latest.detections)}건 탐지`;
+  $('#upload-result').hidden=false;
+  $('#upload-result').innerHTML=`<div class="upload-result-head"><div>
+    <h2 id="upload-result-title">이번 업로드 결과</h2>
+    <p class="upload-result-summary">${nf(latest.frames)}장 분석 · 쓰레기 ${nf(latest.detections)}건 탐지</p></div>
+    <span class="src off">모델 결과</span></div>
+    <div class="analysis-files">${details.map(detail=>`<div class="analysis-file">
+      <b title="${esc(detail.file)}">${esc(detail.file)}</b>
+      <span>${detail.kind==='video'?'영상':'이미지'} · ${nf(detail.frames)}장 분석 · ${nf(detail.detections)}건 탐지</span></div>`).join('')}</div>
+    ${previews.length?`<div class="preview-grid">${previews.map(preview=>`<figure class="preview">
+      <div class="preview-media"><img src="${esc(preview.src)}" width="${preview.width}" height="${preview.height}" loading="lazy"
+        alt="${esc(preview.file)} 탐지 결과, ${preview.detections.length?preview.detections.map(detection=>esc(detection.label)).join(', '):'탐지 없음'}">
+        ${preview.detections.map(detection=>`<span class="box" aria-hidden="true" style="left:${detection.x}%;top:${detection.y}%;width:${detection.w}%;height:${detection.h}%">
+          <span>${esc(detection.label)} ${n1(detection.confidence)}%</span></span>`).join('')}</div>
+      <figcaption>${esc(preview.file)} · ${nf(preview.frame)}번째 분석 장면</figcaption></figure>`).join('')}</div>`:''}`;
+}
+const bars=(rows,{max,alt,fmt,dev}={})=>{
+  const m=max??Math.max(...rows.map(r=>r.v));
+  return rows.map(r=>`<div class="bar${alt?' alt':''}${dev?'':' nodev'}"><span class="nm">${r.k}</span>
+    <span class="tk"><i class="fl" style="width:${(r.v/m*100).toFixed(1)}%"></i>
+    ${r.s!=null?`<i class="sm" style="width:${(r.s/m*100).toFixed(1)}%"></i>`:''}</span>
+    <span class="pc">${fmt?fmt(r.v):r.v}</span>
+    ${dev?`<span class="dv ${Math.abs(r.d)>=2?'warn':''}">${r.d>0?'+':''}${r.d}%p</span>`:''}</div>`).join('');
+};
+const vbars=(h,l,rows,fmt)=>{const m=Math.max(...rows.map(r=>r.v));
+  $(h).innerHTML=rows.map(r=>`<div class="vb"><span class="cv">${fmt?fmt(r.v):nf(r.v)}</span>
+    <span class="col" style="height:${(r.v/m*88).toFixed(1)}%"></span></div>`).join('');
+  $(l).innerHTML=rows.map(r=>`<span>${r.k}</span>`).join('');};
+
+function activateTab(button,sync=true){
+  $$('#tabs .tab').forEach(tab=>{
+    const active=tab===button;tab.classList.toggle('on',active);tab.setAttribute('aria-selected',active);
+    tab.tabIndex=active?0:-1;
+  });
+  $$('.view').forEach(view=>{const active=view.id===button.dataset.v;view.classList.toggle('on',active);view.hidden=!active;});
+  if(sync){const url=new URL(location.href);url.searchParams.set('view',button.dataset.v);history.replaceState(null,'',url);
+    if(button.dataset.v==='v3')setTimeout(()=>{if(LM){LM.invalidateSize();fitAll();}},60);}
+}
+const tabButtons=$$('#tabs .tab');
+tabButtons.forEach((button,index)=>{
+  button.addEventListener('click',()=>activateTab(button));
+  button.addEventListener('keydown',event=>{
+    const keys={ArrowRight:1,ArrowLeft:-1};if(!(event.key in keys)&&!['Home','End'].includes(event.key))return;
+    event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?tabButtons.length-1:
+      (index+keys[event.key]+tabButtons.length)%tabButtons.length;
+    activateTab(tabButtons[next]);tabButtons[next].focus();
+  });
+});
+const pageParams=new URL(location.href).searchParams;
+const initialView=pageParams.get('view');
+activateTab(tabButtons.find(button=>button.dataset.v===initialView)||tabButtons[0],false);
+
+/* 제약 배너 */
+$('#limits').innerHTML = D.limits.map(([k,v])=>`<div class="lrow"><b>${k}</b><span>${v}</span></div>`).join('');
+
+/* 업로드 모델 출력 KPI */
+const K=D.meta.model_kpi||{images:0,objects:0,classes:0,obj_per_img:0,recycle_rate:0,hazard_rate:0};
+document.body.classList.toggle('no-analysis',!D.meta.analysis_ready);
+if(D.meta.analysis_ready&&!K.objects){
+  $('#result-empty').style.display='block';
+  $('#result-empty b').textContent='해양쓰레기 탐지 0건';
+  $('#result-empty span').textContent=`${nf(K.images)}장을 분석했지만 탐지 민감도 25% 이상인 쓰레기가 없습니다. 다른 파일을 분석하거나 원본 화질을 확인하세요.`;
+}
+$('#foot-src').textContent = D.meta.analysis_ready
+  ? `탐지 모델 출력 · ${nf(K.images)}장 · ${nf(K.objects)}건`
+  : '업로드 분석 대기';
+$('#kpis').innerHTML=[
+ ['전체 이미지', nf(K.images),'장','업로드 입력'],
+ ['전체 탐지 객체', nf(K.objects),'건','Fold1 · confidence ≥ 25'],
+ ['탐지 클래스', K.classes,'종','실제 탐지 종류'],
+ ['이미지당 객체', K.obj_per_img,'건','모델 출력 실측'],
+ ['자원순환 가능', K.recycle_rate+'%','','탐지 객체 기준'],
+ ['고위험 객체', K.hazard_rate+'%','','유리·금속·그물·밧줄'],
+].map(([l,v,u,s])=>`<div class="kpi"><div class="lab">${l}</div>
+  <div class="val">${v}${u?`<u>${u}</u>`:''}</div><div class="sub">${s}</div></div>`).join('');
+
+/* 통합 현황 */
+$('#ov-desc').textContent=`${D.meta.source} · 공식 구축량 ${nf(OF.images.total)}장 / ${nf(OF.total_obj)}객체 · `
+ +`보유 표본 ${nf(D.meta.images)}장(${CV.all_img.p}%) · 촬영 ${D.meta.period} · 세션 ${D.kpi.sessions}건`;
+const smpTot=D.meta.objects;
+$('#ov-cls').innerHTML=bars([...D.classes].sort((a,b)=>b.off_n-a.off_n)
+  .map(c=>({k:c.ko,v:c.off_n,s:c.n/smpTot*OF.total_obj})),{fmt:v=>nf(v)});
+$('#ov-cls-n').textContent=`굵은 막대 = 공식 전체 객체 수, 얇은 선 = 표본 구성비를 전체 규모로 환산한 값. 두 선의 길이 차이가 표본 편향의 크기입니다.`;
+vbars('#ov-mon','#ov-monl',D.months.map(m=>({k:m.m.slice(2).replace('-','.'),v:m.n})));
+vbars('#ov-hist','#ov-histl',D.hist.map(h=>({k:h.b+'건',v:h.n})));
+$('#ov-org').innerHTML=bars(D.origins.map(o=>({k:o.k,v:o.n})),{fmt:v=>nf(v)});
+$('#ov-gt').innerHTML=bars(D.gtypes.map(o=>({k:o.k,v:o.n})),{alt:1,fmt:v=>nf(v)});
+$('#ov-alt').innerHTML=D.alt.map(a=>`<div class="prow"><span>비행고도 ${a.k}</span><b>${nf(a.n)}장</b></div>`).join('');
+$('#ov-dev').innerHTML='주요 기체<br>'+D.devices.map(d=>`${d.k} ${nf(d.n)}장`).join(' · ');
+
+/* 01 */
+$('#s1-desc').textContent=`객체 탐지 → 클래스별 수량·탐지 면적비 산출 → 권역별 퇴적 밀도 환산 · `
+ +`구성비는 공식 통계(${nf(OF.total_obj)}건), 밀도·면적비는 표본 실측(${nf(D.meta.objects)}건) 기준입니다.`;
+$('#s1-coast').innerHTML=bars(OF.coast_top.rows.map(r=>({k:r.ko,v:r.pct,d:r.dev})),
+  {max:OF.coast_top.rows[0].pct,fmt:v=>v+'%',dev:1});
+$('#s1-coast-t').innerHTML=`총 ${nf(OF.coast_top.total)}건 · 표본 ${nf(CV.coast_obj.s)}건(${CV.coast_obj.p}%) · 우측은 표본 편차`;
+$('#s1-float').innerHTML=bars(OF.float_top.rows.map(r=>({k:r.ko,v:r.pct,d:r.dev})),
+  {max:OF.float_top.rows[0].pct,fmt:v=>v+'%',dev:1});
+$('#s1-float-t').innerHTML=`총 ${nf(OF.float_top.total)}건 · 표본 ${nf(CV.float_obj.s)}건(${CV.float_obj.p}%) · `
+ +(CV.max_dev_float>=2
+   ? `<b style="color:var(--accent-deep)">표본 편차 최대 ${CV.max_dev_float}%p로 대표성 제한적</b>`
+   : `표본 편차 최대 ${CV.max_dev_float}%p · 대표성 양호`);
+$('#s1-recy').innerHTML=OF.materials.slice(0,6).map(m=>
+  `<div class="prow"><span>${m.mat}</span><b>${m.recy_rate}%</b></div>`).join('');
+$('#s1-foot').innerHTML=`자원순환 가능 ${nf(Math.round(OF.total_obj*OF.recycle_rate/100))}건 · ${OF.recycle_rate}%<br>
+탐지 면적비 ${D.kpi.area_ratio}% · 이미지당 ${D.kpi.obj_per_img}건<br>
+ <span style="color:var(--mut)">${D.kpi.area_ratio_method}</span>`;
+$('#s1-note').textContent=`구성비·객체 수는 데이터설명서 p.2 공식 통계입니다. ${D.kpi.area_ratio_method} 기준이며 겹친 박스를 중복 계산하지 않습니다(PRD 8.3). 실제 중량·부피는 근거가 없어 추정하지 않습니다.`;
+
+let cs={k:'off_n',d:-1};
+function renderCls(){
+  const rows=[...D.classes].sort((a,b)=>{const k=cs.k;let x=a[k],y=b[k];
+    if(k==='haz'){const o={high:3,mid:2,low:1};x=o[x];y=o[y];}
+    if(k==='dev_coast'){x=Math.abs(x);y=Math.abs(y);}
+    return (x>y?1:x<y?-1:0)*cs.d;});
+  const mx=Math.max(...rows.map(r=>r.off_n));
+  const HZ={high:['높음','hi'],mid:['보통','mi'],low:['낮음','']};
+  $('#t-cls tbody').innerHTML=rows.map(c=>`<tr>
+    <td><b>${c.ko}</b> <span style="color:var(--mut);font-size:11px" translate="no">${c.code}</span></td>
+    <td class="num"><b>${nf(c.off_n)}</b></td><td class="num">${c.off_pct}%</td>
+    <td class="num"><span class="mini"><i style="width:${(c.off_n/mx*100).toFixed(1)}%"></i></span></td>
+    <td class="num">${nf(c.n)}</td>
+    <td class="num ${Math.abs(c.dev_coast)>=1?'hot':''}">${c.dev_coast>0?'+':''}${c.dev_coast}%p</td>
+    <td><span class="tag ${c.recy?'y':''}">${c.recy?'가능 Y':'전문처리 N'}</span></td>
+    <td><span class="tag ${HZ[c.haz][1]}">${HZ[c.haz][0]}</span></td></tr>`).join('');
+}
+$$('#t-cls .sort-btn').forEach(button=>button.addEventListener('click',()=>{
+  const k=button.dataset.k;cs={k,d:cs.k===k?-cs.d:-1};
+  $$('#t-cls th.s').forEach(th=>th.setAttribute('aria-sort','none'));
+  button.closest('th').setAttribute('aria-sort',cs.d===1?'ascending':'descending');renderCls();
+}));
+renderCls();
+
+/* 02 — 전체 기준 */
+$('#s2-desc').textContent=`재질 계열별 재활용 전환 가능성과 처리 경로를 함께 산정해 자원순환 계획으로 연결합니다 · 공식 통계 총 ${nf(OF.total_obj)}건 기준`;
+$('#t-mat tbody').innerHTML=OF.materials.map(m=>`<tr>
+  <td><b>${m.mat}</b><div style="color:var(--mut);font-size:11px;margin-top:3px">${m.classes.join(' · ')}</div></td>
+  <td class="num"><b>${nf(m.n)}</b></td><td class="num">${m.pct}%</td>
+  <td class="num ${m.recy_rate>0?'hot':''}">${m.recy_rate}%</td><td>${m.route}</td></tr>`).join('');
+const BC=['#0F6E86','#8EC8D5','#C8DBE4'];
+$('#s2-stack').innerHTML=OF.branch.map((b,i)=>`<i style="width:${b.pct}%;background:${BC[i]}"></i>`).join('');
+$('#s2-leg').innerHTML=OF.branch.map((b,i)=>
+  `<div><span class="sw" style="background:${BC[i]}"></span>${b.name}<b style="margin-left:auto">${b.pct}% · ${nf(b.n)}건</b></div>`).join('');
+const mtx={high:[0,0],mid:[0,0],low:[0,0]};
+D.classes.forEach(c=>{mtx[c.haz][c.recy?0:1]+=c.off_n});
+const HZK={high:'높음',mid:'보통',low:'낮음'};
+$('#t-mtx tbody').innerHTML=Object.keys(mtx).map(h=>{const[y,n]=mtx[h];
+  return `<tr><td><b>${HZK[h]}</b></td><td class="num">${nf(y)}</td><td class="num">${nf(n)}</td>
+  <td class="num"><b>${nf(y+n)}</b></td></tr>`;}).join('')
+ +`<tr><td><b>합계</b></td><td class="num"><b>${nf(Object.values(mtx).reduce((s,v)=>s+v[0],0))}</b></td>
+  <td class="num"><b>${nf(Object.values(mtx).reduce((s,v)=>s+v[1],0))}</b></td>
+  <td class="num"><b>${nf(OF.total_obj)}</b></td></tr>`;
+$('#s2-cls').innerHTML=[...D.classes].sort((a,b)=>b.off_n-a.off_n).map(c=>
+  `<div class="prow"><span>${c.ko}</span><span style="display:flex;gap:8px;align-items:center">
+   <span class="tag ${c.recy?'y':''}">${c.recy?'Y':'N'}</span>
+   <b style="width:52px;text-align:right">${c.off_pct}%</b></span></div>`).join('');
+
+/* ══ 03 ══ */
+const S=D.sites.map(s=>({...s,demo:s.demo!==false}));
+$('#topn-all').textContent=`전체 ${nf(S.length)}`;
+let sel=new Set((pageParams.get('sites')||'').split(',').filter(id=>S.some(site=>site.id===id))), active=null,
+  realCoord=S.every(s=>!s.demo);
+const realSiteCount=S.filter(s=>!s.demo).length;
+$('#coord-disc').innerHTML=realCoord
+  ? `<b style="color:var(--accent-deep)">입력한 실좌표를 적용했습니다.</b> ${nf(realSiteCount)}개 권역의 위도·경도를 지도와 방문 거리 계산에 사용합니다.`
+  : `<b style="color:var(--accent-deep)">일부 권역 좌표는 시연용입니다.</b> 전체 ${nf(S.length)}개 중 실좌표 ${nf(realSiteCount)}개이며,
+     나머지는 촬영 세션을 전남 연안 지명에 임의 배정했습니다. 아래 <b>실좌표 CSV 적용</b>으로 대체할 수 있습니다.`;
+$('#mapsrc').className='src '+(realCoord?'off':'demo');
+$('#mapsrc').textContent=realCoord?'실좌표':realSiteCount?'시연 좌표 · 일부 실좌표':'시연 좌표';
+$('#mbadge').textContent=realCoord?'REAL COORDINATES':realSiteCount?'PARTIAL / DEMO':'DEMO COORDINATES';
+$('#mbadge').style.background=realCoord?'#16202A':realSiteCount?'#2E6DA4':'';
+$('#fgt').innerHTML='<option value="">전체</option>'+[...new Set(S.map(s=>s.gtype))].map(g=>`<option>${g}</option>`).join('');
+const DEPOTS=[['목포항',34.7847,126.3762],['여수항',34.7402,127.7466],['완도항',34.3111,126.7551],['해남 우수영',34.5722,126.3111]];
+$('#depot').innerHTML=DEPOTS.map((d,i)=>`<option value="${i}">출발 · ${d[0]}</option>`).join('');
+['w1','w2','w3','w4'].forEach(id=>{
+  const parameter=pageParams.get(id),value=Number(parameter);
+  if(parameter!==null&&Number.isFinite(value)&&value>=0&&value<=60)$('#'+id).value=value;
+  $('#'+id+'v').textContent=$('#'+id).value+'%';
+});
+['topn','fgt','depot'].forEach(id=>{const value=pageParams.get(id);
+  if(value!==null&&[...$('#'+id).options].some(option=>option.value===value))$('#'+id).value=value;});
+const W=()=>({p:+$('#w1').value,h:+$('#w2').value,r:+$('#w3').value,f:+$('#w4').value});
+function updateWeightTotal(){
+  const w=W(),total=w.p+w.h+w.r+w.f,node=$('#weight-total');
+  node.textContent=total===100?'합계 100%':`합계 ${nf(total)}% · 자동 정규화`;
+  node.classList.toggle('warn',total!==100);
+}
+function syncState(){
+  const url=new URL(location.href);
+  ['w1','w2','w3','w4','topn','fgt','depot'].forEach(id=>url.searchParams.set(id,$('#'+id).value));
+  if(sel.size)url.searchParams.set('sites',[...sel].join(','));else url.searchParams.delete('sites');
+  history.replaceState(null,'',url);
+}
+function scored(){const w=W(),t=(w.p+w.h+w.r+w.f)||1,gt=$('#fgt').value;
+  return S.filter(s=>!gt||s.gtype===gt).map(s=>({...s,
+    sc:+((s.pollution*w.p+s.haz*w.h+s.recyS*w.r+s.fresh*w.f)/t).toFixed(1)})).sort((a,b)=>b.sc-a.sc);}
+const eta=sc=>sc>=75?'D+1':sc>=55?'D+3':sc>=40?'D+5':'D+7';
+const wxCell=s=>!WX||s.dens_pred==null?'–':
+  `<span class="tag ${s.weather_risk>=66?'hi':s.weather_risk>=33?'mi':''}">${(+s.dens_pred).toFixed(2)}</span>`;
+if(WX){
+  $('#wx-note').innerHTML=`예측밀집도는 ${esc(WX.model)} 예측값(MAE ${WX.metrics.MAE}, R² ${WX.metrics.R2})입니다 — <b>${esc(WX.caveat)}</b>`;
+}else{
+  $('#wx-note').hidden=true;
+}
+let ss={k:'score',d:-1};
+function view(){let r=scored();
+  if(ss.k!=='score')r.sort((a,b)=>((a[ss.k]>b[ss.k])?1:(a[ss.k]<b[ss.k])?-1:0)*ss.d);
+  return r.slice(0,+$('#topn').value);}
+
+function renderSites(){
+  const rows=view();
+  $('#t-site tbody').innerHTML=rows.map((s,i)=>`<tr data-id="${s.id}" class="${active===s.id?'sel':''}">
+    <td><label class="check-hit"><input type="checkbox" data-ck="${s.id}" ${sel.has(s.id)?'checked':''}>
+      <span class="sr-only">${esc(s.id)} ${esc(s.region)} 수거 경로에 포함</span></label></td>
+    <td class="num">${i+1}</td>
+    <td><button class="row-btn" type="button" data-site="${s.id}"><b>${s.id}</b> ${s.region}
+      <span style="display:block;color:var(--mut);font-size:11px;margin-top:3px">${df(s.date)} · ${s.gtype} · ${nf(s.imgs)}장</span></button></td>
+    <td class="num">${s.dens}</td><td class="num">${s.recy_pct}%</td><td class="num">${wxCell(s)}</td>
+    <td class="num hot">${s.sc}</td><td class="num">${eta(s.sc)}</td></tr>`).join('');
+  $$('#t-site .row-btn').forEach(button=>button.addEventListener('click',()=>{
+    active=button.dataset.site;renderSites();focusSite(active);
+    document.querySelector(`[data-site="${active}"]`)?.focus();
+  }));
+  $$('#t-site input[data-ck]').forEach(cb=>cb.onchange=()=>{
+    cb.checked?sel.add(cb.dataset.ck):sel.delete(cb.dataset.ck);renderRoute();syncState();});
+  drawMap();renderDetail();
+}
+$$('#t-site .sort-btn').forEach(button=>button.addEventListener('click',()=>{
+  const k=button.dataset.k;ss={k,d:ss.k===k?-ss.d:-1};
+  $$('#t-site th.s').forEach(th=>th.setAttribute('aria-sort','none'));
+  button.closest('th').setAttribute('aria-sort',ss.d===1?'ascending':'descending');renderSites();
+}));
+
+/* ── 지도 ── */
+let LM=null, layer=null, useLeaflet=(typeof L!=='undefined');
+if(useLeaflet){
+  try{
+    LM=L.map('lmap',{scrollWheelZoom:false,attributionControl:true}).setView([34.75,126.75],8);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+      {maxZoom:16,minZoom:6,attribution:'&copy; OpenStreetMap contributors'}).addTo(LM);
+    layer=L.layerGroup().addTo(LM);
+  }catch(e){useLeaflet=false;}
+}
+if(!useLeaflet){$('#lmap').style.display='none';$('#svgmap').style.display='block';$('#btn-mode').style.display='none';}
+$('#mapstat').textContent = useLeaflet?'OpenStreetMap 기저지도':'오프라인 좌표 그리드';
+
+function markerStyle(s,mx,on){
+  return {radius:5+Math.sqrt(s.dens/mx)*13, color:on?'#102B3A':'#fff', weight:on?2.4:1.2,
+    fillColor:'#0F6E86', fillOpacity:0.18+s.sc/100*0.7};
+}
+function drawLeaflet(rows){
+  layer.clearLayers();
+  const mx=Math.max(...rows.map(r=>r.dens),1);
+  rows.forEach(s=>{
+    const m=L.circleMarker([s.lat,s.lon],markerStyle(s,mx,active===s.id)).addTo(layer);
+    m.bindPopup(`<b>${s.id} · ${s.region}</b><br>
+      우선순위 <b style="color:#0F6E86">${s.sc}</b> · 권장 ${eta(s.sc)}<br>
+      퇴적 밀도 ${s.dens}건/장 · 면적비 ${s.ratio}%<br>
+      자원순환 가능 ${s.recy_pct}% · ${nf(s.imgs)}장 / ${nf(s.obj)}객체<br>
+      주요 유형 ${s.top.map(t=>t.ko).join(', ')}<br>
+      <span style="color:#576E7D">${df(s.date)} · ${s.device} · ${s.gtype}</span>`);
+    m.on('click',()=>{active=s.id;renderSites();});
+    const marker=m.getElement();
+    if(marker){
+      marker.setAttribute('tabindex','0');marker.setAttribute('role','button');
+      marker.setAttribute('aria-label',`${s.id} ${s.region}, 우선순위 ${s.sc}, 상세 보기`);
+      marker.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){
+        event.preventDefault();active=s.id;renderSites();$('#detail').focus();
+      }});
+    }
+    m._sid=s.id;
+  });
+}
+const LAT=[34.15,35.45],LON=[125.95,127.90];
+const PX=v=>40+(v-LON[0])/(LON[1]-LON[0])*350, PY=v=>430-(v-LAT[0])/(LAT[1]-LAT[0])*390;
+function drawSvg(rows){
+  const mx=Math.max(...rows.map(r=>r.dens),1);let g='';
+  for(let la=34.2;la<=35.4;la+=0.2)g+=`<line x1="40" y1="${PY(la)}" x2="390" y2="${PY(la)}" stroke="#E8F1F8"/>
+    <text x="33" y="${PY(la)+3}" font-size="8" fill="#576E7D" text-anchor="end">${n1(la)}</text>`;
+  for(let lo=126;lo<=127.8;lo+=0.3)g+=`<line x1="${PX(lo)}" y1="40" x2="${PX(lo)}" y2="430" stroke="#E8F1F8"/>
+    <text x="${PX(lo)}" y="444" font-size="8" fill="#576E7D" text-anchor="middle">${n1(lo)}</text>`;
+  const dots=rows.map(s=>{const r=4+Math.sqrt(s.dens/mx)*11,o=(0.16+s.sc/100*0.74).toFixed(2),on=active===s.id;
+    return `<g class="site" data-id="${s.id}" tabindex="0" role="button"
+      aria-label="${s.id} ${s.region}, 우선순위 ${s.sc}, 상세 보기"><circle cx="${PX(s.lon).toFixed(1)}" cy="${PY(s.lat).toFixed(1)}"
+      r="${r.toFixed(1)}" fill="rgba(15,110,134,${o})" stroke="${on?'#102B3A':'#fff'}" stroke-width="${on?1.6:.8}"/>
+      ${r>8||on?`<text class="dot-lab" x="${PX(s.lon).toFixed(1)}" y="${(PY(s.lat)-r-3).toFixed(1)}" text-anchor="middle">${s.id}</text>`:''}</g>`;}).join('');
+  $('#map').innerHTML=`<rect width="420" height="470" fill="#F8FBFE"/>${g}
+    <rect x="40" y="40" width="350" height="390" fill="none" stroke="#D3E2EE"/>
+    <text x="40" y="26" font-size="8.5" fill="#385466" letter-spacing="1.2">JEOLLANAM-DO COASTAL GRID · °N / °E</text>
+    <text x="390" y="26" font-size="7.5" fill="#0F6E86" text-anchor="end" font-weight="700">${rows.length} SITES</text>${dots}`;
+  $$('#map .site').forEach(el=>{
+    const activate=()=>{active=el.dataset.id;renderSites();};
+    el.addEventListener('click',activate);el.addEventListener('keydown',event=>{
+      if(event.key==='Enter'||event.key===' '){event.preventDefault();activate();$('#detail').focus();}
+    });
+  });
+}
+function drawMap(){const rows=view();
+  if(useLeaflet && $('#lmap').style.display!=='none') drawLeaflet(rows); else drawSvg(rows);}
+function fitAll(){if(!LM)return;const rows=view();if(!rows.length)return;
+  LM.fitBounds(L.latLngBounds(rows.map(s=>[s.lat,s.lon])).pad(0.18));}
+function focusSite(id){if(!LM||$('#lmap').style.display==='none')return;
+  const s=view().find(x=>x.id===id);if(s)LM.setView([s.lat,s.lon],Math.max(LM.getZoom(),10),{animate:true});}
+$('#btn-fit').onclick=()=>{ if(LM && $('#lmap').style.display!=='none') fitAll(); };
+$('#btn-mode').onclick=()=>{
+  const on=$('#lmap').style.display!=='none';
+  $('#lmap').style.display=on?'none':'block'; $('#svgmap').style.display=on?'block':'none';
+  $('#btn-mode').textContent=on?'실제 지도':'좌표 그리드';
+  $('#btn-mode').setAttribute('aria-pressed',on);
+  $('#mapstat').textContent=on?'오프라인 좌표 그리드':'OpenStreetMap 기저지도';
+  drawMap(); if(!on)setTimeout(()=>{LM.invalidateSize();fitAll();},60);
+};
+/* 실좌표 CSV */
+$('#csvin').onchange=e=>{
+  const f=e.target.files[0]; if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    const lines=rd.result.replace(/^﻿/,'').trim().split(/\r?\n/);
+    const hdr=lines[0].toLowerCase().split(',').map(x=>x.trim());
+    const iI=hdr.findIndex(h=>/site_?id|id/.test(h)), iA=hdr.findIndex(h=>/lat/.test(h)), iO=hdr.findIndex(h=>/lon|lng/.test(h));
+    if(iI<0||iA<0||iO<0){$('#coord-status').textContent='CSV 첫 줄에 site_id, lat, lon 열을 넣고 다시 선택하세요.';return;}
+    let n=0;
+    lines.slice(1).forEach(l=>{const c=l.split(',');
+      const t=S.find(s=>s.id===(c[iI]||'').trim());
+      const la=parseFloat(c[iA]), lo=parseFloat(c[iO]);
+      if(t&&isFinite(la)&&isFinite(lo)){t.lat=la;t.lon=lo;t.demo=false;n++;}});
+    realCoord = S.every(s=>!s.demo);
+    $('#mapsrc').className='src '+(realCoord?'off':'demo');
+    $('#mapsrc').textContent=realCoord?'실좌표':'시연 좌표 · 일부 대체';
+    $('#mbadge').textContent=realCoord?'REAL COORDINATES':'PARTIAL / DEMO';
+    $('#mbadge').style.background=realCoord?'#16202A':'#2E6DA4';
+    $('#coord-status').textContent=`${nf(n)}개 권역 좌표를 실좌표로 대체했습니다.`;
+    renderSites();renderRoute();fitAll();
+  };
+  rd.readAsText(f,'utf-8');
+};
+
+function renderDetail(){
+  const rows=scored(), s=rows.find(x=>x.id===active)||rows[0];
+  if(!s){$('#detail').innerHTML='';return;} active=s.id;
+  const cls=Object.entries(s.cls).slice(0,6), mx=Math.max(...cls.map(c=>c[1]));
+  $('#detail').innerHTML=`<div class="dhead"><span class="id">${s.id.split('').join(' ')}</span>
+    <span class="rg">${s.region}</span><span class="src ${s.demo?'demo':'off'}">${s.demo?'시연 좌표':'실좌표'}</span></div>
+   <p class="dmeta">${df(s.date)} · ${s.device} · ${s.gtype} 배경 · 주요 기인 ${s.origin} · ${nf(s.imgs)}장 / ${nf(s.obj)}객체 · ${s.lat}°N ${s.lon}°E</p>
+   <div class="dstats"${WX&&s.dens_pred!=null?' style="grid-template-columns:repeat(5,1fr)"':''}>
+     <div><div class="l">퇴적 밀도</div><div class="v">${s.dens}</div></div>
+     <div><div class="l">탐지 면적비 (합집합)</div><div class="v">${s.ratio}%</div>
+       <div style="font-size:11px;color:var(--mut);margin-top:4px">세션 ${nf(s.ratio_n)}장 전수 실측</div></div>
+     <div><div class="l">자원순환 가능</div><div class="v">${s.recy_pct}%</div></div>
+     <div><div class="l">우선순위 점수</div><div class="v hot">${s.sc}</div></div>
+     ${WX&&s.dens_pred!=null?`<div><div class="l">예측 밀집도</div><div class="v">${(+s.dens_pred).toFixed(2)}</div>
+       <div style="font-size:11px;color:var(--mut);margin-top:4px">상대 위험도 ${s.weather_risk}/100</div></div>`:''}</div>
+   ${bars(cls.map(([k,v])=>({k,v})),{max:mx,fmt:v=>nf(v)})}
+   <p class="cnote">세부 점수 — 오염도 ${s.pollution} · 위험도 ${s.haz} · 자원순환성 ${s.recyS} · 최신성 ${s.fresh} → 권장 수거 시점 <b>${eta(s.sc)}</b></p>
+   ${WX?`<p class="cnote">${esc(WX.caveat)}</p>`:''}`;
+}
+const hav=(a,b)=>{const R=6371,t=x=>x*Math.PI/180,dA=t(b.lat-a.lat),dO=t(b.lon-a.lon);
+  const h=Math.sin(dA/2)**2+Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(dO/2)**2;
+  return 2*R*Math.asin(Math.sqrt(h));};
+let lastRoute=[];
+function renderRoute(){
+  const picks=scored().filter(s=>sel.has(s.id));
+  if(!picks.length){lastRoute=[];$('#route').innerHTML='<p class="cnote">권역을 체크하면 방문 순서가 계산됩니다.</p>';return;}
+  const d=DEPOTS[+$('#depot').value];let cur={lat:d[1],lon:d[2]},left=[...picks],out=[],tot=0;
+  while(left.length){left.sort((a,b)=>hav(cur,a)-hav(cur,b));
+    const nx=left.shift(),km=hav(cur,nx);tot+=km;out.push({...nx,km});cur=nx;}
+  lastRoute=out;
+  $('#route').innerHTML=out.map((s,i)=>`<div class="rstep"><span class="n">${String(i+1).padStart(2,'0')}</span>
+    <span><b>${s.id}</b> ${s.region} <span style="color:var(--mut)">· ${eta(s.sc)} · ${s.top[0].ko}</span></span>
+    <span class="km">${n1(s.km)} km</span></div>`).join('')
+   +`<div class="rstep" style="border-bottom:0"><span class="n">Σ</span>
+     <span><b>총 ${out.length}개 권역</b> · 출발 ${d[0]}${realCoord?'':' · 시연 좌표 기준'}</span>
+     <span class="km"><b>${n1(tot)} km</b></span></div>`;
+}
+$('#btn-top5').onclick=()=>{sel=new Set(scored().slice(0,5).map(s=>s.id));renderSites();renderRoute();syncState();};
+$('#depot').onchange=()=>{renderRoute();syncState();};
+$('#btn-csv').onclick=()=>{
+  const rows=lastRoute.length?lastRoute:view();
+  const head=['seq','site_id','region','lat','lon','coord_source','date','images','objects','density','area_ratio_pct','recycle_pct','priority_score','eta','top_class'];
+  const body=rows.map((s,i)=>[i+1,s.id,s.region,s.lat,s.lon,s.demo?'DEMO':'REAL',s.date,s.imgs,s.obj,s.dens,s.ratio,s.recy_pct,s.sc,eta(s.sc),s.top[0].ko]);
+  const csv='﻿'+[head,...body].map(r=>r.join(',')).join('\n');
+  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.href=url;a.download='collection_priority.csv';a.click();URL.revokeObjectURL(url);
+};
+['w1','w2','w3','w4'].forEach(id=>$('#'+id).oninput=()=>{
+  $('#'+id+'v').textContent=$('#'+id).value+'%';updateWeightTotal();renderSites();renderRoute();syncState();});
+$('#btn-reset').onclick=()=>{[35,30,20,15].forEach((v,i)=>{const id='w'+(i+1);
+  $('#'+id).value=v;$('#'+id+'v').textContent=v+'%';});updateWeightTotal();renderSites();renderRoute();syncState();};
+$('#topn').onchange=()=>{renderSites();if(LM)fitAll();syncState();};
+$('#fgt').onchange=()=>{sel=new Set();renderSites();renderRoute();if(LM)fitAll();syncState();};
+
+updateWeightTotal();renderSites();renderRoute();
+if(LM)setTimeout(fitAll,120);
+</script>
+</body>
+</html>

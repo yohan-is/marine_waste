@@ -1,0 +1,66 @@
+[
+ {
+  "imageWidth": 1024,
+  "imageHeight": 1024,
+  "date": "2026-07-31",
+  "time": null,
+  "device": "Image upload",
+  "camera": null,
+  "altitude": null,
+  "lat": null,
+  "lon": null,
+  "gtype": "video-coast",
+  "imagePath": "input_00.jpg",
+  "dataset": "coast",
+  "site_id": "upload-d0e2a65bdea1-00",
+  "model_version": "MarineWaste-V3-Fold1-Preliminary",
+  "analyzed_at": "2026-07-31T04:58:33.557017+00:00",
+  "detections": [
+   {
+    "label": "Metal",
+    "points": [
+     [
+      239.1,
+      0.0
+     ],
+     [
+      371.9,
+      53.8
+     ]
+    ],
+    "shape_type": "rectangle",
+    "confidence": 45.8
+   },
+   {
+    "label": "Metal",
+    "points": [
+     [
+      39.9,
+      110.1
+     ],
+     [
+      113.9,
+      213.6
+     ]
+    ],
+    "shape_type": "rectangle",
+    "confidence": 34.5
+   },
+   {
+    "label": "Styrofoam_Piece",
+    "points": [
+     [
+      476.3,
+      0.0
+     ],
+     [
+      1024.0,
+      686.8
+     ]
+    ],
+    "shape_type": "rectangle",
+    "confidence": 30.6
+   }
+  ]
+ }
+]

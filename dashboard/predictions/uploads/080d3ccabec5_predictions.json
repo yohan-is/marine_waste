@@ -1,0 +1,70 @@
+[
+ {
+  "imageWidth": 1024,
+  "imageHeight": 1024,
+  "date": "2026-07-31",
+  "time": null,
+  "device": "Video upload",
+  "camera": null,
+  "altitude": null,
+  "lat": null,
+  "lon": null,
+  "gtype": "video-coast",
+  "imagePath": "frame_00000000.jpg",
+  "dataset": "coast",
+  "site_id": "upload-080d3ccabec5-00",
+  "model_version": "MarineWaste-V3-Fold1-Preliminary",
+  "analyzed_at": "2026-07-31T06:26:49.385561+00:00",
+  "detections": [
+   {
+    "label": "Styrofoam_Piece",
+    "points": [
+     [
+      0.4,
+      666.6
+     ],
+     [
+      234.1,
+      1022.0
+     ]
+    ],
+    "shape_type": "rectangle",
+    "confidence": 29.6
+   }
+  ]
+ },
+ {
+  "imageWidth": 1024,
+  "imageHeight": 1024,
+  "date": "2026-07-31",
+  "time": null,
+  "device": "Video upload",
+  "camera": null,
+  "altitude": null,
+  "lat": null,
+  "lon": null,
+  "gtype": "video-coast",
+  "imagePath": "frame_00000004.jpg",
+  "dataset": "coast",
+  "site_id": "upload-080d3ccabec5-00",
+  "model_version": "MarineWaste-V3-Fold1-Preliminary",
+  "analyzed_at": "2026-07-31T06:26:49.385561+00:00",
+  "detections": [
+   {
+    "label": "Styrofoam_Piece",
+    "points": [
+     [
+      0.4,
+      666.7
+     ],
+     [
+      233.9,
+      1022.0
+     ]
+    ],
+    "shape_type": "rectangle",
+    "confidence": 29.2
+   }
+  ]
+ }
+]

@@ -1,0 +1,44 @@
+{
+  "imagePath": "FD_10932.jpg",
+  "imageWidth": 1200,
+  "imageHeight": 800,
+  "date": "2026-07-29",
+  "time": "09:41:12",
+  "device": "Mavic2Pro",
+  "camera": "L1D-20c",
+  "altitude": 8.0,
+  "lat": 34.9111,
+  "lon": 126.1222,
+  "gtype": "sand",
+  "dataset": "coast",
+  "site_id": null,
+  "site_name": "완도 노화읍 조사구역",
+  "model_version": "yolov8-marine-debris-v0.3",
+  "analyzed_at": "2026-07-30T09:41:20+09:00",
+  "detections": [
+    {
+      "label": "PET_Bottle",
+      "points": [[323, 58], [363, 98]],
+      "shape_type": "rectangle",
+      "confidence": 94.2
+    },
+    {
+      "label": "Net",
+      "points": [[1, 503], [303, 800]],
+      "shape_type": "rectangle",
+      "confidence": 81.5
+    },
+    {
+      "label": "Rope",
+      "points": [[294, 1], [704, 261]],
+      "shape_type": "rectangle",
+      "confidence": 76.8
+    },
+    {
+      "label": "Metal",
+      "points": [[790, 288], [836, 331]],
+      "shape_type": "rectangle",
+      "confidence": 88.0
+    }
+  ]
+}

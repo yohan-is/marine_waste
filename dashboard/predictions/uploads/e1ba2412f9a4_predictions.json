@@ -1,0 +1,70 @@
+[
+ {
+  "imageWidth": 1024,
+  "imageHeight": 1024,
+  "date": "2026-07-31",
+  "time": null,
+  "device": "Image upload",
+  "camera": null,
+  "altitude": null,
+  "lat": null,
+  "lon": null,
+  "gtype": "video-coast",
+  "imagePath": "input_00.jpg",
+  "dataset": "coast",
+  "site_id": "upload-e1ba2412f9a4-00",
+  "model_version": "MarineWaste-V3-Fold1-Preliminary",
+  "analyzed_at": "2026-07-31T03:35:29.570572+00:00",
+  "detections": [
+   {
+    "label": "Styrofoam_Piece",
+    "points": [
+     [
+      0.4,
+      665.5
+     ],
+     [
+      233.9,
+      1021.9
+     ]
+    ],
+    "shape_type": "rectangle",
+    "confidence": 30.6
+   }
+  ]
+ },
+ {
+  "imageWidth": 1024,
+  "imageHeight": 1024,
+  "date": "2026-07-31",
+  "time": null,
+  "device": "Image upload",
+  "camera": null,
+  "altitude": null,
+  "lat": null,
+  "lon": null,
+  "gtype": "video-coast",
+  "imagePath": "input_01.jpg",
+  "dataset": "coast",
+  "site_id": "upload-e1ba2412f9a4-01",
+  "model_version": "MarineWaste-V3-Fold1-Preliminary",
+  "analyzed_at": "2026-07-31T03:35:31.782733+00:00",
+  "detections": [
+   {
+    "label": "Plastic_ETC",
+    "points": [
+     [
+      0.0,
+      238.4
+     ],
+     [
+      46.0,
+      358.1
+     ]
+    ],
+    "shape_type": "rectangle",
+    "confidence": 46.1
+   }
+  ]
+ }
+]
