@@ -1,0 +1,2045 @@
+{
+ "photo": "coastal|2021-10-12|Phantom4Pro|12:12:43",
+ "group": "coastal|2021-10-12|Phantom4Pro",
+ "time": "12:12:43",
+ "split": "test",
+ "dataset": "/home/yohan/바탕화면/marine waste/data/processed/aihub_full_grouped",
+ "mosaic_size": [
+  5200,
+  3600
+ ],
+ "tile_coverage": 0.9915,
+ "tiles": [
+  {
+   "name": "coastal_CD_167679.jpg",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "name": "coastal_CD_199985.jpg",
+   "x": 400,
+   "y": 0
+  },
+  {
+   "name": "coastal_CD_123357.jpg",
+   "x": 800,
+   "y": 0
+  },
+  {
+   "name": "coastal_CD_328925.jpg",
+   "x": 1200,
+   "y": 0
+  },
+  {
+   "name": "coastal_CD_30238.jpg",
+   "x": 2000,
+   "y": 0
+  },
+  {
+   "name": "coastal_CD_341126.jpg",
+   "x": 2800,
+   "y": 0
+  },
+  {
+   "name": "coastal_CD_340161.jpg",
+   "x": 3600,
+   "y": 0
+  },
+  {
+   "name": "coastal_CD_139811.jpg",
+   "x": 4000,
+   "y": 0
+  },
+  {
+   "name": "coastal_CD_296444.jpg",
+   "x": 0,
+   "y": 400
+  },
+  {
+   "name": "coastal_CD_167361.jpg",
+   "x": 400,
+   "y": 400
+  },
+  {
+   "name": "coastal_CD_236190.jpg",
+   "x": 800,
+   "y": 400
+  },
+  {
+   "name": "coastal_CD_188860.jpg",
+   "x": 1200,
+   "y": 400
+  },
+  {
+   "name": "coastal_CD_175383.jpg",
+   "x": 1600,
+   "y": 400
+  },
+  {
+   "name": "coastal_CD_154093.jpg",
+   "x": 2400,
+   "y": 400
+  },
+  {
+   "name": "coastal_CD_318009.jpg",
+   "x": 2800,
+   "y": 400
+  },
+  {
+   "name": "coastal_CD_338840.jpg",
+   "x": 3200,
+   "y": 400
+  },
+  {
+   "name": "coastal_CD_298013.jpg",
+   "x": 3600,
+   "y": 400
+  },
+  {
+   "name": "coastal_CD_318171.jpg",
+   "x": 4000,
+   "y": 400
+  },
+  {
+   "name": "coastal_CD_78958.jpg",
+   "x": 0,
+   "y": 800
+  },
+  {
+   "name": "coastal_CD_339190.jpg",
+   "x": 400,
+   "y": 800
+  },
+  {
+   "name": "coastal_CD_190517.jpg",
+   "x": 800,
+   "y": 800
+  },
+  {
+   "name": "coastal_CD_157766.jpg",
+   "x": 1200,
+   "y": 800
+  },
+  {
+   "name": "coastal_CD_196577.jpg",
+   "x": 1600,
+   "y": 800
+  },
+  {
+   "name": "coastal_CD_272093.jpg",
+   "x": 2000,
+   "y": 800
+  },
+  {
+   "name": "coastal_CD_82841.jpg",
+   "x": 2800,
+   "y": 800
+  },
+  {
+   "name": "coastal_CD_132430.jpg",
+   "x": 3200,
+   "y": 800
+  },
+  {
+   "name": "coastal_CD_339803.jpg",
+   "x": 3600,
+   "y": 800
+  },
+  {
+   "name": "coastal_CD_15710.jpg",
+   "x": 4000,
+   "y": 800
+  },
+  {
+   "name": "coastal_CD_46305.jpg",
+   "x": 0,
+   "y": 1200
+  },
+  {
+   "name": "coastal_CD_142545.jpg",
+   "x": 400,
+   "y": 1200
+  },
+  {
+   "name": "coastal_CD_71144.jpg",
+   "x": 800,
+   "y": 1200
+  },
+  {
+   "name": "coastal_CD_16168.jpg",
+   "x": 1200,
+   "y": 1200
+  },
+  {
+   "name": "coastal_CD_223979.jpg",
+   "x": 1600,
+   "y": 1200
+  },
+  {
+   "name": "coastal_CD_92173.jpg",
+   "x": 2000,
+   "y": 1200
+  },
+  {
+   "name": "coastal_CD_300551.jpg",
+   "x": 2400,
+   "y": 1200
+  },
+  {
+   "name": "coastal_CD_184794.jpg",
+   "x": 2800,
+   "y": 1200
+  },
+  {
+   "name": "coastal_CD_14854.jpg",
+   "x": 3200,
+   "y": 1200
+  },
+  {
+   "name": "coastal_CD_201286.jpg",
+   "x": 3600,
+   "y": 1200
+  },
+  {
+   "name": "coastal_CD_67885.jpg",
+   "x": 4000,
+   "y": 1200
+  },
+  {
+   "name": "coastal_CD_339770.jpg",
+   "x": 0,
+   "y": 1600
+  },
+  {
+   "name": "coastal_CD_249243.jpg",
+   "x": 400,
+   "y": 1600
+  },
+  {
+   "name": "coastal_CD_150246.jpg",
+   "x": 800,
+   "y": 1600
+  },
+  {
+   "name": "coastal_CD_222258.jpg",
+   "x": 1200,
+   "y": 1600
+  },
+  {
+   "name": "coastal_CD_38270.jpg",
+   "x": 1600,
+   "y": 1600
+  },
+  {
+   "name": "coastal_CD_120396.jpg",
+   "x": 2000,
+   "y": 1600
+  },
+  {
+   "name": "coastal_CD_335099.jpg",
+   "x": 2400,
+   "y": 1600
+  },
+  {
+   "name": "coastal_CD_262087.jpg",
+   "x": 2800,
+   "y": 1600
+  },
+  {
+   "name": "coastal_CD_213030.jpg",
+   "x": 3200,
+   "y": 1600
+  },
+  {
+   "name": "coastal_CD_95478.jpg",
+   "x": 3600,
+   "y": 1600
+  },
+  {
+   "name": "coastal_CD_17485.jpg",
+   "x": 4000,
+   "y": 1600
+  },
+  {
+   "name": "coastal_CD_53109.jpg",
+   "x": 0,
+   "y": 2000
+  },
+  {
+   "name": "coastal_CD_218916.jpg",
+   "x": 400,
+   "y": 2000
+  },
+  {
+   "name": "coastal_CD_274123.jpg",
+   "x": 800,
+   "y": 2000
+  },
+  {
+   "name": "coastal_CD_328935.jpg",
+   "x": 1200,
+   "y": 2000
+  },
+  {
+   "name": "coastal_CD_25980.jpg",
+   "x": 1600,
+   "y": 2000
+  },
+  {
+   "name": "coastal_CD_124308.jpg",
+   "x": 2000,
+   "y": 2000
+  },
+  {
+   "name": "coastal_CD_224134.jpg",
+   "x": 2400,
+   "y": 2000
+  },
+  {
+   "name": "coastal_CD_86329.jpg",
+   "x": 2800,
+   "y": 2000
+  },
+  {
+   "name": "coastal_CD_25821.jpg",
+   "x": 3200,
+   "y": 2000
+  },
+  {
+   "name": "coastal_CD_313773.jpg",
+   "x": 3600,
+   "y": 2000
+  },
+  {
+   "name": "coastal_CD_198234.jpg",
+   "x": 4000,
+   "y": 2000
+  },
+  {
+   "name": "coastal_CD_73489.jpg",
+   "x": 0,
+   "y": 2400
+  },
+  {
+   "name": "coastal_CD_90116.jpg",
+   "x": 400,
+   "y": 2400
+  },
+  {
+   "name": "coastal_CD_147390.jpg",
+   "x": 1200,
+   "y": 2400
+  },
+  {
+   "name": "coastal_CD_19572.jpg",
+   "x": 1600,
+   "y": 2400
+  },
+  {
+   "name": "coastal_CD_302504.jpg",
+   "x": 2000,
+   "y": 2400
+  },
+  {
+   "name": "coastal_CD_274162.jpg",
+   "x": 2400,
+   "y": 2400
+  },
+  {
+   "name": "coastal_CD_323696.jpg",
+   "x": 2800,
+   "y": 2400
+  },
+  {
+   "name": "coastal_CD_72419.jpg",
+   "x": 3200,
+   "y": 2400
+  },
+  {
+   "name": "coastal_CD_339374.jpg",
+   "x": 3600,
+   "y": 2400
+  },
+  {
+   "name": "coastal_CD_99566.jpg",
+   "x": 4000,
+   "y": 2400
+  },
+  {
+   "name": "coastal_CD_56321.jpg",
+   "x": 400,
+   "y": 2800
+  },
+  {
+   "name": "coastal_CD_24302.jpg",
+   "x": 1200,
+   "y": 2800
+  },
+  {
+   "name": "coastal_CD_298037.jpg",
+   "x": 1600,
+   "y": 2800
+  },
+  {
+   "name": "coastal_CD_302507.jpg",
+   "x": 2000,
+   "y": 2800
+  },
+  {
+   "name": "coastal_CD_274225.jpg",
+   "x": 2400,
+   "y": 2800
+  },
+  {
+   "name": "coastal_CD_150842.jpg",
+   "x": 2800,
+   "y": 2800
+  },
+  {
+   "name": "coastal_CD_239358.jpg",
+   "x": 3200,
+   "y": 2800
+  },
+  {
+   "name": "coastal_CD_325110.jpg",
+   "x": 4000,
+   "y": 2800
+  }
+ ],
+ "tiles_not_connected": [],
+ "video": {
+  "path": "diagonal",
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 30.0,
+  "frames": 900,
+  "seconds": 30.0,
+  "zoom": 1.0,
+  "start": [
+   0.0,
+   0.0
+  ],
+  "end": [
+   3920.0,
+   2880.0
+  ],
+  "mean_speed_px_per_s": 162.1
+ },
+ "gt_note": "타일 라벨을 모자이크 좌표로 옮겨 중복 제거한 근사 정답. fully_visible = 어느 프레임에서든 박스 전체가 화면 안",
+ "gt_label_boxes": 615,
+ "gt_objects_in_mosaic": 120,
+ "gt_fully_visible": {
+  "Rope": 3,
+  "Metal": 24,
+  "Styrofoam_Piece": 4,
+  "Glass": 4,
+  "Plastic_ETC": 5
+ },
+ "gt_partially_visible_only": {
+  "Rope": 6,
+  "Net": 1,
+  "Metal": 4,
+  "Glass": 1
+ },
+ "gt_fully_visible_total": 40,
+ "objects": [
+  {
+   "class": "Rope",
+   "box": [
+    346.0,
+    1016.0,
+    485.0,
+    1069.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": [
+    179,
+    197
+   ]
+  },
+  {
+   "class": "Rope",
+   "box": [
+    447.0,
+    1724.0,
+    572.0,
+    1803.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Rope",
+   "box": [
+    496.0,
+    941.0,
+    519.0,
+    983.0
+   ],
+   "fully_visible_frames": [
+    168,
+    200
+   ],
+   "visible_frames": [
+    153,
+    205
+   ]
+  },
+  {
+   "class": "Rope",
+   "box": [
+    1225.0,
+    1563.0,
+    1329.0,
+    1761.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": [
+    322,
+    351
+   ]
+  },
+  {
+   "class": "Rope",
+   "box": [
+    1507.0,
+    3022.0,
+    2011.0,
+    3208.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Rope",
+   "box": [
+    2114.0,
+    542.0,
+    3643.0,
+    1200.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": [
+    268,
+    399
+   ]
+  },
+  {
+   "class": "Rope",
+   "box": [
+    2114.0,
+    1600.0,
+    3643.0,
+    2165.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": [
+    331,
+    606
+   ]
+  },
+  {
+   "class": "Rope",
+   "box": [
+    2180.0,
+    1141.0,
+    2500.0,
+    1362.0
+   ],
+   "fully_visible_frames": [
+    334,
+    386
+   ],
+   "visible_frames": [
+    280,
+    433
+   ]
+  },
+  {
+   "class": "Rope",
+   "box": [
+    2307.0,
+    3021.0,
+    2434.0,
+    3058.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Rope",
+   "box": [
+    2316.0,
+    3065.0,
+    2363.0,
+    3090.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Rope",
+   "box": [
+    2389.0,
+    2460.0,
+    3068.0,
+    2885.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": [
+    513,
+    628
+   ]
+  },
+  {
+   "class": "Rope",
+   "box": [
+    2403.0,
+    3033.0,
+    2451.0,
+    3075.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Rope",
+   "box": [
+    2457.0,
+    1869.0,
+    2689.0,
+    2071.0
+   ],
+   "fully_visible_frames": [
+    431,
+    526
+   ],
+   "visible_frames": [
+    389,
+    563
+   ]
+  },
+  {
+   "class": "Rope",
+   "box": [
+    3098.0,
+    2933.0,
+    3561.0,
+    3600.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": [
+    619,
+    731
+   ]
+  },
+  {
+   "class": "Rope",
+   "box": [
+    4358.0,
+    471.0,
+    4496.0,
+    533.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "PET_Bottle",
+   "box": [
+    4337.0,
+    259.0,
+    4520.0,
+    358.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Net",
+   "box": [
+    3775.0,
+    2588.0,
+    4414.0,
+    3335.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": [
+    540,
+    899
+   ]
+  },
+  {
+   "class": "Metal",
+   "box": [
+    1.0,
+    2298.0,
+    122.0,
+    2405.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Metal",
+   "box": [
+    125.0,
+    213.0,
+    266.0,
+    363.0
+   ],
+   "fully_visible_frames": [
+    0,
+    96
+   ],
+   "visible_frames": [
+    0,
+    143
+   ]
+  },
+  {
+   "class": "Metal",
+   "box": [
+    222.0,
+    1116.0,
+    340.0,
+    1206.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Metal",
+   "box": [
+    266.0,
+    1434.0,
+    369.0,
+    1513.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Metal",
+   "box": [
+    353.0,
+    515.0,
+    431.0,
+    613.0
+   ],
+   "fully_visible_frames": [
+    0,
+    166
+   ],
+   "visible_frames": [
+    0,
+    185
+   ]
+  },
+  {
+   "class": "Metal",
+   "box": [
+    421.0,
+    2115.0,
+    523.0,
+    2177.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Metal",
+   "box": [
+    472.0,
+    973.0,
+    682.0,
+    1027.0
+   ],
+   "fully_visible_frames": [
+    183,
+    194
+   ],
+   "visible_frames": [
+    165,
+    238
+   ]
+  },
+  {
+   "class": "Metal",
+   "box": [
+    559.0,
+    1436.0,
+    753.0,
+    1563.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Metal",
+   "box": [
+    589.0,
+    3196.0,
+    651.0,
+    3323.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Metal",
+   "box": [
+    673.0,
+    131.0,
+    749.0,
+    256.0
+   ],
+   "fully_visible_frames": [
+    0,
+    115
+   ],
+   "visible_frames": [
+    0,
+    165
+   ]
+  },
+  {
+   "class": "Metal",
+   "box": [
+    710.0,
+    1078.0,
+    808.0,
+    1223.0
+   ],
+   "fully_visible_frames": [
+    240,
+    244
+   ],
+   "visible_frames": [
+    199,
+    262
+   ]
+  },
+  {
+   "class": "Metal",
+   "box": [
+    717.0,
+    1834.0,
+    858.0,
+    1947.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Metal",
+   "box": [
+    747.0,
+    2494.0,
+    855.0,
+    2556.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Metal",
+   "box": [
+    765.0,
+    1972.0,
+    873.0,
+    2039.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Metal",
+   "box": [
+    871.0,
+    1997.0,
+    977.0,
+    2058.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Metal",
+   "box": [
+    952.0,
+    2813.0,
+    1047.0,
+    2908.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Metal",
+   "box": [
+    991.0,
+    882.0,
+    1084.0,
+    1004.0
+   ],
+   "fully_visible_frames": [
+    175,
+    295
+   ],
+   "visible_frames": [
+    130,
+    311
+   ]
+  },
+  {
+   "class": "Metal",
+   "box": [
+    1102.0,
+    1509.0,
+    1174.0,
+    1593.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": [
+    310,
+    326
+   ]
+  },
+  {
+   "class": "Metal",
+   "box": [
+    1117.0,
+    1200.0,
+    1194.0,
+    1358.0
+   ],
+   "fully_visible_frames": [
+    274,
+    316
+   ],
+   "visible_frames": [
+    233,
+    329
+   ]
+  },
+  {
+   "class": "Metal",
+   "box": [
+    1127.0,
+    2408.0,
+    1240.0,
+    2561.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Metal",
+   "box": [
+    1189.0,
+    707.0,
+    1314.0,
+    811.0
+   ],
+   "fully_visible_frames": [
+    96,
+    290
+   ],
+   "visible_frames": [
+    0,
+    314
+   ]
+  },
+  {
+   "class": "Metal",
+   "box": [
+    1265.0,
+    2901.0,
+    1350.0,
+    2976.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Metal",
+   "box": [
+    1274.0,
+    2050.0,
+    1384.0,
+    2114.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Metal",
+   "box": [
+    1301.0,
+    2468.0,
+    1411.0,
+    2520.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Metal",
+   "box": [
+    1311.0,
+    1845.0,
+    1370.0,
+    2032.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Metal",
+   "box": [
+    1373.0,
+    2747.0,
+    1406.0,
+    2783.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Metal",
+   "box": [
+    1456.0,
+    2528.0,
+    1533.0,
+    2646.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Metal",
+   "box": [
+    1510.0,
+    1635.0,
+    1617.0,
+    1693.0
+   ],
+   "fully_visible_frames": [
+    351,
+    380
+   ],
+   "visible_frames": [
+    338,
+    396
+   ]
+  },
+  {
+   "class": "Metal",
+   "box": [
+    1566.0,
+    1634.0,
+    1727.0,
+    1724.0
+   ],
+   "fully_visible_frames": [
+    358,
+    388
+   ],
+   "visible_frames": [
+    338,
+    413
+   ]
+  },
+  {
+   "class": "Metal",
+   "box": [
+    1642.0,
+    2487.0,
+    1692.0,
+    2573.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Metal",
+   "box": [
+    1728.0,
+    874.0,
+    1813.0,
+    977.0
+   ],
+   "fully_visible_frames": [
+    209,
+    328
+   ],
+   "visible_frames": [
+    190,
+    351
+   ]
+  },
+  {
+   "class": "Metal",
+   "box": [
+    1824.0,
+    1306.0,
+    1913.0,
+    1455.0
+   ],
+   "fully_visible_frames": [
+    297,
+    421
+   ],
+   "visible_frames": [
+    261,
+    442
+   ]
+  },
+  {
+   "class": "Metal",
+   "box": [
+    1839.0,
+    777.0,
+    1941.0,
+    901.0
+   ],
+   "fully_visible_frames": [
+    235,
+    306
+   ],
+   "visible_frames": [
+    214,
+    334
+   ]
+  },
+  {
+   "class": "Metal",
+   "box": [
+    1842.0,
+    3572.0,
+    1927.0,
+    3600.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Metal",
+   "box": [
+    1941.0,
+    2015.0,
+    2044.0,
+    2073.0
+   ],
+   "fully_visible_frames": [
+    432,
+    446
+   ],
+   "visible_frames": [
+    420,
+    462
+   ]
+  },
+  {
+   "class": "Metal",
+   "box": [
+    1948.0,
+    2602.0,
+    2029.0,
+    2692.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Metal",
+   "box": [
+    2055.0,
+    3035.0,
+    2135.0,
+    3091.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Metal",
+   "box": [
+    2213.0,
+    2854.0,
+    2286.0,
+    2932.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Metal",
+   "box": [
+    2259.0,
+    2327.0,
+    2360.0,
+    2393.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": [
+    485,
+    511
+   ]
+  },
+  {
+   "class": "Metal",
+   "box": [
+    2284.0,
+    3229.0,
+    2374.0,
+    3301.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Metal",
+   "box": [
+    2460.0,
+    2965.0,
+    2558.0,
+    3034.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Metal",
+   "box": [
+    2620.0,
+    1764.0,
+    2703.0,
+    1930.0
+   ],
+   "fully_visible_frames": [
+    402,
+    517
+   ],
+   "visible_frames": [
+    367,
+    553
+   ]
+  },
+  {
+   "class": "Metal",
+   "box": [
+    2783.0,
+    2238.0,
+    2963.0,
+    2316.0
+   ],
+   "fully_visible_frames": [
+    483,
+    578
+   ],
+   "visible_frames": [
+    466,
+    609
+   ]
+  },
+  {
+   "class": "Metal",
+   "box": [
+    2989.0,
+    3391.0,
+    3099.0,
+    3488.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Metal",
+   "box": [
+    3105.0,
+    2608.0,
+    3166.0,
+    2704.0
+   ],
+   "fully_visible_frames": [
+    566,
+    635
+   ],
+   "visible_frames": [
+    545,
+    646
+   ]
+  },
+  {
+   "class": "Metal",
+   "box": [
+    3119.0,
+    3052.0,
+    3204.0,
+    3118.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": [
+    649,
+    653
+   ]
+  },
+  {
+   "class": "Metal",
+   "box": [
+    3324.0,
+    2611.0,
+    3438.0,
+    2708.0
+   ],
+   "fully_visible_frames": [
+    567,
+    677
+   ],
+   "visible_frames": [
+    545,
+    702
+   ]
+  },
+  {
+   "class": "Metal",
+   "box": [
+    3375.0,
+    2135.0,
+    3494.0,
+    2217.0
+   ],
+   "fully_visible_frames": [
+    489,
+    599
+   ],
+   "visible_frames": [
+    471,
+    619
+   ]
+  },
+  {
+   "class": "Metal",
+   "box": [
+    3441.0,
+    1084.0,
+    3570.0,
+    1165.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Metal",
+   "box": [
+    3544.0,
+    1839.0,
+    3628.0,
+    1922.0
+   ],
+   "fully_visible_frames": [
+    510,
+    533
+   ],
+   "visible_frames": [
+    497,
+    551
+   ]
+  },
+  {
+   "class": "Metal",
+   "box": [
+    3683.0,
+    3109.0,
+    3730.0,
+    3156.0
+   ],
+   "fully_visible_frames": [
+    676,
+    764
+   ],
+   "visible_frames": [
+    664,
+    779
+   ]
+  },
+  {
+   "class": "Metal",
+   "box": [
+    3718.0,
+    2336.0,
+    3847.0,
+    2405.0
+   ],
+   "fully_visible_frames": [
+    544,
+    649
+   ],
+   "visible_frames": [
+    524,
+    667
+   ]
+  },
+  {
+   "class": "Metal",
+   "box": [
+    3917.0,
+    1941.0,
+    4045.0,
+    2061.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": [
+    555,
+    582
+   ]
+  },
+  {
+   "class": "Metal",
+   "box": [
+    3947.0,
+    1269.0,
+    4049.0,
+    1390.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Metal",
+   "box": [
+    4443.0,
+    2859.0,
+    4549.0,
+    2944.0
+   ],
+   "fully_visible_frames": [
+    667,
+    853
+   ],
+   "visible_frames": [
+    646,
+    899
+   ]
+  },
+  {
+   "class": "Metal",
+   "box": [
+    4565.0,
+    2958.0,
+    4654.0,
+    3051.0
+   ],
+   "fully_visible_frames": [
+    689,
+    899
+   ],
+   "visible_frames": [
+    670,
+    899
+   ]
+  },
+  {
+   "class": "Metal",
+   "box": [
+    4715.0,
+    2074.0,
+    4821.0,
+    2155.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Metal",
+   "box": [
+    4770.0,
+    1768.0,
+    4896.0,
+    1848.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Metal",
+   "box": [
+    4850.0,
+    790.0,
+    5059.0,
+    861.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Styrofoam_Piece",
+   "box": [
+    1094.0,
+    106.0,
+    1193.0,
+    162.0
+   ],
+   "fully_visible_frames": [
+    0,
+    103
+   ],
+   "visible_frames": [
+    0,
+    129
+   ]
+  },
+  {
+   "class": "Styrofoam_Piece",
+   "box": [
+    1901.0,
+    1302.0,
+    2041.0,
+    1472.0
+   ],
+   "fully_visible_frames": [
+    301,
+    420
+   ],
+   "visible_frames": [
+    260,
+    456
+   ]
+  },
+  {
+   "class": "Styrofoam_Piece",
+   "box": [
+    2302.0,
+    2069.0,
+    2355.0,
+    2120.0
+   ],
+   "fully_visible_frames": [
+    442,
+    502
+   ],
+   "visible_frames": [
+    431,
+    510
+   ]
+  },
+  {
+   "class": "Styrofoam_Piece",
+   "box": [
+    2898.0,
+    2473.0,
+    3133.0,
+    2687.0
+   ],
+   "fully_visible_frames": [
+    562,
+    598
+   ],
+   "visible_frames": [
+    516,
+    640
+   ]
+  },
+  {
+   "class": "Styrofoam_Piece",
+   "box": [
+    2991.0,
+    396.0,
+    3073.0,
+    490.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Styrofoam_Piece",
+   "box": [
+    3105.0,
+    677.0,
+    3347.0,
+    951.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Styrofoam_Piece",
+   "box": [
+    3314.0,
+    714.0,
+    3389.0,
+    754.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Styrofoam_Piece",
+   "box": [
+    3322.0,
+    918.0,
+    3369.0,
+    992.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Styrofoam_Piece",
+   "box": [
+    3534.0,
+    1.0,
+    3610.0,
+    82.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Styrofoam_Piece",
+   "box": [
+    3768.0,
+    621.0,
+    3811.0,
+    662.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Styrofoam_Piece",
+   "box": [
+    4123.0,
+    216.0,
+    4152.0,
+    253.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Styrofoam_Piece",
+   "box": [
+    4162.0,
+    797.0,
+    4184.0,
+    840.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Styrofoam_Piece",
+   "box": [
+    4208.0,
+    353.0,
+    4259.0,
+    388.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Styrofoam_Piece",
+   "box": [
+    4229.0,
+    422.0,
+    4276.0,
+    453.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Styrofoam_Piece",
+   "box": [
+    4229.0,
+    1.0,
+    4310.0,
+    24.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Styrofoam_Piece",
+   "box": [
+    4301.0,
+    820.0,
+    4350.0,
+    840.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Styrofoam_Piece",
+   "box": [
+    4340.0,
+    133.0,
+    4468.0,
+    184.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Styrofoam_Piece",
+   "box": [
+    4764.0,
+    246.0,
+    4786.0,
+    292.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Styrofoam_Piece",
+   "box": [
+    4846.0,
+    310.0,
+    4891.0,
+    345.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Styrofoam_Piece",
+   "box": [
+    5031.0,
+    174.0,
+    5071.0,
+    206.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Styrofoam_Piece",
+   "box": [
+    5045.0,
+    1672.0,
+    5086.0,
+    1708.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Styrofoam_Piece",
+   "box": [
+    5087.0,
+    46.0,
+    5108.0,
+    86.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Styrofoam_Piece",
+   "box": [
+    5133.0,
+    375.0,
+    5168.0,
+    416.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Styrofoam_Piece",
+   "box": [
+    5144.0,
+    1.0,
+    5200.0,
+    29.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Glass",
+   "box": [
+    161.0,
+    1588.0,
+    293.0,
+    1727.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Glass",
+   "box": [
+    1199.0,
+    3123.0,
+    1266.0,
+    3271.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Glass",
+   "box": [
+    1416.0,
+    3040.0,
+    1514.0,
+    3080.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Glass",
+   "box": [
+    1558.0,
+    1257.0,
+    1659.0,
+    1372.0
+   ],
+   "fully_visible_frames": [
+    278,
+    387
+   ],
+   "visible_frames": [
+    249,
+    403
+   ]
+  },
+  {
+   "class": "Glass",
+   "box": [
+    1807.0,
+    3262.0,
+    1901.0,
+    3299.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Glass",
+   "box": [
+    2147.0,
+    2749.0,
+    2211.0,
+    2889.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Glass",
+   "box": [
+    2227.0,
+    2308.0,
+    2265.0,
+    2396.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": [
+    481,
+    496
+   ]
+  },
+  {
+   "class": "Glass",
+   "box": [
+    2936.0,
+    1880.0,
+    3062.0,
+    2018.0
+   ],
+   "fully_visible_frames": [
+    423,
+    542
+   ],
+   "visible_frames": [
+    403,
+    572
+   ]
+  },
+  {
+   "class": "Glass",
+   "box": [
+    3070.0,
+    1140.0,
+    3121.0,
+    1234.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Glass",
+   "box": [
+    3616.0,
+    2895.0,
+    3680.0,
+    2996.0
+   ],
+   "fully_visible_frames": [
+    634,
+    745
+   ],
+   "visible_frames": [
+    610,
+    763
+   ]
+  },
+  {
+   "class": "Glass",
+   "box": [
+    4154.0,
+    2435.0,
+    4214.0,
+    2583.0
+   ],
+   "fully_visible_frames": [
+    605,
+    675
+   ],
+   "visible_frames": [
+    595,
+    720
+   ]
+  },
+  {
+   "class": "Plastic_ETC",
+   "box": [
+    1557.0,
+    341.0,
+    1719.0,
+    503.0
+   ],
+   "fully_visible_frames": [
+    188,
+    192
+   ],
+   "visible_frames": [
+    147,
+    239
+   ]
+  },
+  {
+   "class": "Plastic_ETC",
+   "box": [
+    1689.0,
+    2458.0,
+    1789.0,
+    2594.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Plastic_ETC",
+   "box": [
+    2271.0,
+    1277.0,
+    2498.0,
+    1531.0
+   ],
+   "fully_visible_frames": [
+    334,
+    415
+   ],
+   "visible_frames": [
+    296,
+    468
+   ]
+  },
+  {
+   "class": "Plastic_ETC",
+   "box": [
+    2288.0,
+    1040.0,
+    2579.0,
+    1317.0
+   ],
+   "fully_visible_frames": [
+    347,
+    365
+   ],
+   "visible_frames": [
+    299,
+    423
+   ]
+  },
+  {
+   "class": "Plastic_ETC",
+   "box": [
+    3181.0,
+    3440.0,
+    3308.0,
+    3535.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Plastic_ETC",
+   "box": [
+    4212.0,
+    3273.0,
+    4302.0,
+    3391.0
+   ],
+   "fully_visible_frames": [
+    751,
+    899
+   ],
+   "visible_frames": [
+    711,
+    899
+   ]
+  },
+  {
+   "class": "Plastic_ETC",
+   "box": [
+    4548.0,
+    2619.0,
+    4683.0,
+    2701.0
+   ],
+   "fully_visible_frames": [
+    695,
+    732
+   ],
+   "visible_frames": [
+    667,
+    762
+   ]
+  },
+  {
+   "class": "Styrofoam_Buoy",
+   "box": [
+    4352.0,
+    1194.0,
+    4671.0,
+    1504.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  },
+  {
+   "class": "Styrofoam_Box",
+   "box": [
+    1.0,
+    2809.0,
+    340.0,
+    3143.0
+   ],
+   "fully_visible_frames": null,
+   "visible_frames": null
+  }
+ ]
+}

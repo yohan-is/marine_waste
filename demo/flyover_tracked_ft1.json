@@ -1,0 +1,1348 @@
+{
+ "source": "demo/flyover.mp4",
+ "weights": "models/marine_waste_full_final.pt",
+ "model_version": "marine_waste_full_final",
+ "names": {
+  "0": "Plastic_Buoy",
+  "1": "Rope",
+  "2": "PET_Bottle",
+  "3": "Net",
+  "4": "Metal",
+  "5": "Styrofoam_Piece",
+  "6": "Glass",
+  "7": "Plastic_ETC",
+  "8": "Styrofoam_Buoy",
+  "9": "Plastic_Buoy_China",
+  "10": "Styrofoam_Box"
+ },
+ "device": "0",
+ "half": true,
+ "imgsz": 960,
+ "conf": 0.1,
+ "tracker": "bytetrack.yaml",
+ "min_hits": 3,
+ "edge": 4,
+ "started_at": "2026-11-25T06:05:40+09:00",
+ "frames": 900,
+ "frame_size": [
+  1280,
+  720
+ ],
+ "source_fps": 30.0,
+ "mean_fps": 55.71,
+ "saved_video": "demo/flyover_tracked.mp4",
+ "counts": {
+  "Plastic_Buoy": 0,
+  "Rope": 3,
+  "PET_Bottle": 0,
+  "Net": 0,
+  "Metal": 24,
+  "Styrofoam_Piece": 2,
+  "Glass": 5,
+  "Plastic_ETC": 4,
+  "Styrofoam_Buoy": 0,
+  "Plastic_Buoy_China": 0,
+  "Styrofoam_Box": 0
+ },
+ "total": 38,
+ "tracks_seen": 72,
+ "tracks_not_counted": 34,
+ "tracks": [
+  {
+   "id": 1,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": true,
+   "first_frame": 0,
+   "last_frame": 134,
+   "hits": 135,
+   "inside_hits": 93,
+   "max_conf": 0.9292,
+   "best_frame": 0,
+   "best_box": [
+    126.0,
+    217.3,
+    266.0,
+    361.3
+   ]
+  },
+  {
+   "id": 2,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": true,
+   "first_frame": 0,
+   "last_frame": 157,
+   "hits": 158,
+   "inside_hits": 116,
+   "max_conf": 0.9092,
+   "best_frame": 114,
+   "best_box": [
+    501.8,
+    7.0,
+    575.6,
+    126.7
+   ]
+  },
+  {
+   "id": 3,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": true,
+   "first_frame": 0,
+   "last_frame": 180,
+   "hits": 181,
+   "inside_hits": 166,
+   "max_conf": 0.8823,
+   "best_frame": 142,
+   "best_box": [
+    91.8,
+    320.0,
+    169.4,
+    420.4
+   ]
+  },
+  {
+   "id": 5,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": true,
+   "first_frame": 21,
+   "last_frame": 310,
+   "hits": 290,
+   "inside_hits": 190,
+   "max_conf": 0.9204,
+   "best_frame": 183,
+   "best_box": [
+    766.7,
+    396.0,
+    892.0,
+    503.0
+   ]
+  },
+  {
+   "id": 8,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": true,
+   "first_frame": 141,
+   "last_frame": 307,
+   "hits": 167,
+   "inside_hits": 118,
+   "max_conf": 0.9219,
+   "best_frame": 294,
+   "best_box": [
+    8.1,
+    158.3,
+    101.4,
+    282.0
+   ]
+  },
+  {
+   "id": 11,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": true,
+   "first_frame": 157,
+   "last_frame": 233,
+   "hits": 76,
+   "inside_hits": 30,
+   "max_conf": 0.8613,
+   "best_frame": 189,
+   "best_box": [
+    1126.9,
+    14.0,
+    1256.4,
+    174.1
+   ]
+  },
+  {
+   "id": 13,
+   "class": "Plastic_ETC",
+   "class_id": 7,
+   "counted": false,
+   "first_frame": 160,
+   "last_frame": 161,
+   "hits": 2,
+   "inside_hits": 0,
+   "max_conf": 0.4495,
+   "best_frame": 160,
+   "best_box": [
+    1230.7,
+    110.8,
+    1278.1,
+    271.3
+   ]
+  },
+  {
+   "id": 16,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": false,
+   "first_frame": 167,
+   "last_frame": 232,
+   "hits": 66,
+   "inside_hits": 0,
+   "max_conf": 0.9072,
+   "best_frame": 203,
+   "best_box": [
+    0.0,
+    596.8,
+    210.2,
+    654.3
+   ]
+  },
+  {
+   "id": 17,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": false,
+   "first_frame": 182,
+   "last_frame": 182,
+   "hits": 1,
+   "inside_hits": 0,
+   "max_conf": 0.4785,
+   "best_frame": 182,
+   "best_box": [
+    0.0,
+    208.0,
+    17.6,
+    315.1
+   ]
+  },
+  {
+   "id": 19,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": true,
+   "first_frame": 194,
+   "last_frame": 346,
+   "hits": 153,
+   "inside_hits": 133,
+   "max_conf": 0.9116,
+   "best_frame": 315,
+   "best_box": [
+    624.2,
+    63.7,
+    708.0,
+    162.7
+   ]
+  },
+  {
+   "id": 21,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": false,
+   "first_frame": 206,
+   "last_frame": 258,
+   "hits": 53,
+   "inside_hits": 0,
+   "max_conf": 0.9126,
+   "best_frame": 235,
+   "best_box": [
+    15.9,
+    593.1,
+    175.0,
+    720.0
+   ]
+  },
+  {
+   "id": 22,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": true,
+   "first_frame": 220,
+   "last_frame": 327,
+   "hits": 108,
+   "inside_hits": 87,
+   "max_conf": 0.9229,
+   "best_frame": 279,
+   "best_box": [
+    942.5,
+    119.0,
+    1042.3,
+    237.6
+   ]
+  },
+  {
+   "id": 25,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": true,
+   "first_frame": 239,
+   "last_frame": 325,
+   "hits": 87,
+   "inside_hits": 41,
+   "max_conf": 0.9058,
+   "best_frame": 312,
+   "best_box": [
+    25.9,
+    399.9,
+    105.6,
+    557.2
+   ]
+  },
+  {
+   "id": 27,
+   "class": "Glass",
+   "class_id": 6,
+   "counted": true,
+   "first_frame": 259,
+   "last_frame": 394,
+   "hits": 120,
+   "inside_hits": 95,
+   "max_conf": 0.9082,
+   "best_frame": 346,
+   "best_box": [
+    265.3,
+    305.4,
+    355.7,
+    417.9
+   ]
+  },
+  {
+   "id": 29,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": true,
+   "first_frame": 267,
+   "last_frame": 436,
+   "hits": 170,
+   "inside_hits": 124,
+   "max_conf": 0.9209,
+   "best_frame": 364,
+   "best_box": [
+    417.8,
+    273.8,
+    507.4,
+    420.6
+   ]
+  },
+  {
+   "id": 30,
+   "class": "Styrofoam_Box",
+   "class_id": 10,
+   "counted": false,
+   "first_frame": 268,
+   "last_frame": 287,
+   "hits": 16,
+   "inside_hits": 0,
+   "max_conf": 0.5098,
+   "best_frame": 287,
+   "best_box": [
+    885.4,
+    607.8,
+    1162.0,
+    718.2
+   ]
+  },
+  {
+   "id": 34,
+   "class": "Glass",
+   "class_id": 6,
+   "counted": true,
+   "first_frame": 280,
+   "last_frame": 297,
+   "hits": 18,
+   "inside_hits": 18,
+   "max_conf": 0.897,
+   "best_frame": 291,
+   "best_box": [
+    594.1,
+    546.7,
+    685.5,
+    658.8
+   ]
+  },
+  {
+   "id": 38,
+   "class": "Styrofoam_Piece",
+   "class_id": 5,
+   "counted": true,
+   "first_frame": 289,
+   "last_frame": 450,
+   "hits": 160,
+   "inside_hits": 116,
+   "max_conf": 0.8188,
+   "best_frame": 374,
+   "best_box": [
+    431.7,
+    219.3,
+    569.9,
+    388.2
+   ]
+  },
+  {
+   "id": 40,
+   "class": "Rope",
+   "class_id": 1,
+   "counted": false,
+   "first_frame": 291,
+   "last_frame": 304,
+   "hits": 11,
+   "inside_hits": 1,
+   "max_conf": 0.5088,
+   "best_frame": 292,
+   "best_box": [
+    1213.9,
+    428.2,
+    1274.1,
+    711.4
+   ]
+  },
+  {
+   "id": 48,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": true,
+   "first_frame": 305,
+   "last_frame": 309,
+   "hits": 3,
+   "inside_hits": 3,
+   "max_conf": 0.728,
+   "best_frame": 305,
+   "best_box": [
+    514.6,
+    487.5,
+    603.0,
+    598.4
+   ]
+  },
+  {
+   "id": 49,
+   "class": "Plastic_ETC",
+   "class_id": 7,
+   "counted": true,
+   "first_frame": 305,
+   "last_frame": 410,
+   "hits": 103,
+   "inside_hits": 57,
+   "max_conf": 0.9307,
+   "best_frame": 364,
+   "best_box": [
+    884.1,
+    4.8,
+    1167.4,
+    288.1
+   ]
+  },
+  {
+   "id": 51,
+   "class": "Plastic_ETC",
+   "class_id": 7,
+   "counted": true,
+   "first_frame": 307,
+   "last_frame": 456,
+   "hits": 150,
+   "inside_hits": 106,
+   "max_conf": 0.9106,
+   "best_frame": 335,
+   "best_box": [
+    1061.2,
+    424.1,
+    1236.4,
+    629.8
+   ]
+  },
+  {
+   "id": 52,
+   "class": "Rope",
+   "class_id": 1,
+   "counted": true,
+   "first_frame": 308,
+   "last_frame": 413,
+   "hits": 102,
+   "inside_hits": 77,
+   "max_conf": 0.5688,
+   "best_frame": 315,
+   "best_box": [
+    1092.9,
+    328.9,
+    1259.0,
+    515.6
+   ]
+  },
+  {
+   "id": 57,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": false,
+   "first_frame": 316,
+   "last_frame": 318,
+   "hits": 3,
+   "inside_hits": 0,
+   "max_conf": 0.6582,
+   "best_frame": 318,
+   "best_box": [
+    0.0,
+    681.8,
+    75.9,
+    720.0
+   ]
+  },
+  {
+   "id": 58,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": false,
+   "first_frame": 320,
+   "last_frame": 321,
+   "hits": 2,
+   "inside_hits": 0,
+   "max_conf": 0.5391,
+   "best_frame": 320,
+   "best_box": [
+    0.0,
+    675.2,
+    42.6,
+    720.0
+   ]
+  },
+  {
+   "id": 62,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": false,
+   "first_frame": 324,
+   "last_frame": 326,
+   "hits": 2,
+   "inside_hits": 2,
+   "max_conf": 0.4456,
+   "best_frame": 326,
+   "best_box": [
+    388.8,
+    395.6,
+    480.5,
+    508.8
+   ]
+  },
+  {
+   "id": 70,
+   "class": "Rope",
+   "class_id": 1,
+   "counted": false,
+   "first_frame": 339,
+   "last_frame": 343,
+   "hits": 5,
+   "inside_hits": 0,
+   "max_conf": 0.4072,
+   "best_frame": 343,
+   "best_box": [
+    1208.6,
+    0.0,
+    1263.7,
+    97.8
+   ]
+  },
+  {
+   "id": 71,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": true,
+   "first_frame": 342,
+   "last_frame": 391,
+   "hits": 50,
+   "inside_hits": 27,
+   "max_conf": 0.8862,
+   "best_frame": 356,
+   "best_box": [
+    84.8,
+    638.0,
+    330.3,
+    692.9
+   ]
+  },
+  {
+   "id": 73,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": true,
+   "first_frame": 344,
+   "last_frame": 409,
+   "hits": 66,
+   "inside_hits": 28,
+   "max_conf": 0.916,
+   "best_frame": 369,
+   "best_box": [
+    99.8,
+    578.1,
+    313.2,
+    668.4
+   ]
+  },
+  {
+   "id": 85,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": true,
+   "first_frame": 375,
+   "last_frame": 547,
+   "hits": 173,
+   "inside_hits": 115,
+   "max_conf": 0.9229,
+   "best_frame": 497,
+   "best_box": [
+    351.1,
+    99.5,
+    431.2,
+    261.7
+   ]
+  },
+  {
+   "id": 86,
+   "class": "Rope",
+   "class_id": 1,
+   "counted": false,
+   "first_frame": 376,
+   "last_frame": 376,
+   "hits": 1,
+   "inside_hits": 0,
+   "max_conf": 0.3794,
+   "best_frame": 376,
+   "best_box": [
+    1252.9,
+    1.5,
+    1277.5,
+    227.2
+   ]
+  },
+  {
+   "id": 87,
+   "class": "Rope",
+   "class_id": 1,
+   "counted": false,
+   "first_frame": 378,
+   "last_frame": 406,
+   "hits": 28,
+   "inside_hits": 0,
+   "max_conf": 0.8066,
+   "best_frame": 392,
+   "best_box": [
+    1178.4,
+    0.0,
+    1248.4,
+    141.3
+   ]
+  },
+  {
+   "id": 88,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": false,
+   "first_frame": 392,
+   "last_frame": 397,
+   "hits": 6,
+   "inside_hits": 0,
+   "max_conf": 0.7153,
+   "best_frame": 393,
+   "best_box": [
+    0.0,
+    103.0,
+    63.1,
+    201.1
+   ]
+  },
+  {
+   "id": 96,
+   "class": "Rope",
+   "class_id": 1,
+   "counted": false,
+   "first_frame": 408,
+   "last_frame": 417,
+   "hits": 10,
+   "inside_hits": 0,
+   "max_conf": 0.6636,
+   "best_frame": 412,
+   "best_box": [
+    1054.8,
+    0.0,
+    1230.9,
+    109.4
+   ]
+  },
+  {
+   "id": 102,
+   "class": "Glass",
+   "class_id": 6,
+   "counted": true,
+   "first_frame": 413,
+   "last_frame": 565,
+   "hits": 152,
+   "inside_hits": 117,
+   "max_conf": 0.915,
+   "best_frame": 527,
+   "best_box": [
+    476.5,
+    73.1,
+    601.7,
+    208.6
+   ]
+  },
+  {
+   "id": 104,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": true,
+   "first_frame": 424,
+   "last_frame": 457,
+   "hits": 34,
+   "inside_hits": 7,
+   "max_conf": 0.8848,
+   "best_frame": 432,
+   "best_box": [
+    14.0,
+    662.5,
+    285.5,
+    714.6
+   ]
+  },
+  {
+   "id": 111,
+   "class": "Rope",
+   "class_id": 1,
+   "counted": true,
+   "first_frame": 447,
+   "last_frame": 552,
+   "hits": 74,
+   "inside_hits": 49,
+   "max_conf": 0.5889,
+   "best_frame": 505,
+   "best_box": [
+    160.0,
+    160.4,
+    358.5,
+    359.6
+   ]
+  },
+  {
+   "id": 117,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": false,
+   "first_frame": 459,
+   "last_frame": 459,
+   "hits": 1,
+   "inside_hits": 0,
+   "max_conf": 0.5469,
+   "best_frame": 459,
+   "best_box": [
+    0.0,
+    531.7,
+    31.2,
+    608.5
+   ]
+  },
+  {
+   "id": 119,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": true,
+   "first_frame": 470,
+   "last_frame": 602,
+   "hits": 133,
+   "inside_hits": 96,
+   "max_conf": 0.9082,
+   "best_frame": 548,
+   "best_box": [
+    190.4,
+    331.8,
+    369.0,
+    408.8
+   ]
+  },
+  {
+   "id": 120,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": true,
+   "first_frame": 475,
+   "last_frame": 614,
+   "hits": 140,
+   "inside_hits": 125,
+   "max_conf": 0.9189,
+   "best_frame": 489,
+   "best_box": [
+    1184.8,
+    508.5,
+    1250.4,
+    587.8
+   ]
+  },
+  {
+   "id": 123,
+   "class": "Glass",
+   "class_id": 6,
+   "counted": false,
+   "first_frame": 488,
+   "last_frame": 492,
+   "hits": 5,
+   "inside_hits": 0,
+   "max_conf": 0.7153,
+   "best_frame": 491,
+   "best_box": [
+    0.0,
+    670.5,
+    49.5,
+    719.9
+   ]
+  },
+  {
+   "id": 124,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": false,
+   "first_frame": 490,
+   "last_frame": 504,
+   "hits": 15,
+   "inside_hits": 0,
+   "max_conf": 0.9033,
+   "best_frame": 497,
+   "best_box": [
+    0.0,
+    656.7,
+    136.1,
+    720.0
+   ]
+  },
+  {
+   "id": 127,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": true,
+   "first_frame": 500,
+   "last_frame": 546,
+   "hits": 44,
+   "inside_hits": 31,
+   "max_conf": 0.895,
+   "best_frame": 509,
+   "best_box": [
+    1222.4,
+    112.7,
+    1257.6,
+    198.1
+   ]
+  },
+  {
+   "id": 129,
+   "class": "Rope",
+   "class_id": 1,
+   "counted": false,
+   "first_frame": 505,
+   "last_frame": 528,
+   "hits": 24,
+   "inside_hits": 0,
+   "max_conf": 0.6343,
+   "best_frame": 520,
+   "best_box": [
+    1150.7,
+    0.1,
+    1249.2,
+    387.4
+   ]
+  },
+  {
+   "id": 130,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": false,
+   "first_frame": 506,
+   "last_frame": 507,
+   "hits": 2,
+   "inside_hits": 0,
+   "max_conf": 0.543,
+   "best_frame": 506,
+   "best_box": [
+    0.0,
+    614.4,
+    37.2,
+    694.4
+   ]
+  },
+  {
+   "id": 136,
+   "class": "Rope",
+   "class_id": 1,
+   "counted": false,
+   "first_frame": 521,
+   "last_frame": 582,
+   "hits": 62,
+   "inside_hits": 0,
+   "max_conf": 0.9062,
+   "best_frame": 556,
+   "best_box": [
+    0.0,
+    514.9,
+    314.1,
+    720.0
+   ]
+  },
+  {
+   "id": 137,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": true,
+   "first_frame": 528,
+   "last_frame": 662,
+   "hits": 135,
+   "inside_hits": 119,
+   "max_conf": 0.9126,
+   "best_frame": 543,
+   "best_box": [
+    1184.6,
+    454.5,
+    1252.8,
+    521.2
+   ]
+  },
+  {
+   "id": 146,
+   "class": "Styrofoam_Piece",
+   "class_id": 5,
+   "counted": false,
+   "first_frame": 538,
+   "last_frame": 540,
+   "hits": 3,
+   "inside_hits": 0,
+   "max_conf": 0.4785,
+   "best_frame": 538,
+   "best_box": [
+    352.7,
+    621.3,
+    611.8,
+    720.0
+   ]
+  },
+  {
+   "id": 149,
+   "class": "Styrofoam_Piece",
+   "class_id": 5,
+   "counted": true,
+   "first_frame": 544,
+   "last_frame": 618,
+   "hits": 75,
+   "inside_hits": 33,
+   "max_conf": 0.7759,
+   "best_frame": 565,
+   "best_box": [
+    169.1,
+    503.6,
+    464.4,
+    708.3
+   ]
+  },
+  {
+   "id": 151,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": true,
+   "first_frame": 550,
+   "last_frame": 695,
+   "hits": 146,
+   "inside_hits": 110,
+   "max_conf": 0.9229,
+   "best_frame": 625,
+   "best_box": [
+    276.9,
+    372.3,
+    389.0,
+    468.1
+   ]
+  },
+  {
+   "id": 152,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": true,
+   "first_frame": 550,
+   "last_frame": 642,
+   "hits": 92,
+   "inside_hits": 69,
+   "max_conf": 0.8809,
+   "best_frame": 635,
+   "best_box": [
+    4.7,
+    327.7,
+    60.8,
+    422.1
+   ]
+  },
+  {
+   "id": 158,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": false,
+   "first_frame": 561,
+   "last_frame": 564,
+   "hits": 4,
+   "inside_hits": 0,
+   "max_conf": 0.5698,
+   "best_frame": 562,
+   "best_box": [
+    271.0,
+    0.0,
+    356.6,
+    48.6
+   ]
+  },
+  {
+   "id": 171,
+   "class": "Rope",
+   "class_id": 1,
+   "counted": false,
+   "first_frame": 588,
+   "last_frame": 594,
+   "hits": 5,
+   "inside_hits": 0,
+   "max_conf": 0.4561,
+   "best_frame": 590,
+   "best_box": [
+    0.0,
+    624.3,
+    244.3,
+    720.0
+   ]
+  },
+  {
+   "id": 173,
+   "class": "Rope",
+   "class_id": 1,
+   "counted": false,
+   "first_frame": 596,
+   "last_frame": 600,
+   "hits": 5,
+   "inside_hits": 0,
+   "max_conf": 0.355,
+   "best_frame": 596,
+   "best_box": [
+    0.0,
+    596.8,
+    187.3,
+    718.9
+   ]
+  },
+  {
+   "id": 174,
+   "class": "Glass",
+   "class_id": 6,
+   "counted": true,
+   "first_frame": 598,
+   "last_frame": 712,
+   "hits": 114,
+   "inside_hits": 75,
+   "max_conf": 0.9028,
+   "best_frame": 607,
+   "best_box": [
+    1215.9,
+    266.9,
+    1253.4,
+    415.7
+   ]
+  },
+  {
+   "id": 177,
+   "class": "Rope",
+   "class_id": 1,
+   "counted": false,
+   "first_frame": 601,
+   "last_frame": 641,
+   "hits": 29,
+   "inside_hits": 0,
+   "max_conf": 0.8677,
+   "best_frame": 616,
+   "best_box": [
+    921.6,
+    434.9,
+    1280.0,
+    720.0
+   ]
+  },
+  {
+   "id": 187,
+   "class": "PET_Bottle",
+   "class_id": 2,
+   "counted": false,
+   "first_frame": 622,
+   "last_frame": 635,
+   "hits": 14,
+   "inside_hits": 2,
+   "max_conf": 0.7217,
+   "best_frame": 634,
+   "best_box": [
+    498.0,
+    618.0,
+    600.8,
+    715.4
+   ]
+  },
+  {
+   "id": 190,
+   "class": "Rope",
+   "class_id": 1,
+   "counted": true,
+   "first_frame": 630,
+   "last_frame": 819,
+   "hits": 139,
+   "inside_hits": 38,
+   "max_conf": 0.7671,
+   "best_frame": 707,
+   "best_box": [
+    574.6,
+    42.8,
+    970.0,
+    422.8
+   ]
+  },
+  {
+   "id": 195,
+   "class": "Glass",
+   "class_id": 6,
+   "counted": true,
+   "first_frame": 634,
+   "last_frame": 756,
+   "hits": 108,
+   "inside_hits": 96,
+   "max_conf": 0.7417,
+   "best_frame": 665,
+   "best_box": [
+    355.8,
+    498.6,
+    418.3,
+    594.6
+   ]
+  },
+  {
+   "id": 200,
+   "class": "Rope",
+   "class_id": 1,
+   "counted": false,
+   "first_frame": 640,
+   "last_frame": 690,
+   "hits": 49,
+   "inside_hits": 0,
+   "max_conf": 0.5747,
+   "best_frame": 663,
+   "best_box": [
+    35.6,
+    547.1,
+    294.3,
+    719.1
+   ]
+  },
+  {
+   "id": 206,
+   "class": "PET_Bottle",
+   "class_id": 2,
+   "counted": false,
+   "first_frame": 651,
+   "last_frame": 651,
+   "hits": 1,
+   "inside_hits": 1,
+   "max_conf": 0.3943,
+   "best_frame": 651,
+   "best_box": [
+    428.0,
+    552.8,
+    490.7,
+    648.8
+   ]
+  },
+  {
+   "id": 207,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": true,
+   "first_frame": 652,
+   "last_frame": 899,
+   "hits": 248,
+   "inside_hits": 197,
+   "max_conf": 0.9106,
+   "best_frame": 664,
+   "best_box": [
+    1209.2,
+    466.0,
+    1257.9,
+    545.9
+   ]
+  },
+  {
+   "id": 214,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": true,
+   "first_frame": 674,
+   "last_frame": 899,
+   "hits": 226,
+   "inside_hits": 224,
+   "max_conf": 0.8965,
+   "best_frame": 688,
+   "best_box": [
+    1212.6,
+    484.5,
+    1259.1,
+    572.5
+   ]
+  },
+  {
+   "id": 217,
+   "class": "Glass",
+   "class_id": 6,
+   "counted": false,
+   "first_frame": 675,
+   "last_frame": 675,
+   "hits": 1,
+   "inside_hits": 1,
+   "max_conf": 0.4961,
+   "best_frame": 675,
+   "best_box": [
+    307.2,
+    463.3,
+    369.2,
+    559.3
+   ]
+  },
+  {
+   "id": 220,
+   "class": "Plastic_ETC",
+   "class_id": 7,
+   "counted": true,
+   "first_frame": 676,
+   "last_frame": 748,
+   "hits": 73,
+   "inside_hits": 53,
+   "max_conf": 0.8931,
+   "best_frame": 698,
+   "best_box": [
+    1148.0,
+    109.1,
+    1248.2,
+    186.8
+   ]
+  },
+  {
+   "id": 245,
+   "class": "Rope",
+   "class_id": 1,
+   "counted": false,
+   "first_frame": 699,
+   "last_frame": 705,
+   "hits": 7,
+   "inside_hits": 0,
+   "max_conf": 0.3757,
+   "best_frame": 705,
+   "best_box": [
+    0.0,
+    385.9,
+    83.9,
+    720.0
+   ]
+  },
+  {
+   "id": 249,
+   "class": "Metal",
+   "class_id": 4,
+   "counted": true,
+   "first_frame": 705,
+   "last_frame": 899,
+   "hits": 191,
+   "inside_hits": 61,
+   "max_conf": 0.7891,
+   "best_frame": 807,
+   "best_box": [
+    4.2,
+    50.3,
+    368.1,
+    521.5
+   ]
+  },
+  {
+   "id": 261,
+   "class": "Plastic_ETC",
+   "class_id": 7,
+   "counted": false,
+   "first_frame": 724,
+   "last_frame": 732,
+   "hits": 9,
+   "inside_hits": 0,
+   "max_conf": 0.6582,
+   "best_frame": 727,
+   "best_box": [
+    656.1,
+    670.2,
+    805.1,
+    720.0
+   ]
+  },
+  {
+   "id": 262,
+   "class": "Rope",
+   "class_id": 1,
+   "counted": false,
+   "first_frame": 726,
+   "last_frame": 726,
+   "hits": 1,
+   "inside_hits": 0,
+   "max_conf": 0.5898,
+   "best_frame": 726,
+   "best_box": [
+    673.1,
+    0.0,
+    874.9,
+    166.4
+   ]
+  },
+  {
+   "id": 276,
+   "class": "Plastic_ETC",
+   "class_id": 7,
+   "counted": true,
+   "first_frame": 737,
+   "last_frame": 899,
+   "hits": 130,
+   "inside_hits": 116,
+   "max_conf": 0.8501,
+   "best_frame": 772,
+   "best_box": [
+    503.6,
+    550.6,
+    597.7,
+    668.0
+   ]
+  },
+  {
+   "id": 279,
+   "class": "PET_Bottle",
+   "class_id": 2,
+   "counted": false,
+   "first_frame": 741,
+   "last_frame": 741,
+   "hits": 1,
+   "inside_hits": 1,
+   "max_conf": 0.3594,
+   "best_frame": 741,
+   "best_box": [
+    18.9,
+    251.5,
+    80.9,
+    347.5
+   ]
+  },
+  {
+   "id": 284,
+   "class": "Plastic_ETC",
+   "class_id": 7,
+   "counted": false,
+   "first_frame": 745,
+   "last_frame": 753,
+   "hits": 9,
+   "inside_hits": 0,
+   "max_conf": 0.6895,
+   "best_frame": 746,
+   "best_box": [
+    939.6,
+    0.6,
+    1065.1,
+    42.2
+   ]
+  }
+ ]
+}
