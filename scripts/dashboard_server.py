@@ -1,10 +1,16 @@
-"""영상 업로드 → Fold1 추론 → 후처리 → 대시보드 갱신 로컬 서버."""
+"""영상 업로드 → YOLO 추론 → 후처리 → 대시보드 갱신 로컬 서버.
+
+사용법
+  python scripts/dashboard_server.py                      # 기본 가중치, GPU 0 이 있으면 GPU
+  python scripts/dashboard_server.py --device cpu --port 8000 --weights models/marine_waste_full_final.pt
+"""
 
 import argparse
 import json
 import shutil
 import tempfile
 import threading
+import traceback
 import uuid
 import warnings
 from datetime import date, time
@@ -13,12 +19,16 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import cv2
+import numpy as np
 
 warnings.filterwarnings('ignore', message="'cgi' is deprecated", category=DeprecationWarning)
-import cgi
+try:
+    import cgi  # Python 3.13+ 에서는 표준 라이브러리에서 제거됨 → legacy-cgi 패키지가 같은 모듈을 제공
+except ModuleNotFoundError as exc:
+    raise SystemExit('Python 3.13 이상에서는 `pip install legacy-cgi` 가 필요합니다 (requirements.txt 참고).') from exc
 
 from build_dashboard import KO, build, reset_dashboard
-from predict_to_schema import DEFAULT_WEIGHTS, MODEL_VERSION, predict_images
+from predict_to_schema import DEFAULT_WEIGHTS, load_model, model_version_of, predict_images, resolve_device
 
 ROOT = Path(__file__).resolve().parents[1]
 DASH = ROOT / 'dashboard'
@@ -33,6 +43,9 @@ MAX_FRAMES = 300
 MAX_FILES = 20
 MAX_PREVIEWS = 20
 PROCESS_LOCK = threading.Lock()  # ponytail: 단일 GPU/CPU 직렬 처리, 동시 업로드가 필요하면 작업 큐로 교체.
+# 실행 인자로 덮어쓴다 (__main__). 모델은 predict_to_schema.load_model 이 가중치별로 한 번만 읽는다.
+SETTINGS = argparse.Namespace(weights=DEFAULT_WEIGHTS, imgsz=960, device='cpu',
+                              model_version=model_version_of(DEFAULT_WEIGHTS))
 
 
 def metadata_from_form(form):
@@ -68,7 +81,7 @@ def metadata_from_form(form):
         'capture_time': capture_time or None,
         'device': (form.getfirst('device') or '사용자 업로드').strip(),
         'camera': (form.getfirst('camera') or '').strip() or None,
-        'altitude': altitude if altitude is not None else 0.0,
+        'altitude': altitude,   # 미입력은 None (0m 로 집계하지 않음)
         'lat': lat,
         'lon': lon,
         'site_name': (form.getfirst('site_name') or '').strip() or None,
@@ -166,14 +179,17 @@ def analyze_media(media_path, original_name, confidence, interval, dataset, meta
         kind = 'video'
     part_file = Path(work) / f'part_{index:02d}.json'
     predict_images(
-        DEFAULT_WEIGHTS, images, part_file, confidence, 960, MODEL_VERSION,
+        SETTINGS.weights, images, part_file, confidence, SETTINGS.imgsz, SETTINGS.model_version,
         site_id=f'upload-{batch_token}', dataset=dataset,
         capture_date=metadata['capture_date'], capture_time=metadata['capture_time'],
-        device=metadata['device'] or ('Image upload' if kind == 'image' else 'Video upload'),
-        camera=metadata['camera'], altitude=metadata['altitude'],
+        device=metadata['device'], camera=metadata['camera'], altitude=metadata['altitude'],
         lat=metadata['lat'], lon=metadata['lon'], site_name=metadata['site_name'],
+        gtype=f'{kind}-{dataset}', infer_device=SETTINGS.device,
     )
     docs = json.loads(part_file.read_text(encoding='utf-8'))
+    for doc, image in zip(docs, images):   # 임시 파일명(input_00.jpg·frame_*.jpg) 대신 원본 파일명
+        frame = int(image.stem.removeprefix('frame_')) if kind == 'video' else None
+        doc['imagePath'] = original_name if frame is None else f'{original_name}#frame={frame}'
     previews = make_previews(images, docs, original_name, batch_token, index, preview_limit)
     return docs, {
         'file': original_name,
@@ -205,9 +221,9 @@ def process_batch(media_files, confidence, interval, dataset, metadata):
     prediction_file.write_text(json.dumps(all_docs, ensure_ascii=False, indent=1), encoding='utf-8')
     detections = sum(detail['detections'] for detail in details)
     if detections:
-        build('predictions', prediction_file, confidence)
+        build('predictions', prediction_file, confidence, upload=True)
     else:
-        reset_dashboard(len(all_docs), True, f'{MODEL_VERSION} 모델 출력 · 탐지 0건')
+        reset_dashboard(len(all_docs), True, f'{SETTINGS.model_version} 모델 출력 · 탐지 0건', confidence)
     return {
         'files': len(details),
         'file_names': [detail['file'] for detail in details],
@@ -234,7 +250,8 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         path = urlparse(self.path).path
         if path == '/api/health':
-            self.send_json(200, {'ok': True, 'max_files': MAX_FILES, 'max_bytes': MAX_UPLOAD_BYTES})
+            self.send_json(200, {'ok': True, 'max_files': MAX_FILES, 'max_bytes': MAX_UPLOAD_BYTES,
+                                 'model': SETTINGS.model_version, 'device': SETTINGS.device})
             return
         if path == '/':
             self.send_response(302)
@@ -247,22 +264,31 @@ class Handler(SimpleHTTPRequestHandler):
         if urlparse(self.path).path != '/api/analyze':
             self.send_json(404, {'error': '지원하지 않는 경로입니다.'})
             return
-        length = int(self.headers.get('Content-Length', '0'))
-        if not 0 < length <= MAX_UPLOAD_BYTES:
+        length = self.headers.get('Content-Length', '')
+        length = int(length) if length.isdigit() else 0
+        if length > MAX_UPLOAD_BYTES:
             self.send_json(413, {'error': '파일은 500MB 이하만 업로드할 수 있습니다.'})
             return
         try:
+            content_type = self.headers.get('Content-Type', '')
+            if not length or not content_type.startswith('multipart/form-data'):
+                raise ValueError('업로드할 파일이 없습니다. multipart/form-data 의 media 필드로 이미지나 영상을 보내세요.')
             form = cgi.FieldStorage(
                 fp=self.rfile,
                 headers=self.headers,
-                environ={'REQUEST_METHOD': 'POST', 'CONTENT_TYPE': self.headers.get('Content-Type', '')},
+                environ={'REQUEST_METHOD': 'POST', 'CONTENT_TYPE': content_type},
             )
+            if 'media' not in form:
+                raise ValueError('업로드할 파일이 없습니다. media 필드로 이미지나 영상을 보내세요.')
             uploads = form['media']
             uploads = uploads if isinstance(uploads, list) else [uploads]
             if not 1 <= len(uploads) <= MAX_FILES:
                 raise ValueError(f'파일은 한 번에 최대 {MAX_FILES}개까지 선택할 수 있습니다.')
-            confidence = float(form.getfirst('confidence', '25'))
-            interval = float(form.getfirst('interval', '1'))
+            try:
+                confidence = float(form.getfirst('confidence', '25'))
+                interval = float(form.getfirst('interval', '1'))
+            except ValueError as exc:
+                raise ValueError('신뢰도와 프레임 간격은 숫자로 입력하세요.') from exc
             dataset = form.getfirst('dataset', 'coast')
             if not 1 <= confidence <= 100 or not 0.25 <= interval <= 10:
                 raise ValueError('신뢰도 또는 프레임 간격 값이 범위를 벗어났습니다.')
@@ -285,11 +311,12 @@ class Handler(SimpleHTTPRequestHandler):
                 with PROCESS_LOCK:
                     result = process_batch(media_files, confidence, interval, dataset, metadata)
             self.send_json(200, result)
-        except (KeyError, TypeError, ValueError) as exc:
+        except ValueError as exc:
             self.send_json(400, {'error': str(exc)})
         except Exception as exc:
-            print(f'processing failed: {exc}')
-            self.send_json(500, {'error': '파일 처리 중 오류가 발생했습니다. 서버 로그를 확인하세요.'})
+            traceback.print_exc()   # stderr
+            detail = f'{type(exc).__name__}: {exc}'[:200]
+            self.send_json(500, {'error': f'파일 처리 중 오류가 발생했습니다 ({detail}). 서버 로그를 확인하세요.'})
 
 
 def self_test():
@@ -310,6 +337,8 @@ def self_test():
 
     metadata = metadata_from_form(Form())
     assert metadata['altitude'] == 12.5 and metadata['lat'] == 34.31 and metadata['site_name'] == '완도 시험지'
+    Form.values = {'capture_date': '2026-07-31', 'device': 'Mavic 3'}
+    assert metadata_from_form(Form())['altitude'] is None                  # 고도 미입력은 0m 가 아님
     Form.values = {'capture_date': '2026-07-31', 'device': 'Mavic 3', 'lat': '34.31'}
     try:
         metadata_from_form(Form())
@@ -323,11 +352,22 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--host', default='127.0.0.1')
     parser.add_argument('--port', type=int, default=8000)
+    parser.add_argument('--weights', default=str(DEFAULT_WEIGHTS))
+    parser.add_argument('--imgsz', type=int, default=960)
+    parser.add_argument('--device', default=None, help="'0'·'cpu' (기본: GPU 0 이 있으면 GPU, 없으면 cpu)")
     parser.add_argument('--self-test', action='store_true')
     args = parser.parse_args()
     if args.self_test:
         self_test()
     else:
+        SETTINGS.weights, SETTINGS.imgsz = Path(args.weights), args.imgsz
+        SETTINGS.device, SETTINGS.model_version = resolve_device(args.device), model_version_of(args.weights)
+        if not SETTINGS.weights.is_file():
+            raise SystemExit(f'가중치 파일이 없습니다: {SETTINGS.weights}')
+        # 시작할 때 한 번 읽고 예열해 첫 업로드가 느리지 않게 한다
+        load_model(SETTINGS.weights).predict(np.zeros((64, 64, 3), np.uint8), imgsz=SETTINGS.imgsz, device=SETTINGS.device,
+                                             quantize=16 if SETTINGS.device != 'cpu' else None, rect=False, verbose=False)
+        print(f'모델 {SETTINGS.model_version} · device={SETTINGS.device} · imgsz={SETTINGS.imgsz}')
         reset_dashboard()
         print(f'대시보드: http://{args.host}:{args.port}')
         ThreadingHTTPServer((args.host, args.port), Handler).serve_forever()

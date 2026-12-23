@@ -106,6 +106,7 @@ h1{font-size:34px;line-height:1.25;font-weight:850;margin:15px 0 0;letter-spacin
 h2{font-size:27px;font-weight:850;margin:11px 0 0;letter-spacing:-.03em;text-wrap:balance;scroll-margin-top:24px}
 .sdesc{font-size:13px;color:var(--mut);margin:9px 0 0;line-height:1.7;text-wrap:pretty}
 .grid{display:grid;gap:30px}
+.grid>*{min-width:0}   /* 1fr 트랙이 표 최소폭만큼 늘어나 좁은 화면에서 가로 넘침이 생기지 않도록 — 표는 .table-scroll 안에서 스크롤 */
 .g3{grid-template-columns:1fr 1fr .82fr}
 .g2{grid-template-columns:1fr 1fr}
 .g21{grid-template-columns:1.35fr 1fr}
@@ -230,11 +231,66 @@ select,input[type=text]{min-height:44px;font-family:inherit;font-size:13px;paddi
 .view{display:none} .view.on{display:block}
 .mt26{margin-top:26px}.mt34{margin-top:34px}.mb26{margin-bottom:26px}
 .disc{font-size:12px;color:var(--mut);line-height:1.75;background:var(--panel);padding:13px 15px;border-left:3px solid var(--accent-deep)}
+
+/* 위험도 설정 */
+.tag.ex{border-style:dashed;color:var(--mut)}
+.tag.cus{border-color:var(--signal);color:var(--signal)}
+button.tag{font-family:inherit;background:#fff;cursor:pointer}
+button.tag:hover{background:var(--signal);color:#fff}
+.risk-flag[hidden]{display:none}
+.rk-link{padding:0;color:var(--accent-deep);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.g-rk{grid-template-columns:1fr 1.2fr}
+.rk-lab{display:block;font-size:12px;letter-spacing:.03em;color:var(--mut);font-weight:750;margin-bottom:7px}
+.rk-btns{display:flex;gap:6px;flex-wrap:wrap}
+.rk-head,.rk-row{display:grid;gap:10px;align-items:center;
+  grid-template-columns:28px 22px minmax(110px,1.1fr) minmax(130px,1.3fr) 34px 52px 62px minmax(110px,1fr) 94px}
+.rk-head{font-size:11px;letter-spacing:.03em;color:var(--mut);font-weight:750;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.rk-head .num{text-align:right}
+.rk-list{list-style:none;margin:0;padding:0}
+.rk-row{border-bottom:1px solid var(--line2);padding:2px 0;font-size:12px;background:#fff}
+.rk-row:hover{background:#F3F9FD}
+.rk-n{font-weight:850;color:var(--accent-deep);font-variant-numeric:tabular-nums;text-align:right}
+.rk-handle{height:44px;padding:13px 5px;cursor:grab;touch-action:none;
+  background:radial-gradient(circle,#8BA2B1 1.3px,transparent 1.7px) 0 0/6px 6px content-box}
+.rk-handle:hover{background-color:var(--line2)}
+.rk-nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk-nm span{color:var(--mut);font-size:11px;margin-left:6px}
+.rk-row input[type=range]{width:100%;margin:0;accent-color:var(--accent-deep)}
+.rk-v{font-size:13px;font-weight:850;text-align:right;font-variant-numeric:tabular-nums}
+.rk-lv{justify-self:start}
+.rk-ct{text-align:right;font-variant-numeric:tabular-nums}
+.rk-sh{display:grid;grid-template-columns:1fr 44px;gap:8px;align-items:center}
+.rk-sh .tk{height:7px;background:var(--track);position:relative}
+.rk-sh .fl{height:7px;background:var(--accent-deep);position:absolute;left:0;top:0}
+.rk-sh b{text-align:right;font-variant-numeric:tabular-nums}
+.rk-mv{display:flex;gap:6px}
+.rk-mv .btn{width:44px;padding:0;font-size:15px;border-color:var(--line)}
+.rk-mv .btn:hover:not(:disabled){border-color:var(--ink)}
+.rk-mv .btn:disabled{opacity:.3;cursor:default;background:#fff;color:var(--ink)}
+.rk-row.dragging{opacity:.55;background:var(--panel)}
+.rk-row.drop-before{box-shadow:inset 0 3px 0 var(--accent-deep)}
+.rk-row.drop-after{box-shadow:inset 0 -3px 0 var(--accent-deep)}
+.rk-row.moved{animation:rkflash 1.4s ease-out}
+@keyframes rkflash{from{background:#FCEBD3}to{background:#fff}}
+body.rk-drag,body.rk-drag *{cursor:grabbing!important;user-select:none}
+.rk-foot{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.rk-foot .cnote{margin:0;flex:1;min-width:260px}
+.rk-sub{display:block;color:var(--mut);font-size:11px;margin-top:3px;font-weight:400}
+.table-scroll table.rk-tbl{min-width:500px}
+@media(max-width:820px){
+  .rk-head{display:none}
+  .rk-row{grid-template-columns:24px 22px minmax(0,1fr) 52px 44px 44px;row-gap:0;column-gap:8px;padding:8px 0;
+    grid-template-areas:"rk hd nm lv mv mv" "rk hd sl sl ro ro" "rk hd sh sh ct ct"}
+  .rk-n{grid-area:rk}.rk-handle{grid-area:hd}.rk-nm{grid-area:nm}.rk-row input[type=range]{grid-area:sl}
+  .rk-v{grid-area:ro;text-align:left}.rk-lv{grid-area:lv}.rk-ct{grid-area:ct;text-align:left;color:var(--mut)}
+  .rk-sh{grid-area:sh}.rk-mv{grid-area:mv;justify-content:flex-end}
+  .rk-ct::after{content:'건'}
+}
 @media(max-width:980px){
   .wrap{padding:26px 20px 44px}
   .kpis{grid-template-columns:repeat(2,1fr)}
   .kpi{border-left:0;padding-left:0}
-  .g3,.g2,.g21,.g12{grid-template-columns:1fr}
+  .g3,.g2,.g21,.g12,.g-rk{grid-template-columns:1fr}
   h1{font-size:28px}h2{font-size:23px}
   .lrow{grid-template-columns:1fr;gap:4px}
   .analysis-files{grid-template-columns:1fr}.preview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -251,7 +307,7 @@ select,input[type=text]{min-height:44px;font-family:inherit;font-size:13px;paddi
   .bar{grid-template-columns:92px 1fr 44px}.bar .dv{grid-column:2/-1;text-align:left}
 }
 @media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}.skip,.tab{transition:none}
+  html{scroll-behavior:auto}.skip,.tab{transition:none}.rk-row.moved{animation:none}
 }
 </style>
 </head>
@@ -293,6 +349,7 @@ select,input[type=text]{min-height:44px;font-family:inherit;font-size:13px;paddi
     <button class="tab on" id="tab-v0" type="button" role="tab" aria-selected="true" aria-controls="v0" data-v="v0">참고 데이터 현황</button>
     <button class="tab" id="tab-v1" type="button" role="tab" aria-selected="false" aria-controls="v1" tabindex="-1" data-v="v1">탐지 상세</button>
     <button class="tab" id="tab-v2" type="button" role="tab" aria-selected="false" aria-controls="v2" tabindex="-1" data-v="v2">재활용 분류</button>
+    <button class="tab" id="tab-v4" type="button" role="tab" aria-selected="false" aria-controls="v4" tabindex="-1" data-v="v4">위험도 설정</button>
     <button class="tab" id="tab-v3" type="button" role="tab" aria-selected="false" aria-controls="v3" tabindex="-1" data-v="v3">수거 계획</button>
   </div>
   <hr class="rule" id="analysis-rule">
@@ -347,7 +404,8 @@ select,input[type=text]{min-height:44px;font-family:inherit;font-size:13px;paddi
       </div>
     </div>
     <hr class="rule">
-    <div class="ctitle">클래스별 정량화 상세 <span class="sfx">열 제목 버튼으로 정렬</span></div>
+    <div class="ctitle">클래스별 정량화 상세 <button class="tag cus risk-flag" type="button" data-tab="v4" hidden></button>
+      <span class="sfx">열 제목 버튼으로 정렬</span></div>
     <div class="table-scroll" tabindex="0" role="region" aria-label="클래스별 정량화 상세 표">
     <table id="t-cls"><thead><tr>
       <th class="s" aria-sort="none"><button class="sort-btn" type="button" data-k="ko">클래스</button></th>
@@ -386,11 +444,12 @@ select,input[type=text]{min-height:44px;font-family:inherit;font-size:13px;paddi
     <hr class="rule">
     <div class="grid g2">
       <div>
-        <div class="ctitle">위험도 × 자원순환 매트릭스 <span class="src off">전체</span></div>
+        <div class="ctitle">위험도 × 자원순환 매트릭스 <span class="src off">전체</span>
+          <button class="tag cus risk-flag" type="button" data-tab="v4" hidden></button></div>
         <div class="table-scroll" tabindex="0" role="region" aria-label="위험도와 자원순환 매트릭스 표">
         <table id="t-mtx"><thead><tr><th>위험도</th><th class="num">자원순환 가능 (Y)</th>
           <th class="num">전문처리 (N)</th><th class="num">합계</th></tr></thead><tbody></tbody></table></div>
-        <p class="cnote">위험도 높음(유리·금속·폐그물·밧줄) 객체는 수거 시 안전장비와 전용 적재가 필요하며 우선순위 점수에 30% 가중됩니다.</p>
+        <p class="cnote" id="s2-haznote"></p>
       </div>
       <div>
         <div class="ctitle">클래스별 재활용 판정 근거 <span class="src off">전체</span></div>
@@ -400,11 +459,65 @@ select,input[type=text]{min-height:44px;font-family:inherit;font-size:13px;paddi
     <p class="cnote mt26">※ 자원순환 판정은 확정이 아니라 재질 기반 선별 안내입니다. 오염도·내용물·파손 상태는 현장 확인이 필요합니다. (PRD 8.4)</p>
   </section>
 
+  <!-- 위험도 설정 -->
+  <section class="view" id="v4" role="tabpanel" aria-labelledby="tab-v4" hidden>
+    <div class="snum">R I S K</div>
+    <h2>클래스별 위험도 설정</h2>
+    <p class="sdesc">클래스마다 위험 점수(0–10점)를 정하거나 순위를 옮기면 권역 위험도와 수거 우선순위·지도·동선, 위험도 매트릭스, 고위험 KPI가
+    즉시 다시 계산됩니다. 기본값은 기존 3단계 기준(높음 10 · 보통 5 · 낮음 1.5점)과 같으며, 설정은 이 브라우저에 저장됩니다.</p>
+
+    <div class="ctrls mt26">
+      <div><span class="rk-lab" id="rk-preset-lab">프리셋</span>
+        <div class="rk-btns" id="rk-presets" role="group" aria-labelledby="rk-preset-lab"></div></div>
+      <div><span class="rk-lab">설정 파일</span>
+        <div class="rk-btns">
+          <button class="btn sm" type="button" id="rk-export">설정 내보내기</button>
+          <label class="btn sm file-trigger" for="rk-import" style="cursor:pointer">가져오기
+            <input class="sr-only" type="file" id="rk-import" name="risk_settings" accept=".json,application/json"></label>
+          <button class="btn sm" type="button" id="rk-reset">초기화</button></div></div>
+      <span class="weight-total" id="rk-status"></span>
+    </div>
+
+    <div class="mt34">
+      <div class="ctitle">위험 점수 순위표 <span class="src smp">표본</span>
+        <span class="sfx">점 무늬를 끌거나 ↑↓ 버튼으로 순위 변경</span></div>
+      <div class="rk-head" aria-hidden="true"><span>#</span><span></span><span>클래스</span><span>위험 점수 (0–10)</span>
+        <span></span><span>등급</span><span class="num">표본 객체</span><span>위험 기여 비중</span><span>순위 이동</span></div>
+      <ol class="rk-list" id="rk-list" aria-label="클래스별 위험 점수, 점수 높은 순"></ol>
+      <div class="rk-foot">
+        <button class="btn sm" type="button" id="rk-spread">순위대로 점수 고르게 배분</button>
+        <p class="cnote">등급은 점수에서 정해집니다 — 7점 이상 <b>높음</b> · 3.5점 이상 <b>보통</b> · 0.5–3점 <b>낮음</b> · 0점 <b>제외</b>(위험도 계산에서 빠짐).
+        순위를 옮긴 클래스는 새 위치 바로 아래 클래스의 점수를 받습니다(맨 아래로 옮기면 바로 위 클래스의 점수). 고르게 배분은 제외 클래스를 그대로 둡니다.</p>
+      </div>
+      <p class="cnote" id="rk-msg" role="status" aria-live="polite"></p>
+    </div>
+
+    <hr class="rule">
+    <div class="grid g-rk">
+      <div>
+        <div class="ctitle">클래스 위험 기여도 순위 <span class="src smp">표본</span>
+          <span class="sfx">막대=위험 기여 · 얇은선=객체 수 비중</span></div>
+        <div id="rk-cls"></div>
+        <p class="cnote">위험 기여 = 표본 객체 수 × 위험 점수. 오른쪽 ▲▼는 객체 수만으로 매긴 순위와 비교한 변화입니다.</p>
+      </div>
+      <div>
+        <div class="ctitle">위험 권역 순위 · 상위 10 <span class="src smp">표본</span>
+          <span class="sfx">권역을 누르면 수거 계획으로 이동</span></div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="위험 권역 순위 표">
+        <table id="rk-site" class="rk-tbl"><thead><tr><th class="num" style="width:26px">#</th><th>권역</th>
+          <th class="num">위험 밀도</th><th>주요 기여 클래스</th><th class="num">기본 대비</th></tr></thead><tbody></tbody></table></div>
+        <p class="cnote">위험 밀도 = Σ(위험 점수 × 객체 수) ÷ 이미지 수. 기본 대비는 기본 위험도로 매긴 순위와의 차이입니다.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- 03 -->
   <section class="view" id="v3" role="tabpanel" aria-labelledby="tab-v3" hidden>
     <div class="snum">0 3</div>
     <h2>수거 최적화 통합 대시보드</h2>
-    <p class="sdesc">퇴적 밀도·위험도·자원순환성·최신성을 결합한 우선순위 점수로 수거 일정과 방문 동선을 배분합니다.</p>
+    <p class="sdesc">퇴적 밀도·위험도·자원순환성·최신성을 결합한 우선순위 점수로 수거 일정과 방문 동선을 배분합니다.
+    위험도는 <button class="row-btn rk-link" type="button" data-tab="v4">위험도 설정</button>의 클래스별 점수로 계산합니다.
+    <button class="tag cus risk-flag" type="button" data-tab="v4" hidden></button></p>
 
     <div class="disc mt26" id="coord-disc"></div>
 
@@ -441,7 +554,8 @@ select,input[type=text]{min-height:44px;font-family:inherit;font-size:13px;paddi
         <p class="cnote" id="coord-status" role="status" aria-live="polite"></p>
       </div>
       <div>
-        <div class="ctitle">수거 우선순위 <span class="src smp">표본</span></div>
+        <div class="ctitle">수거 우선순위 <span class="src smp">표본</span>
+          <button class="tag cus risk-flag" type="button" data-tab="v4" hidden></button></div>
         <div class="table-scroll" tabindex="0" role="region" aria-label="수거 우선순위 표">
         <table id="t-site"><thead><tr>
           <th style="width:24px"></th><th class="num" style="width:30px">#</th><th>권역</th>
@@ -520,6 +634,55 @@ const vbars=(h,l,rows,fmt)=>{const m=Math.max(...rows.map(r=>r.v));
   $(h).innerHTML=rows.map(r=>`<div class="vb"><span class="cv">${fmt?fmt(r.v):nf(r.v)}</span>
     <span class="col" style="height:${(r.v/m*88).toFixed(1)}%"></span></div>`).join('');
   $(l).innerHTML=rows.map(r=>`<span>${r.k}</span>`).join('');};
+const saveFile=(name,text,type)=>{const a=document.createElement('a'),url=URL.createObjectURL(new Blob([text],{type}));
+  a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);};
+
+/* ══ 위험도 점수 — 클래스별 0–10점, 화면의 모든 위험도 지표가 이 값 하나에서 나온다 ══ */
+const CODES=D.classes.map(c=>c.code), CK=Object.fromEntries(D.classes.map(c=>[c.code,c])),
+  KO2C=Object.fromEntries(D.classes.map(c=>[c.ko,c.code]));
+// 기본값 = 빌드 스크립트의 HAZW(높음 1.0 · 보통 0.5 · 낮음 0.15) × 10 → 구워진 site.haz 와 같은 값
+const DEF=Object.fromEntries(D.classes.map(c=>[c.code,{high:10,mid:5,low:1.5}[c.haz]??5]));
+const PRESETS=[['기본',DEF],
+  ['어구·유령어업 중심',{Net:10,Rope:10,Plastic_Buoy:8,Plastic_Buoy_China:8,Styrofoam_Buoy:7.5,Metal:6,
+    Styrofoam_Box:4,Glass:2.5,Styrofoam_Piece:2,Plastic_ETC:2,PET_Bottle:1}],
+  ['미세플라스틱 중심',{Styrofoam_Piece:10,Styrofoam_Buoy:10,Styrofoam_Box:9,Plastic_ETC:7,Plastic_Buoy:6,
+    Plastic_Buoy_China:6,PET_Bottle:5.5,Rope:5,Net:5,Glass:1,Metal:1}],
+  ['안전사고 중심',{Glass:10,Metal:10,Net:7,Rope:7,Plastic_Buoy:4,Plastic_Buoy_China:4,Styrofoam_Buoy:3,
+    Styrofoam_Box:3,PET_Bottle:2,Plastic_ETC:2,Styrofoam_Piece:1}],
+  ['균등',Object.fromEntries(CODES.map(c=>[c,5]))],
+].map(([name,set])=>[name,Object.fromEntries(CODES.map(c=>[c,set[c]??DEF[c]]))]);
+const RISK_KEY='marine-risk-settings';
+const snap=v=>Math.min(10,Math.max(0,Math.round(v*2)/2));
+const LV=sc=>sc>=7?['높음','hi']:sc>=3.5?['보통','mi']:sc>0?['낮음','']:['제외','ex'];
+const same=(a,b)=>CODES.every(c=>a[c]===b[c]);
+const riskName=()=>(PRESETS.find(([,p])=>same(RS,p))||['사용자 설정'])[0];
+const riskCustom=()=>!same(RS,DEF);
+const rankOrder=base=>[...base].sort((a,b)=>RS[b]-RS[a]);   // 안정 정렬 → 동점은 사용자 순서 유지
+// 저장본·가져온 파일 공통 검증: 모르는 코드는 무시, 값은 0–10·0.5 단위로, 빠진 클래스는 기본값
+function parseRisk(obj){
+  const src=obj&&typeof obj==='object'&&!Array.isArray(obj)?(obj.scores&&typeof obj.scores==='object'?obj.scores:obj):null;
+  if(!src||Array.isArray(src))return null;
+  const sc={...DEF};let n=0;
+  for(const[k,v] of Object.entries(src)){
+    const x=typeof v==='number'?v:typeof v==='string'&&v.trim()?+v:NaN;
+    if(CODES.includes(k)&&Number.isFinite(x)){sc[k]=snap(x);n++;}
+  }
+  if(!n)return null;
+  const ord=Array.isArray(obj.order)?obj.order.filter((c,i,a)=>CODES.includes(c)&&a.indexOf(c)===i):[];
+  return {sc,ord:[...ord,...CODES.filter(c=>!ord.includes(c))],n};
+}
+let RS={...DEF}, ORDER=CODES;
+try{const p=parseRisk(JSON.parse(localStorage.getItem(RISK_KEY)));if(p){RS=p.sc;ORDER=p.ord;}}catch(e){}
+ORDER=rankOrder(ORDER);
+function saveRisk(){try{localStorage.setItem(RISK_KEY,JSON.stringify({version:1,scores:RS,order:ORDER}));}catch(e){}}
+// 권역 위험도: Σ(점수/10 × 객체 수)/객체 수 → 권역 간 min-max ×100 (build_dashboard.py build_sites 와 같은 식)
+function siteHaz(sc){
+  const raw=D.sites.map(s=>s.obj?Object.entries(s.cls).reduce((t,[k,v])=>t+(KO2C[k]?sc[KO2C[k]]/10*v:0),0)/s.obj:0);
+  const lo=Math.min(...raw),hi=Math.max(...raw);
+  return raw.map(r=>raw.length===1?50:hi===lo?0:+((r-lo)/(hi-lo)*100).toFixed(1));
+}
+const hazRate=sc=>{const t=D.classes.reduce((a,c)=>a+c.n,0);
+  return t?+(D.classes.filter(c=>sc[c.code]>=7).reduce((a,c)=>a+c.n,0)/t*100).toFixed(1):0;};
 
 function activateTab(button,sync=true){
   $$('#tabs .tab').forEach(tab=>{
@@ -553,20 +716,25 @@ document.body.classList.toggle('no-analysis',!D.meta.analysis_ready);
 if(D.meta.analysis_ready&&!K.objects){
   $('#result-empty').style.display='block';
   $('#result-empty b').textContent='해양쓰레기 탐지 0건';
-  $('#result-empty span').textContent=`${nf(K.images)}장을 분석했지만 탐지 민감도 25% 이상인 쓰레기가 없습니다. 다른 파일을 분석하거나 원본 화질을 확인하세요.`;
+  $('#result-empty span').textContent=`${nf(K.images)}장을 분석했지만 탐지 민감도 ${D.meta.conf??25}% 이상인 쓰레기가 없습니다. 다른 파일을 분석하거나 원본 화질을 확인하세요.`;
 }
 $('#foot-src').textContent = D.meta.analysis_ready
   ? `탐지 모델 출력 · ${nf(K.images)}장 · ${nf(K.objects)}건`
   : '업로드 분석 대기';
-$('#kpis').innerHTML=[
- ['전체 이미지', nf(K.images),'장','업로드 입력'],
- ['전체 탐지 객체', nf(K.objects),'건','Fold1 · confidence ≥ 25'],
- ['탐지 클래스', K.classes,'종','실제 탐지 종류'],
- ['이미지당 객체', K.obj_per_img,'건','모델 출력 실측'],
- ['자원순환 가능', K.recycle_rate+'%','','탐지 객체 기준'],
- ['고위험 객체', K.hazard_rate+'%','','유리·금속·그물·밧줄'],
-].map(([l,v,u,s])=>`<div class="kpi"><div class="lab">${l}</div>
-  <div class="val">${v}${u?`<u>${u}</u>`:''}</div><div class="sub">${s}</div></div>`).join('');
+function renderKpis(){
+  const hi=D.classes.filter(c=>RS[c.code]>=7),
+    names=!hi.length?'위험도 높음 클래스 없음':hi.length>4?`위험도 높음 ${hi.length}종`:hi.map(c=>esc(c.ko)).join(', ');
+  $('#kpis').innerHTML=[
+   ['전체 이미지', nf(K.images),'장','업로드 입력'],
+   ['전체 탐지 객체', nf(K.objects),'건','모델 출력 · confidence ≥ '+(D.meta.conf??25)],
+   ['탐지 클래스', K.classes,'종','실제 탐지 종류'],
+   ['이미지당 객체', K.obj_per_img,'건','모델 출력 실측'],
+   ['자원순환 가능', K.recycle_rate+'%','','탐지 객체 기준'],
+   ['고위험 객체', (K.objects?hazRate(RS):K.hazard_rate)+'%','',(riskCustom()?'<em>사용자 위험도</em> · ':'')+names],
+  ].map(([l,v,u,s])=>`<div class="kpi"><div class="lab">${l}</div>
+    <div class="val">${v}${u?`<u>${u}</u>`:''}</div><div class="sub">${s}</div></div>`).join('');
+}
+renderKpis();
 
 /* 통합 현황 */
 $('#ov-desc').textContent=`${D.meta.source} · 공식 구축량 ${nf(OF.images.total)}장 / ${nf(OF.total_obj)}객체 · `
@@ -580,7 +748,7 @@ vbars('#ov-hist','#ov-histl',D.hist.map(h=>({k:h.b+'건',v:h.n})));
 $('#ov-org').innerHTML=bars(D.origins.map(o=>({k:o.k,v:o.n})),{fmt:v=>nf(v)});
 $('#ov-gt').innerHTML=bars(D.gtypes.map(o=>({k:o.k,v:o.n})),{alt:1,fmt:v=>nf(v)});
 $('#ov-alt').innerHTML=D.alt.map(a=>`<div class="prow"><span>비행고도 ${a.k}</span><b>${nf(a.n)}장</b></div>`).join('');
-$('#ov-dev').innerHTML='주요 기체<br>'+D.devices.map(d=>`${d.k} ${nf(d.n)}장`).join(' · ');
+$('#ov-dev').innerHTML='주요 기체<br>'+D.devices.map(d=>`${esc(d.k)} ${nf(d.n)}장`).join(' · ');
 
 /* 01 */
 $('#s1-desc').textContent=`객체 탐지 → 클래스별 수량·탐지 면적비 산출 → 권역별 퇴적 밀도 환산 · `
@@ -604,19 +772,18 @@ $('#s1-note').textContent=`구성비·객체 수는 데이터설명서 p.2 공�
 let cs={k:'off_n',d:-1};
 function renderCls(){
   const rows=[...D.classes].sort((a,b)=>{const k=cs.k;let x=a[k],y=b[k];
-    if(k==='haz'){const o={high:3,mid:2,low:1};x=o[x];y=o[y];}
+    if(k==='haz'){x=RS[a.code];y=RS[b.code];}
     if(k==='dev_coast'){x=Math.abs(x);y=Math.abs(y);}
     return (x>y?1:x<y?-1:0)*cs.d;});
   const mx=Math.max(...rows.map(r=>r.off_n));
-  const HZ={high:['높음','hi'],mid:['보통','mi'],low:['낮음','']};
-  $('#t-cls tbody').innerHTML=rows.map(c=>`<tr>
+  $('#t-cls tbody').innerHTML=rows.map(c=>{const[l,t]=LV(RS[c.code]);return `<tr>
     <td><b>${c.ko}</b> <span style="color:var(--mut);font-size:11px" translate="no">${c.code}</span></td>
     <td class="num"><b>${nf(c.off_n)}</b></td><td class="num">${c.off_pct}%</td>
     <td class="num"><span class="mini"><i style="width:${(c.off_n/mx*100).toFixed(1)}%"></i></span></td>
     <td class="num">${nf(c.n)}</td>
     <td class="num ${Math.abs(c.dev_coast)>=1?'hot':''}">${c.dev_coast>0?'+':''}${c.dev_coast}%p</td>
     <td><span class="tag ${c.recy?'y':''}">${c.recy?'가능 Y':'전문처리 N'}</span></td>
-    <td><span class="tag ${HZ[c.haz][1]}">${HZ[c.haz][0]}</span></td></tr>`).join('');
+    <td><span class="tag ${t}">${l}</span> <span style="color:var(--mut);font-size:11px">${RS[c.code]}점</span></td></tr>`;}).join('');
 }
 $$('#t-cls .sort-btn').forEach(button=>button.addEventListener('click',()=>{
   const k=button.dataset.k;cs={k,d:cs.k===k?-cs.d:-1};
@@ -635,15 +802,25 @@ const BC=['#0F6E86','#8EC8D5','#C8DBE4'];
 $('#s2-stack').innerHTML=OF.branch.map((b,i)=>`<i style="width:${b.pct}%;background:${BC[i]}"></i>`).join('');
 $('#s2-leg').innerHTML=OF.branch.map((b,i)=>
   `<div><span class="sw" style="background:${BC[i]}"></span>${b.name}<b style="margin-left:auto">${b.pct}% · ${nf(b.n)}건</b></div>`).join('');
-const mtx={high:[0,0],mid:[0,0],low:[0,0]};
-D.classes.forEach(c=>{mtx[c.haz][c.recy?0:1]+=c.off_n});
-const HZK={high:'높음',mid:'보통',low:'낮음'};
-$('#t-mtx tbody').innerHTML=Object.keys(mtx).map(h=>{const[y,n]=mtx[h];
-  return `<tr><td><b>${HZK[h]}</b></td><td class="num">${nf(y)}</td><td class="num">${nf(n)}</td>
-  <td class="num"><b>${nf(y+n)}</b></td></tr>`;}).join('')
- +`<tr><td><b>합계</b></td><td class="num"><b>${nf(Object.values(mtx).reduce((s,v)=>s+v[0],0))}</b></td>
-  <td class="num"><b>${nf(Object.values(mtx).reduce((s,v)=>s+v[1],0))}</b></td>
-  <td class="num"><b>${nf(OF.total_obj)}</b></td></tr>`;
+function renderMtx(){   // 등급은 현재 위험 점수에서 파생 — 제외(0점) 행은 해당 클래스가 있을 때만
+  const RANGE={높음:'7–10점',보통:'3.5–6.5점',낮음:'0.5–3점',제외:'0점'},mtx={높음:[0,0],보통:[0,0],낮음:[0,0],제외:[0,0]};
+  D.classes.forEach(c=>{mtx[LV(RS[c.code])[0]][c.recy?0:1]+=c.off_n});
+  if(!D.classes.some(c=>!RS[c.code]))delete mtx.제외;
+  $('#t-mtx tbody').innerHTML=Object.keys(mtx).map(h=>{const[y,n]=mtx[h];
+    return `<tr><td><b>${h}</b> <span style="color:var(--mut);font-size:11px">${RANGE[h]}</span></td><td class="num">${nf(y)}</td>
+    <td class="num">${nf(n)}</td><td class="num"><b>${nf(y+n)}</b></td></tr>`;}).join('')
+   +`<tr><td><b>합계</b></td><td class="num"><b>${nf(Object.values(mtx).reduce((s,v)=>s+v[0],0))}</b></td>
+    <td class="num"><b>${nf(Object.values(mtx).reduce((s,v)=>s+v[1],0))}</b></td>
+    <td class="num"><b>${nf(OF.total_obj)}</b></td></tr>`;
+  renderHazNote();
+}
+function renderHazNote(){
+  const hi=D.classes.filter(c=>RS[c.code]>=7).map(c=>esc(c.ko)),w=W(),t=(w.p+w.h+w.r+w.f)||1;
+  $('#s2-haznote').innerHTML=(hi.length?`위험도 높음(${hi.join(', ')}) 객체는 수거 시 안전장비와 전용 적재가 필요합니다. `
+    :'현재 설정에는 위험도 높음(7점 이상) 클래스가 없습니다. ')
+   +`클래스별 위험 점수로 권역 위험도를 계산하며, 수거 우선순위 점수에 ${Math.round(w.h/t*100)}% 가중됩니다.
+    점수는 <button class="row-btn rk-link" type="button" data-tab="v4">위험도 설정</button> 탭에서 바꿀 수 있습니다.`;
+}
 $('#s2-cls').innerHTML=[...D.classes].sort((a,b)=>b.off_n-a.off_n).map(c=>
   `<div class="prow"><span>${c.ko}</span><span style="display:flex;gap:8px;align-items:center">
    <span class="tag ${c.recy?'y':''}">${c.recy?'Y':'N'}</span>
@@ -651,6 +828,8 @@ $('#s2-cls').innerHTML=[...D.classes].sort((a,b)=>b.off_n-a.off_n).map(c=>
 
 /* ══ 03 ══ */
 const S=D.sites.map(s=>({...s,demo:s.demo!==false}));
+function applySiteHaz(){const h=siteHaz(RS);S.forEach((s,i)=>{s.haz=h[i];});}   // S 는 D.sites 사본 — D 는 그대로
+applySiteHaz();
 $('#topn-all').textContent=`전체 ${nf(S.length)}`;
 let sel=new Set((pageParams.get('sites')||'').split(',').filter(id=>S.some(site=>site.id===id))), active=null,
   realCoord=S.every(s=>!s.demo);
@@ -677,7 +856,7 @@ const W=()=>({p:+$('#w1').value,h:+$('#w2').value,r:+$('#w3').value,f:+$('#w4').
 function updateWeightTotal(){
   const w=W(),total=w.p+w.h+w.r+w.f,node=$('#weight-total');
   node.textContent=total===100?'합계 100%':`합계 ${nf(total)}% · 자동 정규화`;
-  node.classList.toggle('warn',total!==100);
+  node.classList.toggle('warn',total!==100);renderHazNote();
 }
 function syncState(){
   const url=new URL(location.href);
@@ -685,7 +864,7 @@ function syncState(){
   if(sel.size)url.searchParams.set('sites',[...sel].join(','));else url.searchParams.delete('sites');
   history.replaceState(null,'',url);
 }
-function scored(){const w=W(),t=(w.p+w.h+w.r+w.f)||1,gt=$('#fgt').value;
+function scored(all){const w=W(),t=(w.p+w.h+w.r+w.f)||1,gt=all?'':$('#fgt').value;
   return S.filter(s=>!gt||s.gtype===gt).map(s=>({...s,
     sc:+((s.pollution*w.p+s.haz*w.h+s.recyS*w.r+s.fresh*w.f)/t).toFixed(1)})).sort((a,b)=>b.sc-a.sc);}
 const eta=sc=>sc>=75?'D+1':sc>=55?'D+3':sc>=40?'D+5':'D+7';
@@ -697,9 +876,9 @@ if(WX){
   $('#wx-note').hidden=true;
 }
 let ss={k:'score',d:-1};
-function view(){let r=scored();
+function view(all){let r=scored();
   if(ss.k!=='score')r.sort((a,b)=>((a[ss.k]>b[ss.k])?1:(a[ss.k]<b[ss.k])?-1:0)*ss.d);
-  return r.slice(0,+$('#topn').value);}
+  return all?r:r.slice(0,+$('#topn').value);}
 
 function renderSites(){
   const rows=view();
@@ -707,7 +886,7 @@ function renderSites(){
     <td><label class="check-hit"><input type="checkbox" data-ck="${s.id}" ${sel.has(s.id)?'checked':''}>
       <span class="sr-only">${esc(s.id)} ${esc(s.region)} 수거 경로에 포함</span></label></td>
     <td class="num">${i+1}</td>
-    <td><button class="row-btn" type="button" data-site="${s.id}"><b>${s.id}</b> ${s.region}
+    <td><button class="row-btn" type="button" data-site="${s.id}"><b>${s.id}</b> ${esc(s.region)}
       <span style="display:block;color:var(--mut);font-size:11px;margin-top:3px">${df(s.date)} · ${s.gtype} · ${nf(s.imgs)}장</span></button></td>
     <td class="num">${s.dens}</td><td class="num">${s.recy_pct}%</td><td class="num">${wxCell(s)}</td>
     <td class="num hot">${s.sc}</td><td class="num">${eta(s.sc)}</td></tr>`).join('');
@@ -747,17 +926,17 @@ function drawLeaflet(rows){
   const mx=Math.max(...rows.map(r=>r.dens),1);
   rows.forEach(s=>{
     const m=L.circleMarker([s.lat,s.lon],markerStyle(s,mx,active===s.id)).addTo(layer);
-    m.bindPopup(`<b>${s.id} · ${s.region}</b><br>
+    m.bindPopup(`<b>${s.id} · ${esc(s.region)}</b><br>
       우선순위 <b style="color:#0F6E86">${s.sc}</b> · 권장 ${eta(s.sc)}<br>
       퇴적 밀도 ${s.dens}건/장 · 면적비 ${s.ratio}%<br>
       자원순환 가능 ${s.recy_pct}% · ${nf(s.imgs)}장 / ${nf(s.obj)}객체<br>
       주요 유형 ${s.top.map(t=>t.ko).join(', ')}<br>
-      <span style="color:#576E7D">${df(s.date)} · ${s.device} · ${s.gtype}</span>`);
+      <span style="color:#576E7D">${df(s.date)} · ${esc(s.device)} · ${s.gtype}</span>`);
     m.on('click',()=>{active=s.id;renderSites();});
     const marker=m.getElement();
     if(marker){
       marker.setAttribute('tabindex','0');marker.setAttribute('role','button');
-      marker.setAttribute('aria-label',`${s.id} ${s.region}, 우선순위 ${s.sc}, 상세 보기`);
+      marker.setAttribute('aria-label',`${s.id} ${esc(s.region)}, 우선순위 ${s.sc}, 상세 보기`);
       marker.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){
         event.preventDefault();active=s.id;renderSites();$('#detail').focus();
       }});
@@ -775,7 +954,7 @@ function drawSvg(rows){
     <text x="${PX(lo)}" y="444" font-size="8" fill="#576E7D" text-anchor="middle">${n1(lo)}</text>`;
   const dots=rows.map(s=>{const r=4+Math.sqrt(s.dens/mx)*11,o=(0.16+s.sc/100*0.74).toFixed(2),on=active===s.id;
     return `<g class="site" data-id="${s.id}" tabindex="0" role="button"
-      aria-label="${s.id} ${s.region}, 우선순위 ${s.sc}, 상세 보기"><circle cx="${PX(s.lon).toFixed(1)}" cy="${PY(s.lat).toFixed(1)}"
+      aria-label="${s.id} ${esc(s.region)}, 우선순위 ${s.sc}, 상세 보기"><circle cx="${PX(s.lon).toFixed(1)}" cy="${PY(s.lat).toFixed(1)}"
       r="${r.toFixed(1)}" fill="rgba(15,110,134,${o})" stroke="${on?'#102B3A':'#fff'}" stroke-width="${on?1.6:.8}"/>
       ${r>8||on?`<text class="dot-lab" x="${PX(s.lon).toFixed(1)}" y="${(PY(s.lat)-r-3).toFixed(1)}" text-anchor="middle">${s.id}</text>`:''}</g>`;}).join('');
   $('#map').innerHTML=`<rect width="420" height="470" fill="#F8FBFE"/>${g}
@@ -817,7 +996,7 @@ $('#csvin').onchange=e=>{
     lines.slice(1).forEach(l=>{const c=l.split(',');
       const t=S.find(s=>s.id===(c[iI]||'').trim());
       const la=parseFloat(c[iA]), lo=parseFloat(c[iO]);
-      if(t&&isFinite(la)&&isFinite(lo)){t.lat=la;t.lon=lo;t.demo=false;n++;}});
+      if(t&&isFinite(la)&&isFinite(lo)){t.lat=la;t.lon=lo;t.demo=false;t.no_loc=false;n++;}});
     realCoord = S.every(s=>!s.demo);
     $('#mapsrc').className='src '+(realCoord?'off':'demo');
     $('#mapsrc').textContent=realCoord?'실좌표':'시연 좌표 · 일부 대체';
@@ -834,8 +1013,8 @@ function renderDetail(){
   if(!s){$('#detail').innerHTML='';return;} active=s.id;
   const cls=Object.entries(s.cls).slice(0,6), mx=Math.max(...cls.map(c=>c[1]));
   $('#detail').innerHTML=`<div class="dhead"><span class="id">${s.id.split('').join(' ')}</span>
-    <span class="rg">${s.region}</span><span class="src ${s.demo?'demo':'off'}">${s.demo?'시연 좌표':'실좌표'}</span></div>
-   <p class="dmeta">${df(s.date)} · ${s.device} · ${s.gtype} 배경 · 주요 기인 ${s.origin} · ${nf(s.imgs)}장 / ${nf(s.obj)}객체 · ${s.lat}°N ${s.lon}°E</p>
+    <span class="rg">${esc(s.region)}</span><span class="src ${s.demo?'demo':'off'}">${s.no_loc?'위치 정보 없음':s.demo?'시연 좌표':'실좌표'}</span></div>
+   <p class="dmeta">${df(s.date)} · ${esc(s.device)} · ${s.gtype} 배경 · 주요 기인 ${s.origin} · ${nf(s.imgs)}장 / ${nf(s.obj)}객체 · ${s.no_loc?'좌표 미입력 (지도 위치는 임시)':`${s.lat}°N ${s.lon}°E`}</p>
    <div class="dstats"${WX&&s.dens_pred!=null?' style="grid-template-columns:repeat(5,1fr)"':''}>
      <div><div class="l">퇴적 밀도</div><div class="v">${s.dens}</div></div>
      <div><div class="l">탐지 면적비 (합집합)</div><div class="v">${s.ratio}%</div>
@@ -845,7 +1024,8 @@ function renderDetail(){
      ${WX&&s.dens_pred!=null?`<div><div class="l">예측 밀집도</div><div class="v">${(+s.dens_pred).toFixed(2)}</div>
        <div style="font-size:11px;color:var(--mut);margin-top:4px">상대 위험도 ${s.weather_risk}/100</div></div>`:''}</div>
    ${bars(cls.map(([k,v])=>({k,v})),{max:mx,fmt:v=>nf(v)})}
-   <p class="cnote">세부 점수 — 오염도 ${s.pollution} · 위험도 ${s.haz} · 자원순환성 ${s.recyS} · 최신성 ${s.fresh} → 권장 수거 시점 <b>${eta(s.sc)}</b></p>
+   <p class="cnote">세부 점수 — 오염도 ${s.pollution} · 위험도 ${s.haz}${riskCustom()?` <span class="tag cus">${esc(riskName())}</span>`:''}
+     · 자원순환성 ${s.recyS} · 최신성 ${s.fresh} → 권장 수거 시점 <b>${eta(s.sc)}</b></p>
    ${WX?`<p class="cnote">${esc(WX.caveat)}</p>`:''}`;
 }
 const hav=(a,b)=>{const R=6371,t=x=>x*Math.PI/180,dA=t(b.lat-a.lat),dO=t(b.lon-a.lon);
@@ -860,7 +1040,7 @@ function renderRoute(){
     const nx=left.shift(),km=hav(cur,nx);tot+=km;out.push({...nx,km});cur=nx;}
   lastRoute=out;
   $('#route').innerHTML=out.map((s,i)=>`<div class="rstep"><span class="n">${String(i+1).padStart(2,'0')}</span>
-    <span><b>${s.id}</b> ${s.region} <span style="color:var(--mut)">· ${eta(s.sc)} · ${s.top[0].ko}</span></span>
+    <span><b>${s.id}</b> ${esc(s.region)} <span style="color:var(--mut)">· ${eta(s.sc)} · ${s.top[0].ko}</span></span>
     <span class="km">${n1(s.km)} km</span></div>`).join('')
    +`<div class="rstep" style="border-bottom:0"><span class="n">Σ</span>
      <span><b>총 ${out.length}개 권역</b> · 출발 ${d[0]}${realCoord?'':' · 시연 좌표 기준'}</span>
@@ -870,11 +1050,12 @@ $('#btn-top5').onclick=()=>{sel=new Set(scored().slice(0,5).map(s=>s.id));render
 $('#depot').onchange=()=>{renderRoute();syncState();};
 $('#btn-csv').onclick=()=>{
   const rows=lastRoute.length?lastRoute:view();
-  const head=['seq','site_id','region','lat','lon','coord_source','date','images','objects','density','area_ratio_pct','recycle_pct','priority_score','eta','top_class'];
-  const body=rows.map((s,i)=>[i+1,s.id,s.region,s.lat,s.lon,s.demo?'DEMO':'REAL',s.date,s.imgs,s.obj,s.dens,s.ratio,s.recy_pct,s.sc,eta(s.sc),s.top[0].ko]);
-  const csv='﻿'+[head,...body].map(r=>r.join(',')).join('\n');
-  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
-  a.href=url;a.download='collection_priority.csv';a.click();URL.revokeObjectURL(url);
+  const head=['seq','site_id','region','lat','lon','coord_source','date','images','objects','density','area_ratio_pct','recycle_pct','priority_score','eta','top_class',
+    'hazard_score','risk_profile','risk_scores'];
+  const prof=riskName(),scores=ORDER.map(c=>`${c}=${RS[c]}`).join(';');   // 사용자 위험도와 기본값을 혼동하지 않도록
+  const body=rows.map((s,i)=>[i+1,s.id,s.region,s.lat,s.lon,s.no_loc?'NONE':s.demo?'DEMO':'REAL',s.date,s.imgs,s.obj,s.dens,s.ratio,s.recy_pct,s.sc,eta(s.sc),s.top[0].ko,
+    s.haz,prof,scores]);
+  saveFile('collection_priority.csv','﻿'+[head,...body].map(r=>r.join(',')).join('\n'),'text/csv');
 };
 ['w1','w2','w3','w4'].forEach(id=>$('#'+id).oninput=()=>{
   $('#'+id+'v').textContent=$('#'+id).value+'%';updateWeightTotal();renderSites();renderRoute();syncState();});
@@ -883,8 +1064,149 @@ $('#btn-reset').onclick=()=>{[35,30,20,15].forEach((v,i)=>{const id='w'+(i+1);
 $('#topn').onchange=()=>{renderSites();if(LM)fitAll();syncState();};
 $('#fgt').onchange=()=>{sel=new Set();renderSites();renderRoute();if(LM)fitAll();syncState();};
 
+/* ══ 위험도 설정 ══ */
+const rkList=$('#rk-list');
+const arrow=d=>d>0?`▲${d}`:d<0?`▼${-d}`:'–';
+const shares=()=>{const t=D.classes.reduce((a,c)=>a+c.n*RS[c.code],0)||1;
+  return Object.fromEntries(D.classes.map(c=>[c.code,c.n*RS[c.code]/t*100]));};
+function renderRiskList(focus,flash){
+  const sh=shares(),mx=Math.max(...Object.values(sh))||1;
+  rkList.innerHTML=ORDER.map((code,i)=>{const c=CK[code],v=RS[code],[l,t]=LV(v);
+    return `<li class="rk-row${code===flash?' moved':''}" data-code="${code}">
+      <span class="rk-n">${i+1}</span><span class="rk-handle" aria-hidden="true" title="끌어서 순위 변경"></span>
+      <span class="rk-nm" title="${esc(c.ko)}"><b>${esc(c.ko)}</b><span translate="no">${code}</span></span>
+      <input type="range" min="0" max="10" step="0.5" value="${v}" aria-label="${esc(c.ko)} 위험 점수" aria-valuetext="${v}점, ${l}">
+      <output class="rk-v">${v}</output><span class="tag ${t} rk-lv">${l}</span><span class="rk-ct">${nf(c.n)}</span>
+      <span class="rk-sh"><span class="tk"><i class="fl" style="width:${(sh[code]/mx*100).toFixed(1)}%"></i></span><b>${n1(sh[code])}%</b></span>
+      <span class="rk-mv"><button class="btn sm" type="button" data-mv="-1" aria-label="${esc(c.ko)} 순위 올리기"${i?'':' disabled'}>↑</button
+      ><button class="btn sm" type="button" data-mv="1" aria-label="${esc(c.ko)} 순위 내리기"${i<ORDER.length-1?'':' disabled'}>↓</button></span></li>`;}).join('');
+  if(focus){const row=rkList.querySelector(`[data-code="${focus.code}"]`),el=row?.querySelector(focus.sel);
+    (el&&!el.disabled?el:row?.querySelector('input'))?.focus();}
+}
+function updateRiskLive(){   // 슬라이더 input 중: 행을 다시 그리지 않고 숫자·막대·순위만 갱신 (포커스 유지)
+  const sh=shares(),mx=Math.max(...Object.values(sh))||1;
+  [...rkList.children].forEach(li=>{const code=li.dataset.code,v=RS[code],[l,t]=LV(v),tag=li.querySelector('.rk-lv');
+    li.querySelector('.rk-v').textContent=v;tag.className=`tag ${t} rk-lv`;tag.textContent=l;
+    li.querySelector('input').setAttribute('aria-valuetext',`${v}점, ${l}`);
+    li.querySelector('.fl').style.width=(sh[code]/mx*100).toFixed(1)+'%';li.querySelector('.rk-sh b').textContent=n1(sh[code])+'%';});
+  applySiteHaz();renderRankings();renderRiskStatus();
+}
+const DEF_SITE_RANK=new Map();
+function riskDensity(sc){   // 권역 위험 밀도 = Σ(점수 × 객체 수) / 이미지 수, 최대 기여 클래스
+  return D.sites.map(s=>{let t=0,top=null,tv=0;
+    for(const[k,v] of Object.entries(s.cls)){const x=KO2C[k]?sc[KO2C[k]]*v:0;t+=x;if(x>tv){tv=x;top=k;}}
+    return {s,d:s.imgs?t/s.imgs:0,top,share:t?tv/t*100:0};}).sort((a,b)=>b.d-a.d);
+}
+riskDensity(DEF).forEach((r,i)=>DEF_SITE_RANK.set(r.s.id,i));
+function renderRankings(){
+  const tw=D.classes.reduce((a,c)=>a+c.n*RS[c.code],0)||1,tn=D.classes.reduce((a,c)=>a+c.n,0)||1,
+    byN=[...D.classes].sort((a,b)=>b.n-a.n).map(c=>c.code),
+    rows=[...D.classes].sort((a,b)=>b.n*RS[b.code]-a.n*RS[a.code]||b.n-a.n),
+    m=Math.max(...rows.map(c=>Math.max(c.n*RS[c.code]/tw,c.n/tn)))||1;
+  $('#rk-cls').innerHTML=rows.map((c,i)=>{const w=c.n*RS[c.code]/tw,ni=byN.indexOf(c.code),d=ni-i;
+    return `<div class="bar"><span class="nm" title="${esc(c.ko)}">${i+1}. ${esc(c.ko)}</span>
+      <span class="tk"><i class="fl" style="width:${(w/m*100).toFixed(1)}%"></i><i class="sm" style="width:${(c.n/tn/m*100).toFixed(1)}%"></i></span>
+      <span class="pc">${n1(w*100)}%</span><span class="dv ${d>0?'warn':''}" title="객체 수 순위 ${ni+1}위">${RS[c.code]?arrow(d):'제외'}
+      <span class="sr-only">, 객체 수 순위 ${ni+1}위</span></span></div>`;}).join('');
+  const pr=new Map(scored(true).map((s,i)=>[s.id,[i+1,s.sc]])),top=riskDensity(RS).slice(0,10),mx=top[0]?.d||1;
+  $('#rk-site tbody').innerHTML=top.map((r,i)=>{const d=DEF_SITE_RANK.get(r.s.id)-i,[pi,psc]=pr.get(r.s.id);
+    return `<tr><td class="num">${i+1}</td>
+      <td><button class="row-btn" type="button" data-goto="${r.s.id}"><b>${r.s.id}</b> ${esc(r.s.region)} →
+        <span class="sr-only">수거 계획에서 보기,</span><span class="rk-sub">수거 우선순위 ${pi}위 · ${psc}점</span></button></td>
+      <td class="num"><b>${n1(r.d)}</b> <span class="mini"><i style="width:${(r.d/mx*100).toFixed(1)}%"></i></span></td>
+      <td>${r.top?`${esc(r.top)} <span style="color:var(--mut)">${n1(r.share)}%</span>`:'–'}</td>
+      <td class="num ${d>0?'hot':''}">${arrow(d)}</td></tr>`;}).join('');
+}
+function renderRiskStatus(){
+  const name=riskName(),cus=riskCustom();
+  $$('#rk-presets [data-preset]').forEach(b=>{const on=PRESETS[+b.dataset.preset][0]===name;
+    b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  $('#rk-status').textContent=`적용 중 · ${name}`;$('#rk-status').classList.toggle('warn',cus);
+  $$('.risk-flag').forEach(f=>{f.hidden=!cus;f.textContent=`사용자 위험도 적용 · ${name}`;f.title='위험도 설정 탭으로 이동';});
+}
+function commitRisk(msg,focus,flash){   // 점수 확정: 순위 재정렬 → 저장 → 위험도를 쓰는 모든 화면 재계산
+  ORDER=rankOrder(ORDER);applySiteHaz();saveRisk();
+  renderRiskList(focus,flash);renderRankings();renderRiskStatus();
+  renderKpis();renderCls();renderMtx();renderSites();renderRoute();
+  if(msg)$('#rk-msg').textContent=msg;
+}
+function moveRisk(code,to,focus){   // 옮긴 행은 새 위치 바로 아래(맨 아래면 바로 위) 행의 점수를 받는다 → 점수 비증가 유지
+  const from=ORDER.indexOf(code);to=Math.max(0,Math.min(ORDER.length-1,to));if(to===from)return;
+  const o=ORDER.filter(c=>c!==code);o.splice(to,0,code);
+  RS={...RS,[code]:RS[o[to+1]??o[to-1]]};ORDER=o;
+  commitRisk(`${CK[code].ko} → ${to+1}위 · ${RS[code]}점`,focus,code);
+}
+$('#rk-presets').innerHTML=PRESETS.map(([n],i)=>`<button class="btn sm" type="button" data-preset="${i}" aria-pressed="false">${n}</button>`).join('');
+$('#rk-presets').onclick=e=>{const b=e.target.closest('[data-preset]');if(!b)return;
+  const[n,p]=PRESETS[+b.dataset.preset];RS={...p};commitRisk(`프리셋 ‘${n}’을 적용했습니다.`);};
+rkList.addEventListener('input',e=>{if(e.target.type!=='range')return;
+  RS={...RS,[e.target.closest('li').dataset.code]:snap(+e.target.value)};updateRiskLive();});
+rkList.addEventListener('change',e=>{if(e.target.type!=='range')return;
+  const code=e.target.closest('li').dataset.code,i0=ORDER.indexOf(code);
+  RS={...RS,[code]:snap(+e.target.value)};ORDER=rankOrder(ORDER);
+  commitRisk(`${CK[code].ko} ${RS[code]}점 → ${ORDER.indexOf(code)+1}위`,{code,sel:'input'},ORDER.indexOf(code)!==i0?code:null);});
+rkList.addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(!b)return;
+  const code=b.closest('li').dataset.code;moveRisk(code,ORDER.indexOf(code)+(+b.dataset.mv),{code,sel:`[data-mv="${b.dataset.mv}"]`});});
+/* 끌어서 순위 변경 — 포인터 이벤트라 마우스·터치·펜 모두 동작 */
+let drag=null;
+const clearDrop=()=>[...rkList.children].forEach(r=>r.classList.remove('drop-before','drop-after','dragging'));
+function dragAt(y){   // 포인터 y → 삽입 위치(행 k 앞) → 최종 인덱스, 표시선
+  const rows=[...rkList.children];let k=rows.findIndex(r=>{const b=r.getBoundingClientRect();return y<b.top+b.height/2;});
+  if(k<0)k=rows.length;
+  rows.forEach(r=>r.classList.remove('drop-before','drop-after'));
+  drag.y=y;drag.to=k>drag.from?k-1:k;
+  if(drag.to!==drag.from)k<rows.length?rows[k].classList.add('drop-before'):rows[rows.length-1].classList.add('drop-after');
+}
+function dragScroll(){   // 화면 위·아래 가장자리에 머무는 동안 계속 스크롤 (터치는 손잡이에서 화면을 밀 수 없으므로)
+  if(!drag)return;const v=drag.y<64?-12:drag.y>innerHeight-64?12:0;
+  if(v){scrollBy({top:v,behavior:'instant'});dragAt(drag.y);}
+  drag.raf=requestAnimationFrame(dragScroll);
+}
+rkList.addEventListener('pointerdown',e=>{const h=e.target.closest('.rk-handle');if(!h||e.button>0)return;
+  e.preventDefault();const li=h.closest('li');try{h.setPointerCapture(e.pointerId);}catch(err){}
+  drag={code:li.dataset.code,from:ORDER.indexOf(li.dataset.code),to:null,y:e.clientY};
+  li.classList.add('dragging');document.body.classList.add('rk-drag');drag.raf=requestAnimationFrame(dragScroll);});
+rkList.addEventListener('pointermove',e=>{if(drag)dragAt(e.clientY);});
+const endDrag=e=>{if(!drag)return;const d=drag;drag=null;cancelAnimationFrame(d.raf);clearDrop();document.body.classList.remove('rk-drag');
+  if(e.type==='pointerup'&&d.to!=null&&d.to!==d.from)moveRisk(d.code,d.to);};
+rkList.addEventListener('pointerup',endDrag);rkList.addEventListener('pointercancel',endDrag);
+$('#rk-spread').onclick=()=>{const live=ORDER.filter(c=>RS[c]>0),n=live.length;if(!n)return;
+  RS={...RS};live.forEach((c,i)=>{RS[c]=n===1?10:snap(10-9*i/(n-1));});
+  commitRisk(`순위대로 10점부터 1점까지 고르게 배분했습니다${n<ORDER.length?' (제외 클래스는 0점 유지)':''}.`);};
+$('#rk-reset').onclick=()=>{RS={...DEF};ORDER=CODES;commitRisk('기본 위험도로 되돌렸습니다.');};
+$('#rk-export').onclick=()=>{
+  saveFile('risk_settings.json',JSON.stringify({type:'marine-risk-settings',version:1,profile:riskName(),
+    exported:new Date().toISOString(),scores:RS,order:ORDER},null,1),'application/json');
+  $('#rk-msg').textContent=`현재 설정(${riskName()})을 risk_settings.json으로 내보냈습니다.`;};
+$('#rk-import').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  const fail=()=>{$('#rk-msg').textContent='가져오지 못했습니다 — 클래스 코드별 점수(scores)가 담긴 위험도 설정 JSON인지 확인하세요. 현재 설정은 그대로입니다.';};
+  if(f.size>200000)return fail();
+  const rd=new FileReader();
+  rd.onload=()=>{let p=null;try{p=parseRisk(JSON.parse(rd.result));}catch(err){}
+    if(!p)return fail();
+    RS=p.sc;ORDER=p.ord;
+    commitRisk(`설정 파일에서 ${p.n}개 클래스 점수를 가져왔습니다${p.n<CODES.length?' (나머지는 기본값)':''}.`);};
+  rd.onerror=fail;rd.readAsText(f,'utf-8');};
+function gotoSite(id){   // 위험 권역 → 수거 계획 탭에서 해당 권역 선택 (필터·표시 개수에 가려지면 풀어 준다)
+  const s=S.find(x=>x.id===id);if(!s)return;
+  if($('#fgt').value&&$('#fgt').value!==s.gtype)$('#fgt').value='';
+  const pos=view(true).findIndex(x=>x.id===id);
+  if(pos>=+$('#topn').value)$('#topn').value=[...$('#topn').options].find(o=>+o.value>pos).value;
+  active=id;activateTab($('#tab-v3'));renderSites();renderRoute();syncState();
+  setTimeout(()=>{focusSite(id);const b=$(`#t-site [data-site="${id}"]`);
+    if(b){b.scrollIntoView({block:'center'});b.focus({preventScroll:true});}},120);
+}
+$('#rk-site').addEventListener('click',e=>{const b=e.target.closest('[data-goto]');if(b)gotoSite(b.dataset.goto);});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;
+  const t=$('#tab-'+b.dataset.tab);activateTab(t);t.focus({preventScroll:true});t.scrollIntoView({block:'start'});});
+
+renderMtx();renderRiskList();renderRankings();renderRiskStatus();
 updateWeightTotal();renderSites();renderRoute();
 if(LM)setTimeout(fitAll,120);
+// 개발 점검: 기본 점수로 다시 계산한 권역 위험도·고위험 비율이 빌드 값과 같아야 한다
+{const h=siteHaz(DEF),bad=D.sites.filter((s,i)=>h[i]!==s.haz).map(s=>s.id);
+  console.assert(!bad.length,'[위험도] 기본 점수 재계산이 빌드된 site.haz 와 다름',bad);}
+console.assert(!K.objects||hazRate(DEF)===K.hazard_rate,'[위험도] 기본 고위험 비율이 빌드 값과 다름',hazRate(DEF),K.hazard_rate);
 </script>
 </body>
 </html>

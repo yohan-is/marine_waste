@@ -9,7 +9,7 @@
 
 사용법
   python scripts/build_dashboard.py                       # 정답 라벨로 빌드
-  python scripts/build_dashboard.py --source predictions --pred-dir dashboard/predictions
+  python scripts/build_dashboard.py --source predictions --pred-dir dashboard/predictions/test_predictions.json
   python scripts/build_dashboard.py --self-test
 
 출력
@@ -28,7 +28,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DASH = ROOT / 'dashboard'
 TEMPLATE = DASH / 'scripts' / 'template.html'
-DATA_JSON = DASH / 'dashboard_data.json'
+DATA_JSON = DASH / 'dashboard_data.json'      # 기준선(정답 라벨·테스트 추론). 업로드가 덮어쓰지 않는다.
+UPLOAD_JSON = DASH / 'upload_data.json'       # 로컬 업로드 분석 결과 (git 미추적)
 LABEL_SOURCES = [
     ('float', ROOT / 'data' / 'floating_waste' / 'labels_bbox'),
     ('coast', ROOT / 'data' / 'coastal_waste' / 'TL1'),
@@ -65,7 +66,9 @@ BRANCH = {'물질 재활용': '물질 재활용', '재생 PE·PP 펠릿': '물�
           '전문처리·소각': '소각·최종처리'}
 ORIGIN_KO = {'coast': '해안', 'fishing': '어업', 'aquafarm': '양식장', 'foreign': '국외기인',
              'NA': '미지정', 'none': '미지정'}
-GT_KO = {'sand': '모래', 'gravel': '자갈', 'mud': '갯벌', 'Blue': '해수면', 'Brown': '혼탁수면'}
+GT_KO = {'sand': '모래', 'gravel': '자갈', 'mud': '갯벌', 'Blue': '해수면', 'Brown': '혼탁수면',
+         'image-coast': '해안(이미지 업로드)', 'video-coast': '해안(영상 업로드)',
+         'image-float': '해수면(이미지 업로드)', 'video-float': '해수면(영상 업로드)'}
 
 # lat/lon 이 원본에 전부 null 이라 세션을 전남 연안 지명에 임의 배정한다 (시연용).
 REGIONS = [('신안 임자·증도', 35.0724, 126.0812), ('진도 조도면', 34.3441, 126.1338),
@@ -118,7 +121,7 @@ def _record(doc, cat, shapes):
         'h': doc.get('imageHeight') or 800,
         'date': doc.get('date'),
         'dev': doc.get('device') or 'NA',
-        'alt': doc.get('altitude') or 0,
+        'alt': doc.get('altitude'),   # None = 고도 미입력 (0m 로 세지 않는다)
         'gtype': doc.get('gtype') or 'NA',
         'site_id': doc.get('site_id'),
         'site_name': doc.get('site_name'),
@@ -217,9 +220,11 @@ def build_sites(records):
             session['dates'].add(str(record['date']))
         session['cat'][record['cat']] += 1
 
+    # 추론 표본(수백 장)은 세션당 20장을 못 채우므로 기준을 전체 이미지의 2% 로 낮춘다
+    min_images = min(MIN_SESSION_IMAGES, max(1, len(records) // 50))
     items = []
     for key, session in sessions.items():
-        if (session['imgs'] < MIN_SESSION_IMAGES and not session['explicit_site']) or not session['obj']:
+        if (session['imgs'] < min_images and not session['explicit_site']) or not session['obj']:
             continue
         items.append({
             'key': key, 's': session,
@@ -229,7 +234,7 @@ def build_sites(records):
             'recy': sum(v for k, v in session['cls'].items() if RECY[k]) / session['obj'],
             'fresh_raw': int(max(session['dates']).replace('-', '')) if session['dates'] else 0,
         })
-    assert items, f'세션 이미지 {MIN_SESSION_IMAGES}장 기준을 넘는 권역이 없음'
+    assert items, f'세션 이미지 {min_images}장 기준을 넘는 권역이 없음'
 
     if len(items) == 1:
         # 단일 업로드에는 상대 순위가 없으므로 중립점수로 표시한다.
@@ -267,9 +272,14 @@ def build_sites(records):
             lat = round(region[1] + ((jitter % 1000) / 1000 - 0.5) * 0.09, 4)
             lon = round(region[2] + ((jitter // 1000 % 1000) / 1000 - 0.5) * 0.09, 4)
             region_name = region[0]
+        # 좌표 없는 업로드(site_id)는 지명을 지어내지 않는다. 지도에는 시연 좌표에 임시로 둔다.
+        no_loc = session['explicit_site'] and not real_coord
+        if no_loc:
+            name = session['names'].most_common(1)[0][0] if session['names'] else ''
+            region_name = f'{name} (위치 정보 없음)' if name else '위치 정보 없음'
         sites.append({
             'id': f'SN-{index + 1:02d}', 'region': region_name,
-            'lat': lat, 'lon': lon, 'demo': not real_coord,
+            'lat': lat, 'lon': lon, 'demo': not real_coord, 'no_loc': no_loc,
             'date': max(session['dates']) if session['dates'] else '-',
             'device': session['dev'].most_common(1)[0][0],
             'gtype': GT_KO.get(session['gt'].most_common(1)[0][0], session['gt'].most_common(1)[0][0]),
@@ -305,12 +315,13 @@ def build_data(records, source_label):
             months[str(record['date'])[:7]] += 1
         gtypes[record['gtype']] += 1
         devices[record['dev']] += 1
-        altitude = record['alt'] or 0
-        alt_band['0-5m' if altitude <= 5 else '5-10m' if altitude <= 10
+        altitude = record['alt']
+        alt_band['미상' if altitude is None else '0-5m' if altitude <= 5 else '5-10m' if altitude <= 10
                  else '10-20m' if altitude <= 20 else '20m+'] += 1
         count = record['n']
-        hist_band['1-2' if count <= 2 else '3-5' if count <= 5 else '6-10' if count <= 10
-                  else '11-20' if count <= 20 else '21+'] += 1
+        if count:   # 탐지 0건 이미지는 '1-2' 구간에 넣지 않는다
+            hist_band['1-2' if count <= 2 else '3-5' if count <= 5 else '6-10' if count <= 10
+                      else '11-20' if count <= 20 else '21+'] += 1
         union_total += union_area(record['rects'])
         pixel_total += record['w'] * record['h']
 
@@ -368,6 +379,8 @@ def build_data(records, source_label):
             'period': f'{min(months)} ~ {max(months)}' if months else '-',
             'note': ('입력한 위도·경도를 지도에 반영했습니다.'
                      if all(not site['demo'] for site in sites)
+                     else '위치 정보가 없는 업로드는 지도에 임시(시연) 좌표로 표시합니다.'
+                     if any(site['no_loc'] for site in sites)
                      else '위도·경도가 없는 권역은 촬영 세션을 전남 연안 권역에 매핑한 시연용 좌표입니다.'),
         },
         'kpi': kpi,
@@ -383,7 +396,8 @@ def build_data(records, source_label):
                     for k, v in origins.most_common()] if origins else [],
         'gtypes': [{'k': GT_KO.get(k, k), 'n': v} for k, v in gtypes.most_common()],
         'devices': [{'k': k, 'n': v} for k, v in devices.most_common(6)],
-        'alt': [{'k': k, 'n': alt_band.get(k, 0)} for k in ['0-5m', '5-10m', '10-20m', '20m+']],
+        'alt': [{'k': k, 'n': alt_band.get(k, 0)} for k in ['0-5m', '5-10m', '10-20m', '20m+']]
+               + ([{'k': '미상', 'n': alt_band['미상']}] if alt_band['미상'] else []),
     }
 
 
@@ -457,9 +471,13 @@ def add_official(data):
     }
     coverage = data['coverage']
     real_sites = sum(not site['demo'] for site in data['sites'])
+    no_loc_sites = sum(site['no_loc'] for site in data['sites'])
     coordinate_limit = (
         ['실좌표 입력', f'전체 {len(data["sites"]):,}개 권역에 입력한 위도·경도를 적용했습니다.']
         if real_sites == len(data['sites'])
+        else ['위치 정보 없음', f'업로드 {no_loc_sites:,}개 권역에 위도·경도가 없어 지도에는 임시(시연) 좌표로 표시합니다. '
+              '업로드할 때 위도·경도를 입력하면 실제 위치에 표시됩니다.']
+        if no_loc_sites
         else ['좌표 일부 결측', f'전체 {len(data["sites"]):,}개 권역 중 {real_sites:,}개는 실좌표, '
               '나머지는 전남 연안 권역에 배정한 시연용 좌표입니다.']
         if real_sites
@@ -481,13 +499,22 @@ def add_official(data):
     return data
 
 
-def render_html(data):
+def inline_json(data):
+    """<script> 안에 넣을 JSON. '<' 를 이스케이프해 </script>·<!-- 로 태그가 깨지지 않게 한다."""
+    return json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+
+
+def render_html(data, deploy=True):
+    """deploy=False 면 로컬 서버가 쓰는 index.html 만 갱신한다 (업로드 결과가 배포본에 섞이지 않게)."""
     template = TEMPLATE.read_text(encoding='utf-8')
     assert '__DATA__' in template, f'{TEMPLATE} 에 __DATA__ 자리표시자가 없음'
-    html = template.replace('__DATA__', json.dumps(data, ensure_ascii=False, separators=(',', ':')))
-    for target in [DASH / 'index.html', DASH / 'deploy' / 'index.html', DASH / 'marine_debris_dashboard.html']:
+    html = template.replace('__DATA__', inline_json(data))
+    targets = [DASH / 'index.html']
+    if deploy:
+        targets += [DASH / 'deploy' / 'index.html', DASH / 'marine_debris_dashboard.html']
+        shutil.copy2(DASH / 'upload.html', DASH / 'deploy' / 'upload.html')
+    for target in targets:
         target.write_text(html, encoding='utf-8')
-    shutil.copy2(DASH / 'upload.html', DASH / 'deploy' / 'upload.html')
     return DASH / 'index.html'
 
 
@@ -502,21 +529,23 @@ def model_kpi(data):
     }
 
 
-def reset_dashboard(images=0, ready=False, source='분석할 이미지나 영상을 업로드하세요.'):
-    """기존 차트 구조는 유지하고 업로드 KPI만 초기화한다."""
+def reset_dashboard(images=0, ready=False, source='분석할 이미지나 영상을 업로드하세요.', conf=None):
+    """기준선 차트는 유지하고 업로드 KPI만 초기화한다. 기준선 파일과 배포본은 건드리지 않는다."""
     assert DATA_JSON.is_file(), f'기준 대시보드 데이터 없음: {DATA_JSON}'
     data = json.loads(DATA_JSON.read_text(encoding='utf-8'))
     data['meta']['source'] = source
+    if conf is not None:
+        data['meta']['conf'] = conf
     data['meta']['analysis_ready'] = ready
     data['meta']['model_kpi'] = {
         'images': images, 'objects': 0, 'classes': 0, 'obj_per_img': 0,
         'recycle_rate': 0, 'hazard_rate': 0,
     }
-    DATA_JSON.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
-    return render_html(data)
+    return render_html(data, deploy=False)
 
 
-def build(source, pred_dir, conf_thres):
+def build(source, pred_dir, conf_thres, upload=False):
+    """upload=True 면 기준선(dashboard_data.json)·배포본 대신 upload_data.json·index.html 만 쓴다."""
     if source == 'labels':
         records = load_labels()
         label = 'AI Hub 해안 오염물질 데이터 정답 라벨 (해안쓰레기 Bbox + 부유쓰레기 Bbox) · 모델 미적용 기준선'
@@ -531,17 +560,21 @@ def build(source, pred_dir, conf_thres):
     data = add_official(data)
     data['meta']['analysis_ready'] = True
     data['meta']['model_kpi'] = model_kpi(data)
+    if source == 'predictions':
+        data['meta']['conf'] = conf_thres   # 화면의 'confidence ≥' 표기
 
-    DATA_JSON.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
-    # 실좌표 CSV 템플릿 — 대시보드의 '실좌표 CSV 적용' 버튼에 그대로 넣는 파일
-    template_csv = 'site_id,lat,lon\n' + ''.join(f'{s["id"]},,\n' for s in data['sites'])
-    for target in [DASH / 'real_coords_template.csv', DASH / 'deploy' / 'real_coords_template.csv']:
-        target.write_text(template_csv, encoding='utf-8')
-    out = render_html(data)
+    data_json = UPLOAD_JSON if upload else DATA_JSON
+    data_json.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
+    if not upload:
+        # 실좌표 CSV 템플릿 — 대시보드의 '실좌표 CSV 적용' 버튼에 그대로 넣는 파일
+        template_csv = 'site_id,lat,lon\n' + ''.join(f'{s["id"]},,\n' for s in data['sites'])
+        for target in [DASH / 'real_coords_template.csv', DASH / 'deploy' / 'real_coords_template.csv']:
+            target.write_text(template_csv, encoding='utf-8')
+    out = render_html(data, deploy=not upload)
     print(f'images={data["meta"]["images"]:,} objects={data["meta"]["objects"]:,} '
           f'sessions={data["kpi"]["sessions"]} sites={len(data["sites"])} '
           f'area_ratio={data["kpi"]["area_ratio"]}%')
-    print(f'wrote {DATA_JSON.relative_to(ROOT)} and {out.relative_to(ROOT)}')
+    print(f'wrote {data_json.relative_to(ROOT)} and {out.relative_to(ROOT)}')
     for site in data['sites'][:5]:
         print(f'  {site["score"]:5.1f} {site["id"]} {site["region"]} '
               f'dens={site["dens"]} ratio={site["ratio"]}% eta={site["eta"]}')
@@ -585,9 +618,14 @@ def self_test():
     solo = dict(records[0], site_id='video-test')
     solo_sites, _ = build_sites([solo])
     assert len(solo_sites) == 1 and solo_sites[0]['score'] == 50.0
+    assert solo_sites[0]['no_loc'] and solo_sites[0]['region'] == '위치 정보 없음'   # 좌표 없는 업로드
+    assert not sites[0]['no_loc'] and sites[0]['region'] == REGIONS[0][0]             # 기준선은 시연 지명
     real = dict(records[0], site_id='real-test', site_name='완도 시험지', lat=34.31, lon=126.75)
     real_sites, _ = build_sites([real])
-    assert real_sites[0]['demo'] is False
+    assert real_sites[0]['demo'] is False and real_sites[0]['no_loc'] is False
+    small = [dict(records[0], date='2021-06-01')] * 5                     # 5장 세션
+    assert len(build_sites(records + small)[0]) == 3                       # 45장 표본 → 기준 1장
+    assert len(build_sites(records * 25 + small)[0]) == 2                  # 1,005장 → 기준 20장
     assert (real_sites[0]['region'], real_sites[0]['lat'], real_sites[0]['lon']) == ('완도 시험지', 34.31, 126.75)
     # score 는 화면(template.html)의 재계산식과 자릿수까지 일치해야 한다.
     for site in sites:
@@ -607,6 +645,14 @@ def self_test():
     assert len(data['limits']) == 5 and 'coverage' in data
     assert model_kpi(data)['objects'] == data['meta']['objects']
     assert model_kpi(data)['classes'] == sum(row['n'] > 0 for row in data['classes'])
+    assert [a['k'] for a in data['alt']] == ['0-5m', '5-10m', '10-20m', '20m+']
+    no_alt = build_data(records + [dict(records[0], alt=None)], 'self-test')['alt']
+    assert no_alt[-1] == {'k': '미상', 'n': 1}                              # 고도 미입력은 0m 로 세지 않는다
+    empty = dict(records[0], n=0, cls={}, origins={}, rects=[])
+    assert (sum(h['n'] for h in build_data(records + [empty] * 5, 'self-test')['hist'])
+            == len(records))                                            # 탐지 0건은 히스토그램 제외
+    assert '</script>' not in inline_json({'site_name': '</script><b>x'})
+    assert json.loads(inline_json({'k': '</script>'})) == {'k': '</script>'}
 
     # HTML 이 참조하는 키가 전부 존재하는지
     required_top = {'meta', 'kpi', 'classes', 'materials', 'branch', 'sites', 'hist', 'months',
@@ -614,7 +660,7 @@ def self_test():
     assert required_top <= set(data), required_top - set(data)
     required_site = {'id', 'region', 'lat', 'lon', 'date', 'device', 'gtype', 'origin', 'cat',
                      'imgs', 'obj', 'dens', 'ratio', 'ratio_n', 'score', 'pollution', 'haz',
-                     'recyS', 'fresh', 'recy_pct', 'eta', 'top', 'cls', 'demo'}
+                     'recyS', 'fresh', 'recy_pct', 'eta', 'top', 'cls', 'demo', 'no_loc'}
     assert required_site <= set(data['sites'][0]), required_site - set(data['sites'][0])
     print('self-test OK')
 
@@ -622,7 +668,8 @@ def self_test():
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--source', choices=['labels', 'predictions'], default='labels')
-    parser.add_argument('--pred-dir', default=str(DASH / 'predictions'))
+    # 기본값은 기준선 추론 파일 하나. 폴더를 주면 하위 JSON 전부(업로드 포함)를 합친다.
+    parser.add_argument('--pred-dir', default=str(DASH / 'predictions' / 'test_predictions.json'))
     parser.add_argument('--conf', type=float, default=CONF_THRES, help='0~100 스케일')
     parser.add_argument('--self-test', action='store_true')
     args = parser.parse_args()

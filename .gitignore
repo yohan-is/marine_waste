@@ -10,3 +10,8 @@ __pycache__/
 .venv/
 venv/
 debug.log
+dashboard/upload_data.json
+dashboard/predictions/uploads/
+dashboard/predictions/videos/
+dashboard/previews/
+runs/

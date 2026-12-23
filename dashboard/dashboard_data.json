@@ -1,354 +1,355 @@
 {
  "meta": {
-  "source": "AI Hub 해안 오염물질 데이터 정답 라벨 (해안쓰레기 Bbox + 부유쓰레기 Bbox) · 모델 미적용 기준선",
-  "images": 9187,
-  "objects": 48771,
+  "source": "MarineWaste-YOLO26-Full 모델 추론 결과 · confidence ≥ 25",
+  "images": 300,
+  "objects": 1408,
   "period": "2021-07 ~ 2021-10",
   "note": "위도·경도가 없는 권역은 촬영 세션을 전남 연안 권역에 매핑한 시연용 좌표입니다.",
   "analysis_ready": true,
   "model_kpi": {
-   "images": 9187,
-   "objects": 48771,
+   "images": 300,
+   "objects": 1408,
    "classes": 11,
-   "obj_per_img": 5.31,
-   "recycle_rate": 81.6,
-   "hazard_rate": 30.9
-  }
+   "obj_per_img": 4.69,
+   "recycle_rate": 68.9,
+   "hazard_rate": 21.9
+  },
+  "conf": 25.0
  },
  "kpi": {
-  "images": 9187,
-  "objects": 48771,
+  "images": 300,
+  "objects": 1408,
   "classes": 11,
-  "obj_per_img": 5.31,
-  "recycle_rate": 81.6,
-  "hazard_rate": 30.9,
-  "area_ratio": 9.89,
-  "area_ratio_method": "bbox 합집합 · 보유 9,187장 전수 실측",
-  "sessions": 89
+  "obj_per_img": 4.69,
+  "recycle_rate": 68.9,
+  "hazard_rate": 21.9,
+  "area_ratio": 14.64,
+  "area_ratio_method": "bbox 합집합 · 보유 300장 전수 실측",
+  "sessions": 26
  },
  "classes": [
   {
    "code": "PET_Bottle",
    "ko": "PET병",
-   "n": 14204,
-   "pct": 29.12,
+   "n": 416,
+   "pct": 29.55,
    "recy": 1,
    "haz": "low",
    "mat": "PET·플라스틱 용기",
    "route": "물질 재활용",
-   "coast": 13182,
-   "float": 1022,
+   "coast": 339,
+   "float": 77,
    "off_coast": 576247,
    "off_float": 41287,
    "off_n": 617534,
    "off_pct": 30.09,
    "off_coast_pct": 32.44,
    "off_float_pct": 14.96,
-   "smp_coast_pct": 33.49,
-   "smp_float_pct": 10.86,
-   "dev_coast": 1.05,
-   "dev_float": -4.1
-  },
-  {
-   "code": "Metal",
-   "ko": "금속류",
-   "n": 6846,
-   "pct": 14.04,
-   "recy": 1,
-   "haz": "high",
-   "mat": "금속·어구 부속",
-   "route": "고철 재자원화",
-   "coast": 6362,
-   "float": 484,
-   "off_coast": 290598,
-   "off_float": 21918,
-   "off_n": 312516,
-   "off_pct": 15.23,
-   "off_coast_pct": 16.36,
-   "off_float_pct": 7.94,
-   "smp_coast_pct": 16.16,
-   "smp_float_pct": 5.15,
-   "dev_coast": -0.2,
-   "dev_float": -2.79
-  },
-  {
-   "code": "Plastic_ETC",
-   "ko": "기타 플라스틱",
-   "n": 6393,
-   "pct": 13.11,
-   "recy": 1,
-   "haz": "low",
-   "mat": "기타 플라스틱",
-   "route": "물질 재활용",
-   "coast": 6100,
-   "float": 293,
-   "off_coast": 265922,
-   "off_float": 10656,
-   "off_n": 276578,
-   "off_pct": 13.48,
-   "off_coast_pct": 14.97,
-   "off_float_pct": 3.86,
-   "smp_coast_pct": 15.5,
-   "smp_float_pct": 3.11,
-   "dev_coast": 0.53,
-   "dev_float": -0.75
-  },
-  {
-   "code": "Plastic_Buoy",
-   "ko": "플라스틱 부표",
-   "n": 6111,
-   "pct": 12.53,
-   "recy": 1,
-   "haz": "mid",
-   "mat": "플라스틱 부표",
-   "route": "재생 PE·PP 펠릿",
-   "coast": 1741,
-   "float": 4370,
-   "off_coast": 100633,
-   "off_float": 107386,
-   "off_n": 208019,
-   "off_pct": 10.14,
-   "off_coast_pct": 5.67,
-   "off_float_pct": 38.9,
-   "smp_coast_pct": 4.42,
-   "smp_float_pct": 46.45,
-   "dev_coast": -1.25,
-   "dev_float": 7.55
-  },
-  {
-   "code": "Rope",
-   "ko": "밧줄",
-   "n": 3900,
-   "pct": 8.0,
-   "recy": 0,
-   "haz": "high",
-   "mat": "폐어망·밧줄",
-   "route": "재생 나일론·PP 펠릿",
-   "coast": 2725,
-   "float": 1175,
-   "off_coast": 121245,
-   "off_float": 34565,
-   "off_n": 155810,
-   "off_pct": 7.59,
-   "off_coast_pct": 6.83,
-   "off_float_pct": 12.52,
-   "smp_coast_pct": 6.92,
-   "smp_float_pct": 12.49,
-   "dev_coast": 0.09,
-   "dev_float": -0.03
+   "smp_coast_pct": 31.95,
+   "smp_float_pct": 22.19,
+   "dev_coast": -0.49,
+   "dev_float": 7.23
   },
   {
    "code": "Styrofoam_Piece",
    "ko": "스티로폼 파편",
-   "n": 3797,
-   "pct": 7.79,
+   "n": 319,
+   "pct": 22.66,
    "recy": 0,
    "haz": "low",
    "mat": "스티로폼 파편",
    "route": "전문처리·소각",
-   "coast": 3366,
-   "float": 431,
+   "coast": 294,
+   "float": 25,
    "off_coast": 151767,
    "off_float": 14506,
    "off_n": 166273,
    "off_pct": 8.1,
    "off_coast_pct": 8.54,
    "off_float_pct": 5.25,
-   "smp_coast_pct": 8.55,
-   "smp_float_pct": 4.58,
-   "dev_coast": 0.01,
-   "dev_float": -0.67
+   "smp_coast_pct": 27.71,
+   "smp_float_pct": 7.2,
+   "dev_coast": 19.17,
+   "dev_float": 1.95
   },
   {
-   "code": "Glass",
-   "ko": "유리류",
-   "n": 3049,
-   "pct": 6.25,
+   "code": "Plastic_Buoy",
+   "ko": "플라스틱 부표",
+   "n": 154,
+   "pct": 10.94,
+   "recy": 1,
+   "haz": "mid",
+   "mat": "플라스틱 부표",
+   "route": "재생 PE·PP 펠릿",
+   "coast": 41,
+   "float": 113,
+   "off_coast": 100633,
+   "off_float": 107386,
+   "off_n": 208019,
+   "off_pct": 10.14,
+   "off_coast_pct": 5.67,
+   "off_float_pct": 38.9,
+   "smp_coast_pct": 3.86,
+   "smp_float_pct": 32.56,
+   "dev_coast": -1.81,
+   "dev_float": -6.34
+  },
+  {
+   "code": "Metal",
+   "ko": "금속류",
+   "n": 145,
+   "pct": 10.3,
    "recy": 1,
    "haz": "high",
-   "mat": "유리류",
-   "route": "컬렛 재자원화",
-   "coast": 2743,
-   "float": 306,
-   "off_coast": 120912,
-   "off_float": 13742,
-   "off_n": 134654,
-   "off_pct": 6.56,
-   "off_coast_pct": 6.81,
-   "off_float_pct": 4.98,
-   "smp_coast_pct": 6.97,
-   "smp_float_pct": 3.25,
-   "dev_coast": 0.16,
-   "dev_float": -1.73
+   "mat": "금속·어구 부속",
+   "route": "고철 재자원화",
+   "coast": 116,
+   "float": 29,
+   "off_coast": 290598,
+   "off_float": 21918,
+   "off_n": 312516,
+   "off_pct": 15.23,
+   "off_coast_pct": 16.36,
+   "off_float_pct": 7.94,
+   "smp_coast_pct": 10.93,
+   "smp_float_pct": 8.36,
+   "dev_coast": -5.43,
+   "dev_float": 0.42
+  },
+  {
+   "code": "Plastic_ETC",
+   "ko": "기타 플라스틱",
+   "n": 94,
+   "pct": 6.68,
+   "recy": 1,
+   "haz": "low",
+   "mat": "기타 플라스틱",
+   "route": "물질 재활용",
+   "coast": 84,
+   "float": 10,
+   "off_coast": 265922,
+   "off_float": 10656,
+   "off_n": 276578,
+   "off_pct": 13.48,
+   "off_coast_pct": 14.97,
+   "off_float_pct": 3.86,
+   "smp_coast_pct": 7.92,
+   "smp_float_pct": 2.88,
+   "dev_coast": -7.05,
+   "dev_float": -0.98
   },
   {
    "code": "Styrofoam_Buoy",
    "ko": "스티로폼 부표",
-   "n": 2059,
-   "pct": 4.22,
+   "n": 77,
+   "pct": 5.47,
    "recy": 1,
    "haz": "mid",
    "mat": "스티로폼 부표·상자",
    "route": "감용·재생원료(EPS)",
-   "coast": 1799,
-   "float": 260,
+   "coast": 76,
+   "float": 1,
    "off_coast": 86515,
    "off_float": 4099,
    "off_n": 90614,
    "off_pct": 4.42,
    "off_coast_pct": 4.87,
    "off_float_pct": 1.48,
-   "smp_coast_pct": 4.57,
-   "smp_float_pct": 2.76,
-   "dev_coast": -0.3,
-   "dev_float": 1.28
+   "smp_coast_pct": 7.16,
+   "smp_float_pct": 0.29,
+   "dev_coast": 2.29,
+   "dev_float": -1.19
   },
   {
-   "code": "Net",
-   "ko": "폐그물·통발",
-   "n": 1286,
-   "pct": 2.64,
+   "code": "Rope",
+   "ko": "밧줄",
+   "n": 76,
+   "pct": 5.4,
    "recy": 0,
    "haz": "high",
    "mat": "폐어망·밧줄",
    "route": "재생 나일론·PP 펠릿",
-   "coast": 544,
-   "float": 742,
+   "coast": 30,
+   "float": 46,
+   "off_coast": 121245,
+   "off_float": 34565,
+   "off_n": 155810,
+   "off_pct": 7.59,
+   "off_coast_pct": 6.83,
+   "off_float_pct": 12.52,
+   "smp_coast_pct": 2.83,
+   "smp_float_pct": 13.26,
+   "dev_coast": -4.0,
+   "dev_float": 0.74
+  },
+  {
+   "code": "Glass",
+   "ko": "유리류",
+   "n": 45,
+   "pct": 3.2,
+   "recy": 1,
+   "haz": "high",
+   "mat": "유리류",
+   "route": "컬렛 재자원화",
+   "coast": 38,
+   "float": 7,
+   "off_coast": 120912,
+   "off_float": 13742,
+   "off_n": 134654,
+   "off_pct": 6.56,
+   "off_coast_pct": 6.81,
+   "off_float_pct": 4.98,
+   "smp_coast_pct": 3.58,
+   "smp_float_pct": 2.02,
+   "dev_coast": -3.23,
+   "dev_float": -2.96
+  },
+  {
+   "code": "Net",
+   "ko": "폐그물·통발",
+   "n": 43,
+   "pct": 3.05,
+   "recy": 0,
+   "haz": "high",
+   "mat": "폐어망·밧줄",
+   "route": "재생 나일론·PP 펠릿",
+   "coast": 23,
+   "float": 20,
    "off_coast": 24075,
    "off_float": 19149,
    "off_n": 43224,
    "off_pct": 2.11,
    "off_coast_pct": 1.36,
    "off_float_pct": 6.94,
-   "smp_coast_pct": 1.38,
-   "smp_float_pct": 7.89,
-   "dev_coast": 0.02,
-   "dev_float": 0.95
-  },
-  {
-   "code": "Plastic_Buoy_China",
-   "ko": "중국기인 부표",
-   "n": 717,
-   "pct": 1.47,
-   "recy": 1,
-   "haz": "mid",
-   "mat": "플라스틱 부표",
-   "route": "재생 PE·PP 펠릿",
-   "coast": 483,
-   "float": 234,
-   "off_coast": 22805,
-   "off_float": 6017,
-   "off_n": 28822,
-   "off_pct": 1.4,
-   "off_coast_pct": 1.28,
-   "off_float_pct": 2.18,
-   "smp_coast_pct": 1.23,
-   "smp_float_pct": 2.49,
-   "dev_coast": -0.05,
-   "dev_float": 0.31
+   "smp_coast_pct": 2.17,
+   "smp_float_pct": 5.76,
+   "dev_coast": 0.81,
+   "dev_float": -1.18
   },
   {
    "code": "Styrofoam_Box",
    "ko": "스티로폼 상자",
-   "n": 409,
-   "pct": 0.84,
+   "n": 21,
+   "pct": 1.49,
    "recy": 1,
    "haz": "mid",
    "mat": "스티로폼 부표·상자",
    "route": "감용·재생원료(EPS)",
-   "coast": 319,
-   "float": 90,
+   "coast": 16,
+   "float": 5,
    "off_coast": 15523,
    "off_float": 2733,
    "off_n": 18256,
    "off_pct": 0.89,
    "off_coast_pct": 0.87,
    "off_float_pct": 0.99,
-   "smp_coast_pct": 0.81,
-   "smp_float_pct": 0.96,
-   "dev_coast": -0.06,
-   "dev_float": -0.03
+   "smp_coast_pct": 1.51,
+   "smp_float_pct": 1.44,
+   "dev_coast": 0.64,
+   "dev_float": 0.45
+  },
+  {
+   "code": "Plastic_Buoy_China",
+   "ko": "중국기인 부표",
+   "n": 18,
+   "pct": 1.28,
+   "recy": 1,
+   "haz": "mid",
+   "mat": "플라스틱 부표",
+   "route": "재생 PE·PP 펠릿",
+   "coast": 4,
+   "float": 14,
+   "off_coast": 22805,
+   "off_float": 6017,
+   "off_n": 28822,
+   "off_pct": 1.4,
+   "off_coast_pct": 1.28,
+   "off_float_pct": 2.18,
+   "smp_coast_pct": 0.38,
+   "smp_float_pct": 4.03,
+   "dev_coast": -0.9,
+   "dev_float": 1.85
   }
  ],
  "coast_top": {
-  "total": 39364,
+  "total": 1061,
   "rows": [
    {
     "code": "PET_Bottle",
     "ko": "PET병",
-    "n": 13182,
-    "pct": 33.5
+    "n": 339,
+    "pct": 32.0
+   },
+   {
+    "code": "Styrofoam_Piece",
+    "ko": "스티로폼 파편",
+    "n": 294,
+    "pct": 27.7
    },
    {
     "code": "Metal",
     "ko": "금속류",
-    "n": 6362,
-    "pct": 16.2
+    "n": 116,
+    "pct": 10.9
    },
    {
     "code": "Plastic_ETC",
     "ko": "기타 플라스틱",
-    "n": 6100,
-    "pct": 15.5
+    "n": 84,
+    "pct": 7.9
    },
    {
-    "code": "Styrofoam_Piece",
-    "ko": "스티로폼 파편",
-    "n": 3366,
-    "pct": 8.6
+    "code": "Styrofoam_Buoy",
+    "ko": "스티로폼 부표",
+    "n": 76,
+    "pct": 7.2
    },
    {
-    "code": "Glass",
-    "ko": "유리류",
-    "n": 2743,
-    "pct": 7.0
-   },
-   {
-    "code": "Rope",
-    "ko": "밧줄",
-    "n": 2725,
-    "pct": 6.9
+    "code": "Plastic_Buoy",
+    "ko": "플라스틱 부표",
+    "n": 41,
+    "pct": 3.9
    }
   ]
  },
  "float_top": {
-  "total": 9407,
+  "total": 347,
   "rows": [
    {
     "code": "Plastic_Buoy",
     "ko": "플라스틱 부표",
-    "n": 4370,
-    "pct": 46.5
-   },
-   {
-    "code": "Rope",
-    "ko": "밧줄",
-    "n": 1175,
-    "pct": 12.5
+    "n": 113,
+    "pct": 32.6
    },
    {
     "code": "PET_Bottle",
     "ko": "PET병",
-    "n": 1022,
-    "pct": 10.9
+    "n": 77,
+    "pct": 22.2
    },
    {
-    "code": "Net",
-    "ko": "폐그물·통발",
-    "n": 742,
-    "pct": 7.9
+    "code": "Rope",
+    "ko": "밧줄",
+    "n": 46,
+    "pct": 13.3
    },
    {
     "code": "Metal",
     "ko": "금속류",
-    "n": 484,
-    "pct": 5.1
+    "n": 29,
+    "pct": 8.4
    },
    {
     "code": "Styrofoam_Piece",
     "ko": "스티로폼 파편",
-    "n": 431,
-    "pct": 4.6
+    "n": 25,
+    "pct": 7.2
+   },
+   {
+    "code": "Net",
+    "ko": "폐그물·통발",
+    "n": 20,
+    "pct": 5.8
    }
   ]
  },
@@ -356,377 +357,366 @@
   {
    "mat": "PET·플라스틱 용기",
    "route": "물질 재활용",
-   "n": 14204,
-   "recy_n": 14204,
+   "n": 416,
+   "recy_n": 416,
    "classes": [
     "PET병"
    ],
-   "pct": 29.1,
+   "pct": 29.5,
+   "recy_rate": 100.0
+  },
+  {
+   "mat": "스티로폼 파편",
+   "route": "전문처리·소각",
+   "n": 319,
+   "recy_n": 0,
+   "classes": [
+    "스티로폼 파편"
+   ],
+   "pct": 22.7,
+   "recy_rate": 0.0
+  },
+  {
+   "mat": "플라스틱 부표",
+   "route": "재생 PE·PP 펠릿",
+   "n": 172,
+   "recy_n": 172,
+   "classes": [
+    "중국기인 부표",
+    "플라스틱 부표"
+   ],
+   "pct": 12.2,
    "recy_rate": 100.0
   },
   {
    "mat": "금속·어구 부속",
    "route": "고철 재자원화",
-   "n": 6846,
-   "recy_n": 6846,
+   "n": 145,
+   "recy_n": 145,
    "classes": [
     "금속류"
    ],
-   "pct": 14.0,
-   "recy_rate": 100.0
-  },
-  {
-   "mat": "플라스틱 부표",
-   "route": "재생 PE·PP 펠릿",
-   "n": 6828,
-   "recy_n": 6828,
-   "classes": [
-    "플라스틱 부표",
-    "중국기인 부표"
-   ],
-   "pct": 14.0,
-   "recy_rate": 100.0
-  },
-  {
-   "mat": "기타 플라스틱",
-   "route": "물질 재활용",
-   "n": 6393,
-   "recy_n": 6393,
-   "classes": [
-    "기타 플라스틱"
-   ],
-   "pct": 13.1,
+   "pct": 10.3,
    "recy_rate": 100.0
   },
   {
    "mat": "폐어망·밧줄",
    "route": "재생 나일론·PP 펠릿",
-   "n": 5186,
+   "n": 119,
    "recy_n": 0,
    "classes": [
-    "폐그물·통발",
-    "밧줄"
+    "밧줄",
+    "폐그물·통발"
    ],
-   "pct": 10.6,
+   "pct": 8.5,
    "recy_rate": 0.0
-  },
-  {
-   "mat": "스티로폼 파편",
-   "route": "전문처리·소각",
-   "n": 3797,
-   "recy_n": 0,
-   "classes": [
-    "스티로폼 파편"
-   ],
-   "pct": 7.8,
-   "recy_rate": 0.0
-  },
-  {
-   "mat": "유리류",
-   "route": "컬렛 재자원화",
-   "n": 3049,
-   "recy_n": 3049,
-   "classes": [
-    "유리류"
-   ],
-   "pct": 6.3,
-   "recy_rate": 100.0
   },
   {
    "mat": "스티로폼 부표·상자",
    "route": "감용·재생원료(EPS)",
-   "n": 2468,
-   "recy_n": 2468,
+   "n": 98,
+   "recy_n": 98,
    "classes": [
     "스티로폼 부표",
     "스티로폼 상자"
    ],
-   "pct": 5.1,
+   "pct": 7.0,
+   "recy_rate": 100.0
+  },
+  {
+   "mat": "기타 플라스틱",
+   "route": "물질 재활용",
+   "n": 94,
+   "recy_n": 94,
+   "classes": [
+    "기타 플라스틱"
+   ],
+   "pct": 6.7,
+   "recy_rate": 100.0
+  },
+  {
+   "mat": "유리류",
+   "route": "컬렛 재자원화",
+   "n": 45,
+   "recy_n": 45,
+   "classes": [
+    "유리류"
+   ],
+   "pct": 3.2,
    "recy_rate": 100.0
   }
  ],
  "branch": [
   {
    "name": "물질 재활용",
-   "n": 39788,
-   "pct": 81.6
-  },
-  {
-   "name": "선별·전문처리",
-   "n": 5186,
-   "pct": 10.6
+   "n": 970,
+   "pct": 68.9
   },
   {
    "name": "소각·최종처리",
-   "n": 3797,
-   "pct": 7.8
+   "n": 319,
+   "pct": 22.7
+  },
+  {
+   "name": "선별·전문처리",
+   "n": 119,
+   "pct": 8.5
   }
  ],
  "sites": [
   {
    "id": "SN-01",
    "region": "신안 임자·증도",
-   "lat": 35.0469,
-   "lon": 126.0764,
+   "lat": 35.0472,
+   "lon": 126.0927,
    "demo": true,
-   "date": "2021-10-14",
+   "no_loc": false,
+   "date": "2021-10-12",
    "device": "Phantom4Pro",
-   "gtype": "해수면",
-   "origin": "어업",
-   "cat": "float",
-   "imgs": 26,
-   "obj": 248,
-   "dens": 9.54,
-   "ratio": 74.23,
-   "ratio_n": 26,
-   "score": 75.9,
-   "pollution": 86.9,
-   "haz": 58.9,
-   "recyS": 66.8,
-   "fresh": 96.3,
-   "recy_pct": 77.8,
+   "gtype": "자갈",
+   "origin": "미지정",
+   "cat": "coast",
+   "imgs": 13,
+   "obj": 81,
+   "dens": 6.23,
+   "ratio": 9.56,
+   "ratio_n": 13,
+   "score": 78.5,
+   "pollution": 44.4,
+   "haz": 100.0,
+   "recyS": 92.3,
+   "fresh": 96.6,
+   "recy_pct": 93.8,
    "eta": "D+1",
    "top": [
     {
-     "ko": "플라스틱 부표",
-     "n": 190
+     "ko": "금속류",
+     "n": 65
     },
     {
-     "ko": "폐그물·통발",
-     "n": 28
+     "ko": "유리류",
+     "n": 10
     },
     {
      "ko": "밧줄",
-     "n": 27
+     "n": 3
     }
    ],
    "cls": {
-    "플라스틱 부표": 190,
-    "폐그물·통발": 28,
-    "밧줄": 27,
-    "중국기인 부표": 2,
-    "기타 플라스틱": 1
+    "금속류": 65,
+    "유리류": 10,
+    "밧줄": 3,
+    "스티로폼 파편": 2,
+    "스티로폼 상자": 1
    }
   },
   {
    "id": "SN-02",
    "region": "진도 조도면",
-   "lat": 34.3821,
-   "lon": 126.1372,
+   "lat": 34.3334,
+   "lon": 126.1128,
    "demo": true,
-   "date": "2021-10-06",
-   "device": "Phantom4Pro",
-   "gtype": "자갈",
-   "origin": "해안",
-   "cat": "coast",
-   "imgs": 113,
-   "obj": 626,
-   "dens": 5.54,
-   "ratio": 14.68,
-   "ratio_n": 113,
-   "score": 69.0,
-   "pollution": 23.0,
-   "haz": 100.0,
-   "recyS": 85.4,
-   "fresh": 92.6,
-   "recy_pct": 88.8,
+   "no_loc": false,
+   "date": "2021-10-22",
+   "device": "Mavic2Pro",
+   "gtype": "해수면",
+   "origin": "미지정",
+   "cat": "float",
+   "imgs": 13,
+   "obj": 61,
+   "dens": 4.69,
+   "ratio": 32.93,
+   "ratio_n": 13,
+   "score": 69.4,
+   "pollution": 72.3,
+   "haz": 61.9,
+   "recyS": 52.7,
+   "fresh": 100.0,
+   "recy_pct": 62.3,
    "eta": "D+3",
    "top": [
     {
-     "ko": "금속류",
-     "n": 432
+     "ko": "플라스틱 부표",
+     "n": 20
     },
     {
      "ko": "밧줄",
-     "n": 61
+     "n": 15
     },
     {
-     "ko": "플라스틱 부표",
-     "n": 55
+     "ko": "PET병",
+     "n": 8
     }
    ],
    "cls": {
-    "금속류": 432,
-    "밧줄": 61,
-    "플라스틱 부표": 55,
-    "유리류": 33,
-    "기타 플라스틱": 15,
-    "스티로폼 부표": 12,
-    "스티로폼 상자": 9,
-    "폐그물·통발": 6,
-    "스티로폼 파편": 3
+    "플라스틱 부표": 20,
+    "밧줄": 15,
+    "PET병": 8,
+    "중국기인 부표": 8,
+    "폐그물·통발": 8,
+    "유리류": 2
    }
   },
   {
    "id": "SN-03",
    "region": "완도 노화·보길",
-   "lat": 34.212,
-   "lon": 126.6218,
+   "lat": 34.2047,
+   "lon": 126.6296,
    "demo": true,
-   "date": "2021-10-12",
+   "no_loc": false,
+   "date": "2021-10-22",
    "device": "Phantom4Pro",
-   "gtype": "자갈",
-   "origin": "해안",
-   "cat": "coast",
-   "imgs": 118,
-   "obj": 796,
-   "dens": 6.75,
-   "ratio": 17.44,
-   "ratio_n": 118,
-   "score": 66.7,
-   "pollution": 31.8,
-   "haz": 96.0,
-   "recyS": 62.2,
-   "fresh": 95.3,
-   "recy_pct": 75.1,
+   "gtype": "해수면",
+   "origin": "미지정",
+   "cat": "float",
+   "imgs": 14,
+   "obj": 75,
+   "dens": 5.36,
+   "ratio": 23.02,
+   "ratio_n": 14,
+   "score": 67.1,
+   "pollution": 60.6,
+   "haz": 58.7,
+   "recyS": 66.5,
+   "fresh": 100.0,
+   "recy_pct": 73.3,
    "eta": "D+3",
    "top": [
     {
-     "ko": "금속류",
-     "n": 458
+     "ko": "플라스틱 부표",
+     "n": 46
     },
     {
      "ko": "밧줄",
-     "n": 130
+     "n": 14
     },
     {
-     "ko": "유리류",
-     "n": 92
+     "ko": "폐그물·통발",
+     "n": 6
     }
    ],
    "cls": {
-    "금속류": 458,
-    "밧줄": 130,
-    "유리류": 92,
-    "스티로폼 파편": 63,
-    "기타 플라스틱": 35,
-    "스티로폼 상자": 8,
-    "폐그물·통발": 5,
-    "PET병": 5
+    "플라스틱 부표": 46,
+    "밧줄": 14,
+    "폐그물·통발": 6,
+    "중국기인 부표": 4,
+    "PET병": 3,
+    "금속류": 2
    }
   },
   {
    "id": "SN-04",
    "region": "여수 금오도",
-   "lat": 34.4946,
-   "lon": 127.73,
+   "lat": 34.5652,
+   "lon": 127.7666,
    "demo": true,
-   "date": "2021-10-06",
-   "device": "Phantom4Pro",
+   "no_loc": false,
+   "date": "2021-09-10",
+   "device": "GalaxyS20",
    "gtype": "모래",
-   "origin": "해안",
+   "origin": "미지정",
    "cat": "coast",
-   "imgs": 295,
-   "obj": 1370,
-   "dens": 4.64,
-   "ratio": 19.04,
-   "ratio_n": 295,
-   "score": 65.9,
-   "pollution": 20.8,
-   "haz": 96.7,
-   "recyS": 78.6,
-   "fresh": 92.6,
-   "recy_pct": 84.8,
+   "imgs": 13,
+   "obj": 34,
+   "dens": 2.62,
+   "ratio": 31.43,
+   "ratio_n": 13,
+   "score": 60.3,
+   "pollution": 57.4,
+   "haz": 36.5,
+   "recyS": 100.0,
+   "fresh": 61.5,
+   "recy_pct": 100.0,
    "eta": "D+3",
    "top": [
     {
+     "ko": "PET병",
+     "n": 21
+    },
+    {
      "ko": "금속류",
-     "n": 799
+     "n": 12
     },
     {
-     "ko": "밧줄",
-     "n": 202
-    },
-    {
-     "ko": "플라스틱 부표",
-     "n": 141
+     "ko": "기타 플라스틱",
+     "n": 1
     }
    ],
    "cls": {
-    "금속류": 799,
-    "밧줄": 202,
-    "플라스틱 부표": 141,
-    "유리류": 94,
-    "스티로폼 상자": 51,
-    "기타 플라스틱": 40,
-    "스티로폼 부표": 35,
-    "폐그물·통발": 5,
-    "PET병": 2,
-    "스티로폼 파편": 1
+    "PET병": 21,
+    "금속류": 12,
+    "기타 플라스틱": 1
    }
   },
   {
    "id": "SN-05",
    "region": "고흥 나로도",
-   "lat": 34.4277,
-   "lon": 127.4892,
+   "lat": 34.495,
+   "lon": 127.517,
    "demo": true,
+   "no_loc": false,
    "date": "2021-10-21",
-   "device": "Mavic2Pro",
+   "device": "GalaxyNote9",
    "gtype": "해수면",
-   "origin": "어업",
+   "origin": "미지정",
    "cat": "float",
-   "imgs": 613,
-   "obj": 5776,
-   "dens": 9.42,
-   "ratio": 28.46,
-   "ratio_n": 613,
-   "score": 64.7,
-   "pollution": 54.8,
-   "haz": 61.4,
-   "recyS": 60.9,
-   "fresh": 99.5,
-   "recy_pct": 74.4,
+   "imgs": 13,
+   "obj": 50,
+   "dens": 3.85,
+   "ratio": 16.71,
+   "ratio_n": 13,
+   "score": 60.1,
+   "pollution": 41.4,
+   "haz": 50.6,
+   "recyS": 77.4,
+   "fresh": 99.7,
+   "recy_pct": 82.0,
    "eta": "D+3",
    "top": [
     {
      "ko": "플라스틱 부표",
-     "n": 3703
+     "n": 38
     },
     {
      "ko": "밧줄",
-     "n": 894
+     "n": 8
     },
     {
-     "ko": "폐그물·통발",
-     "n": 562
+     "ko": "중국기인 부표",
+     "n": 2
     }
    ],
    "cls": {
-    "플라스틱 부표": 3703,
-    "밧줄": 894,
-    "폐그물·통발": 562,
-    "스티로폼 부표": 234,
-    "중국기인 부표": 181,
-    "금속류": 61,
-    "PET병": 50,
-    "유리류": 33,
-    "기타 플라스틱": 33,
-    "스티로폼 파편": 25
+    "플라스틱 부표": 38,
+    "밧줄": 8,
+    "중국기인 부표": 2,
+    "기타 플라스틱": 1,
+    "스티로폼 파편": 1
    }
   },
   {
    "id": "SN-06",
    "region": "영광 법성포",
-   "lat": 35.3272,
-   "lon": 126.4163,
+   "lat": 35.3576,
+   "lon": 126.4284,
    "demo": true,
-   "date": "2021-10-13",
-   "device": "Mavic2Pro",
+   "no_loc": false,
+   "date": "2021-10-15",
+   "device": "GalaxyS20Plus",
    "gtype": "해수면",
-   "origin": "해안",
+   "origin": "미지정",
    "cat": "float",
-   "imgs": 36,
-   "obj": 248,
-   "dens": 6.89,
-   "ratio": 46.73,
-   "ratio_n": 36,
-   "score": 63.6,
-   "pollution": 52.8,
-   "haz": 66.2,
-   "recyS": 54.5,
-   "fresh": 95.8,
-   "recy_pct": 70.6,
+   "imgs": 14,
+   "obj": 115,
+   "dens": 8.21,
+   "ratio": 9.85,
+   "ratio_n": 14,
+   "score": 58.3,
+   "pollution": 56.9,
+   "haz": 32.1,
+   "recyS": 70.5,
+   "fresh": 97.6,
+   "recy_pct": 76.5,
    "eta": "D+3",
    "top": [
     {
@@ -734,2017 +724,806 @@
      "n": 50
     },
     {
-     "ko": "유리류",
-     "n": 47
+     "ko": "금속류",
+     "n": 20
     },
     {
-     "ko": "폐그물·통발",
-     "n": 39
+     "ko": "스티로폼 파편",
+     "n": 18
     }
    ],
    "cls": {
     "PET병": 50,
-    "유리류": 47,
-    "폐그물·통발": 39,
-    "금속류": 31,
-    "밧줄": 22,
-    "기타 플라스틱": 21,
-    "플라스틱 부표": 16,
-    "스티로폼 파편": 12,
-    "스티로폼 상자": 9,
-    "스티로폼 부표": 1
+    "금속류": 20,
+    "스티로폼 파편": 18,
+    "플라스틱 부표": 7,
+    "밧줄": 6,
+    "기타 플라스틱": 6,
+    "유리류": 3,
+    "폐그물·통발": 3,
+    "스티로폼 부표": 1,
+    "스티로폼 상자": 1
    }
   },
   {
    "id": "SN-07",
    "region": "무안 해제반도",
-   "lat": 35.1437,
-   "lon": 126.2811,
+   "lat": 35.0942,
+   "lon": 126.2787,
    "demo": true,
-   "date": "2021-10-10",
-   "device": "Phantom4Pro",
-   "gtype": "자갈",
-   "origin": "해안",
+   "no_loc": false,
+   "date": "2021-10-05",
+   "device": "Mavic2Pro",
+   "gtype": "모래",
+   "origin": "미지정",
    "cat": "coast",
-   "imgs": 196,
-   "obj": 936,
-   "dens": 4.78,
-   "ratio": 12.04,
-   "ratio_n": 196,
-   "score": 61.6,
-   "pollution": 16.8,
-   "haz": 79.1,
-   "recyS": 89.3,
-   "fresh": 94.4,
-   "recy_pct": 91.1,
-   "eta": "D+3",
+   "imgs": 13,
+   "obj": 40,
+   "dens": 3.08,
+   "ratio": 4.5,
+   "ratio_n": 13,
+   "score": 51.6,
+   "pollution": 17.4,
+   "haz": 58.8,
+   "recyS": 68.6,
+   "fresh": 94.2,
+   "recy_pct": 75.0,
+   "eta": "D+5",
    "top": [
     {
-     "ko": "금속류",
-     "n": 423
-    },
-    {
-     "ko": "유리류",
-     "n": 165
-    },
-    {
      "ko": "PET병",
-     "n": 148
+     "n": 7
+    },
+    {
+     "ko": "금속류",
+     "n": 5
+    },
+    {
+     "ko": "스티로폼 부표",
+     "n": 5
     }
    ],
    "cls": {
-    "금속류": 423,
-    "유리류": 165,
-    "PET병": 148,
-    "기타 플라스틱": 86,
-    "밧줄": 70,
-    "스티로폼 부표": 27,
-    "스티로폼 파편": 13,
-    "스티로폼 상자": 3,
-    "플라스틱 부표": 1
+    "PET병": 7,
+    "금속류": 5,
+    "스티로폼 부표": 5,
+    "폐그물·통발": 5,
+    "스티로폼 상자": 5,
+    "플라스틱 부표": 4,
+    "밧줄": 4,
+    "유리류": 3,
+    "기타 플라스틱": 1,
+    "스티로폼 파편": 1
    }
   },
   {
    "id": "SN-08",
    "region": "목포 삼학·율도",
-   "lat": 34.8128,
-   "lon": 126.4058,
+   "lat": 34.8047,
+   "lon": 126.3401,
    "demo": true,
-   "date": "2021-10-10",
-   "device": "Phantom4Pro",
+   "no_loc": false,
+   "date": "2021-09-09",
+   "device": "GalaxyS10Plus",
    "gtype": "모래",
-   "origin": "해안",
+   "origin": "미지정",
    "cat": "coast",
-   "imgs": 127,
-   "obj": 575,
-   "dens": 4.53,
-   "ratio": 11.21,
-   "ratio_n": 127,
-   "score": 60.5,
-   "pollution": 14.8,
-   "haz": 77.0,
-   "recyS": 90.2,
-   "fresh": 94.4,
-   "recy_pct": 91.7,
-   "eta": "D+3",
+   "imgs": 14,
+   "obj": 93,
+   "dens": 6.64,
+   "ratio": 15.17,
+   "ratio_n": 14,
+   "score": 49.3,
+   "pollution": 55.8,
+   "haz": 11.1,
+   "recyS": 86.5,
+   "fresh": 61.2,
+   "recy_pct": 89.2,
+   "eta": "D+5",
    "top": [
     {
-     "ko": "금속류",
-     "n": 226
-    },
-    {
-     "ko": "유리류",
-     "n": 117
-    },
-    {
      "ko": "PET병",
-     "n": 80
+     "n": 72
+    },
+    {
+     "ko": "스티로폼 파편",
+     "n": 10
+    },
+    {
+     "ko": "금속류",
+     "n": 6
     }
    ],
    "cls": {
-    "금속류": 226,
-    "유리류": 117,
-    "PET병": 80,
-    "기타 플라스틱": 78,
-    "밧줄": 48,
-    "스티로폼 상자": 12,
-    "스티로폼 부표": 11,
-    "플라스틱 부표": 3
+    "PET병": 72,
+    "스티로폼 파편": 10,
+    "금속류": 6,
+    "유리류": 4,
+    "기타 플라스틱": 1
    }
   },
   {
    "id": "SN-09",
    "region": "장흥 회진",
-   "lat": 34.4618,
-   "lon": 126.934,
+   "lat": 34.3975,
+   "lon": 126.8912,
    "demo": true,
-   "date": "2021-10-21",
-   "device": "GalaxyNote9",
-   "gtype": "해수면",
-   "origin": "어업",
-   "cat": "float",
-   "imgs": 44,
-   "obj": 367,
-   "dens": 8.34,
-   "ratio": 7.66,
-   "ratio_n": 44,
-   "score": 59.5,
-   "pollution": 34.3,
-   "haz": 58.3,
-   "recyS": 75.3,
-   "fresh": 99.5,
-   "recy_pct": 82.8,
-   "eta": "D+3",
+   "no_loc": false,
+   "date": "2021-10-04",
+   "device": "Mavic2Pro",
+   "gtype": "모래",
+   "origin": "미지정",
+   "cat": "coast",
+   "imgs": 13,
+   "obj": 44,
+   "dens": 3.38,
+   "ratio": 6.62,
+   "ratio_n": 13,
+   "score": 49.0,
+   "pollution": 22.6,
+   "haz": 34.7,
+   "recyS": 82.9,
+   "fresh": 93.8,
+   "recy_pct": 86.4,
+   "eta": "D+5",
    "top": [
     {
+     "ko": "PET병",
+     "n": 13
+    },
+    {
      "ko": "플라스틱 부표",
-     "n": 276
+     "n": 9
     },
     {
-     "ko": "밧줄",
-     "n": 57
-    },
-    {
-     "ko": "유리류",
-     "n": 14
+     "ko": "기타 플라스틱",
+     "n": 7
     }
    ],
    "cls": {
-    "플라스틱 부표": 276,
-    "밧줄": 57,
-    "유리류": 14,
-    "중국기인 부표": 13,
-    "폐그물·통발": 6,
-    "스티로폼 부표": 1
+    "PET병": 13,
+    "플라스틱 부표": 9,
+    "기타 플라스틱": 7,
+    "스티로폼 부표": 4,
+    "밧줄": 3,
+    "폐그물·통발": 2,
+    "유리류": 2,
+    "금속류": 2,
+    "스티로폼 파편": 1,
+    "스티로폼 상자": 1
    }
   },
   {
    "id": "SN-10",
    "region": "해남 땅끝",
-   "lat": 34.2886,
-   "lon": 126.5473,
+   "lat": 34.2624,
+   "lon": 126.5437,
    "demo": true,
-   "date": "2021-10-05",
-   "device": "Phantom4Pro",
-   "gtype": "모래",
-   "origin": "해안",
-   "cat": "coast",
-   "imgs": 127,
-   "obj": 612,
-   "dens": 4.82,
-   "ratio": 18.31,
-   "ratio_n": 127,
-   "score": 57.1,
-   "pollution": 21.3,
-   "haz": 76.8,
-   "recyS": 63.9,
-   "fresh": 92.1,
-   "recy_pct": 76.1,
-   "eta": "D+3",
+   "no_loc": false,
+   "date": "2021-10-13",
+   "device": "GalaxyS8Plus",
+   "gtype": "해수면",
+   "origin": "미지정",
+   "cat": "float",
+   "imgs": 13,
+   "obj": 46,
+   "dens": 3.54,
+   "ratio": 6.64,
+   "ratio_n": 13,
+   "score": 48.0,
+   "pollution": 23.6,
+   "haz": 39.2,
+   "recyS": 67.3,
+   "fresh": 96.9,
+   "recy_pct": 73.9,
+   "eta": "D+5",
    "top": [
     {
+     "ko": "PET병",
+     "n": 16
+    },
+    {
      "ko": "금속류",
-     "n": 190
+     "n": 7
     },
     {
-     "ko": "밧줄",
-     "n": 121
-    },
-    {
-     "ko": "플라스틱 부표",
-     "n": 88
+     "ko": "스티로폼 파편",
+     "n": 6
     }
    ],
    "cls": {
-    "금속류": 190,
-    "밧줄": 121,
-    "플라스틱 부표": 88,
-    "스티로폼 부표": 71,
-    "PET병": 57,
-    "유리류": 32,
-    "기타 플라스틱": 25,
-    "폐그물·통발": 17,
-    "스티로폼 파편": 8,
-    "스티로폼 상자": 3
+    "PET병": 16,
+    "금속류": 7,
+    "스티로폼 파편": 6,
+    "스티로폼 상자": 4,
+    "밧줄": 3,
+    "기타 플라스틱": 3,
+    "폐그물·통발": 3,
+    "유리류": 2,
+    "플라스틱 부표": 2
    }
   },
   {
    "id": "SN-11",
    "region": "보성 벌교",
-   "lat": 34.7841,
-   "lon": 127.3344,
+   "lat": 34.7913,
+   "lon": 127.312,
    "demo": true,
-   "date": "2021-10-13",
+   "no_loc": false,
+   "date": "2021-09-24",
    "device": "Phantom4Pro",
    "gtype": "모래",
-   "origin": "어업",
+   "origin": "미지정",
    "cat": "coast",
-   "imgs": 24,
-   "obj": 75,
-   "dens": 3.12,
-   "ratio": 13.27,
-   "ratio_n": 24,
-   "score": 52.1,
-   "pollution": 8.1,
-   "haz": 78.3,
-   "recyS": 56.9,
-   "fresh": 95.8,
-   "recy_pct": 72.0,
+   "imgs": 14,
+   "obj": 49,
+   "dens": 3.5,
+   "ratio": 6.17,
+   "ratio_n": 14,
+   "score": 47.4,
+   "pollution": 22.6,
+   "haz": 33.4,
+   "recyS": 97.4,
+   "fresh": 66.3,
+   "recy_pct": 98.0,
    "eta": "D+5",
    "top": [
     {
-     "ko": "스티로폼 부표",
-     "n": 27
+     "ko": "PET병",
+     "n": 20
     },
     {
-     "ko": "밧줄",
-     "n": 21
+     "ko": "기타 플라스틱",
+     "n": 12
     },
     {
      "ko": "유리류",
-     "n": 17
+     "n": 9
     }
    ],
    "cls": {
-    "스티로폼 부표": 27,
-    "밧줄": 21,
-    "유리류": 17,
-    "플라스틱 부표": 10
+    "PET병": 20,
+    "기타 플라스틱": 12,
+    "유리류": 9,
+    "금속류": 5,
+    "스티로폼 부표": 1,
+    "폐그물·통발": 1,
+    "플라스틱 부표": 1
    }
   },
   {
    "id": "SN-12",
    "region": "강진 마량",
-   "lat": 34.333,
-   "lon": 126.8568,
+   "lat": 34.358,
+   "lon": 126.8331,
    "demo": true,
-   "date": "2021-10-05",
-   "device": "Phantom4Pro",
-   "gtype": "자갈",
-   "origin": "해안",
+   "no_loc": false,
+   "date": "2021-09-12",
+   "device": "GalaxyS20Plus",
+   "gtype": "모래",
+   "origin": "미지정",
    "cat": "coast",
-   "imgs": 598,
-   "obj": 2639,
-   "dens": 4.41,
-   "ratio": 15.5,
-   "ratio_n": 598,
-   "score": 52.0,
-   "pollution": 17.0,
-   "haz": 63.0,
-   "recyS": 66.9,
-   "fresh": 92.1,
-   "recy_pct": 77.9,
+   "imgs": 13,
+   "obj": 82,
+   "dens": 6.31,
+   "ratio": 9.62,
+   "ratio_n": 13,
+   "score": 43.9,
+   "pollution": 45.0,
+   "haz": 18.5,
+   "recyS": 66.3,
+   "fresh": 62.2,
+   "recy_pct": 73.2,
    "eta": "D+5",
    "top": [
     {
-     "ko": "금속류",
-     "n": 707
-    },
-    {
      "ko": "PET병",
-     "n": 475
+     "n": 36
     },
     {
-     "ko": "밧줄",
-     "n": 461
+     "ko": "스티로폼 파편",
+     "n": 22
+    },
+    {
+     "ko": "유리류",
+     "n": 8
     }
    ],
    "cls": {
-    "금속류": 707,
-    "PET병": 475,
-    "밧줄": 461,
-    "기타 플라스틱": 365,
-    "스티로폼 부표": 231,
-    "플라스틱 부표": 176,
-    "유리류": 91,
-    "폐그물·통발": 90,
-    "스티로폼 파편": 33,
-    "스티로폼 상자": 7,
-    "중국기인 부표": 3
+    "PET병": 36,
+    "스티로폼 파편": 22,
+    "유리류": 8,
+    "기타 플라스틱": 7,
+    "금속류": 5,
+    "스티로폼 부표": 2,
+    "플라스틱 부표": 2
    }
   },
   {
    "id": "SN-13",
    "region": "신안 임자·증도",
-   "lat": 35.0663,
-   "lon": 126.0444,
+   "lat": 35.0585,
+   "lon": 126.1098,
    "demo": true,
-   "date": "2021-10-22",
-   "device": "GalaxyA8",
-   "gtype": "해수면",
-   "origin": "어업",
-   "cat": "float",
-   "imgs": 59,
-   "obj": 253,
-   "dens": 4.29,
-   "ratio": 17.61,
-   "ratio_n": 59,
-   "score": 51.1,
-   "pollution": 17.8,
-   "haz": 66.2,
-   "recyS": 50.1,
-   "fresh": 100.0,
-   "recy_pct": 68.0,
+   "no_loc": false,
+   "date": "2021-08-15",
+   "device": "GalaxyS21",
+   "gtype": "모래",
+   "origin": "미지정",
+   "cat": "coast",
+   "imgs": 9,
+   "obj": 10,
+   "dens": 1.11,
+   "ratio": 12.34,
+   "ratio_n": 9,
+   "score": 43.6,
+   "pollution": 18.0,
+   "haz": 51.7,
+   "recyS": 87.4,
+   "fresh": 28.9,
+   "recy_pct": 90.0,
    "eta": "D+5",
    "top": [
     {
-     "ko": "플라스틱 부표",
-     "n": 79
-    },
-    {
-     "ko": "밧줄",
-     "n": 53
-    },
-    {
      "ko": "금속류",
-     "n": 29
+     "n": 5
+    },
+    {
+     "ko": "PET병",
+     "n": 4
+    },
+    {
+     "ko": "스티로폼 파편",
+     "n": 1
     }
    ],
    "cls": {
-    "플라스틱 부표": 79,
-    "밧줄": 53,
-    "금속류": 29,
-    "PET병": 29,
-    "폐그물·통발": 19,
-    "중국기인 부표": 14,
-    "유리류": 11,
-    "스티로폼 파편": 9,
-    "스티로폼 상자": 5,
-    "기타 플라스틱": 4,
-    "스티로폼 부표": 1
+    "금속류": 5,
+    "PET병": 4,
+    "스티로폼 파편": 1
    }
   },
   {
    "id": "SN-14",
    "region": "진도 조도면",
-   "lat": 34.3692,
-   "lon": 126.1097,
+   "lat": 34.3293,
+   "lon": 126.1609,
    "demo": true,
-   "date": "2021-10-07",
+   "no_loc": false,
+   "date": "2021-08-16",
    "device": "Phantom4Pro",
    "gtype": "모래",
-   "origin": "어업",
+   "origin": "미지정",
    "cat": "coast",
-   "imgs": 108,
-   "obj": 541,
-   "dens": 5.01,
-   "ratio": 9.83,
-   "ratio_n": 108,
-   "score": 50.6,
-   "pollution": 16.6,
-   "haz": 64.0,
-   "recyS": 58.0,
-   "fresh": 93.0,
-   "recy_pct": 72.6,
+   "imgs": 7,
+   "obj": 65,
+   "dens": 9.29,
+   "ratio": 3.27,
+   "ratio_n": 7,
+   "score": 43.2,
+   "pollution": 52.9,
+   "haz": 17.7,
+   "recyS": 74.9,
+   "fresh": 29.2,
+   "recy_pct": 80.0,
    "eta": "D+5",
    "top": [
     {
-     "ko": "플라스틱 부표",
-     "n": 219
+     "ko": "스티로폼 부표",
+     "n": 20
     },
     {
-     "ko": "밧줄",
-     "n": 95
+     "ko": "스티로폼 파편",
+     "n": 13
     },
     {
-     "ko": "금속류",
-     "n": 63
+     "ko": "PET병",
+     "n": 13
     }
    ],
    "cls": {
-    "플라스틱 부표": 219,
-    "밧줄": 95,
-    "금속류": 63,
-    "스티로폼 부표": 45,
-    "스티로폼 상자": 43,
-    "스티로폼 파편": 43,
-    "유리류": 22,
-    "폐그물·통발": 10,
-    "PET병": 1
+    "스티로폼 부표": 20,
+    "스티로폼 파편": 13,
+    "PET병": 13,
+    "기타 플라스틱": 12,
+    "플라스틱 부표": 4,
+    "스티로폼 상자": 3
    }
   },
   {
    "id": "SN-15",
    "region": "완도 노화·보길",
-   "lat": 34.1966,
-   "lon": 126.5981,
+   "lat": 34.1968,
+   "lon": 126.6062,
    "demo": true,
-   "date": "2021-10-04",
-   "device": "Mavic2Pro",
+   "no_loc": false,
+   "date": "2021-09-12",
+   "device": "GalaxyS10Plus",
    "gtype": "모래",
-   "origin": "해안",
+   "origin": "미지정",
    "cat": "coast",
-   "imgs": 58,
-   "obj": 219,
-   "dens": 3.78,
-   "ratio": 5.42,
-   "ratio_n": 58,
-   "score": 49.7,
-   "pollution": 6.5,
-   "haz": 48.9,
-   "recyS": 95.0,
-   "fresh": 91.6,
-   "recy_pct": 94.5,
-   "eta": "D+5",
+   "imgs": 13,
+   "obj": 46,
+   "dens": 3.54,
+   "ratio": 11.29,
+   "ratio_n": 13,
+   "score": 38.5,
+   "pollution": 30.9,
+   "haz": 10.8,
+   "recyS": 75.4,
+   "fresh": 62.2,
+   "recy_pct": 80.4,
+   "eta": "D+7",
    "top": [
     {
-     "ko": "플라스틱 부표",
-     "n": 68
-    },
-    {
-     "ko": "기타 플라스틱",
-     "n": 38
-    },
-    {
      "ko": "PET병",
-     "n": 37
+     "n": 28
+    },
+    {
+     "ko": "스티로폼 파편",
+     "n": 9
+    },
+    {
+     "ko": "금속류",
+     "n": 4
     }
    ],
    "cls": {
-    "플라스틱 부표": 68,
-    "기타 플라스틱": 38,
-    "PET병": 37,
-    "유리류": 36,
-    "금속류": 25,
-    "폐그물·통발": 9,
-    "중국기인 부표": 3,
-    "스티로폼 파편": 3
+    "PET병": 28,
+    "스티로폼 파편": 9,
+    "금속류": 4,
+    "기타 플라스틱": 3,
+    "플라스틱 부표": 1,
+    "스티로폼 부표": 1
    }
   },
   {
    "id": "SN-16",
    "region": "여수 금오도",
-   "lat": 34.4983,
-   "lon": 127.7395,
+   "lat": 34.5011,
+   "lon": 127.7943,
    "demo": true,
-   "date": "2021-10-04",
-   "device": "Phantom4Pro",
+   "no_loc": false,
+   "date": "2021-08-18",
+   "device": "GalaxyS21",
    "gtype": "모래",
-   "origin": "어업",
+   "origin": "미지정",
    "cat": "coast",
-   "imgs": 44,
-   "obj": 216,
-   "dens": 4.91,
-   "ratio": 7.55,
-   "ratio_n": 44,
-   "score": 48.9,
-   "pollution": 14.4,
-   "haz": 50.8,
-   "recyS": 74.5,
-   "fresh": 91.6,
-   "recy_pct": 82.4,
-   "eta": "D+5",
+   "imgs": 7,
+   "obj": 7,
+   "dens": 1.0,
+   "ratio": 20.4,
+   "ratio_n": 7,
+   "score": 35.0,
+   "pollution": 30.1,
+   "haz": 0.0,
+   "recyS": 100.0,
+   "fresh": 29.9,
+   "recy_pct": 100.0,
+   "eta": "D+7",
    "top": [
     {
-     "ko": "플라스틱 부표",
-     "n": 120
-    },
-    {
-     "ko": "밧줄",
-     "n": 33
-    },
-    {
-     "ko": "기타 플라스틱",
-     "n": 23
+     "ko": "PET병",
+     "n": 7
     }
    ],
    "cls": {
-    "플라스틱 부표": 120,
-    "밧줄": 33,
-    "기타 플라스틱": 23,
-    "금속류": 13,
-    "스티로폼 부표": 12,
-    "PET병": 9,
-    "스티로폼 파편": 5,
-    "유리류": 1
+    "PET병": 7
    }
   },
   {
    "id": "SN-17",
    "region": "고흥 나로도",
-   "lat": 34.4762,
-   "lon": 127.4743,
+   "lat": 34.4792,
+   "lon": 127.4987,
    "demo": true,
-   "date": "2021-10-15",
-   "device": "GalaxyS20Plus",
-   "gtype": "해수면",
-   "origin": "해안",
-   "cat": "float",
-   "imgs": 252,
-   "obj": 1941,
-   "dens": 7.7,
-   "ratio": 9.82,
-   "ratio_n": 252,
-   "score": 48.2,
-   "pollution": 32.1,
-   "haz": 34.2,
-   "recyS": 60.9,
-   "fresh": 96.7,
-   "recy_pct": 74.3,
-   "eta": "D+5",
+   "no_loc": false,
+   "date": "2021-08-19",
+   "device": "Phantom4Pro",
+   "gtype": "자갈",
+   "origin": "미지정",
+   "cat": "coast",
+   "imgs": 14,
+   "obj": 104,
+   "dens": 7.43,
+   "ratio": 4.85,
+   "ratio_n": 14,
+   "score": 34.5,
+   "pollution": 44.2,
+   "haz": 19.5,
+   "recyS": 43.3,
+   "fresh": 30.2,
+   "recy_pct": 54.8,
+   "eta": "D+7",
    "top": [
     {
-     "ko": "PET병",
-     "n": 687
-    },
-    {
      "ko": "스티로폼 파편",
-     "n": 339
+     "n": 38
     },
     {
-     "ko": "금속류",
-     "n": 274
+     "ko": "PET병",
+     "n": 24
+    },
+    {
+     "ko": "기타 플라스틱",
+     "n": 13
     }
    ],
    "cls": {
-    "PET병": 687,
-    "스티로폼 파편": 339,
-    "금속류": 274,
-    "기타 플라스틱": 192,
-    "유리류": 129,
-    "밧줄": 92,
-    "플라스틱 부표": 87,
-    "폐그물·통발": 67,
-    "스티로폼 상자": 41,
-    "중국기인 부표": 19,
-    "스티로폼 부표": 14
+    "스티로폼 파편": 38,
+    "PET병": 24,
+    "기타 플라스틱": 13,
+    "스티로폼 부표": 8,
+    "플라스틱 부표": 6,
+    "폐그물·통발": 5,
+    "금속류": 4,
+    "밧줄": 4,
+    "스티로폼 상자": 2
    }
   },
   {
    "id": "SN-18",
    "region": "영광 법성포",
-   "lat": 35.3166,
-   "lon": 126.4631,
+   "lat": 35.3938,
+   "lon": 126.4027,
    "demo": true,
-   "date": "2021-10-13",
-   "device": "GalaxyS8Plus",
-   "gtype": "해수면",
-   "origin": "해안",
-   "cat": "float",
-   "imgs": 110,
-   "obj": 353,
-   "dens": 3.21,
-   "ratio": 9.36,
-   "ratio_n": 110,
-   "score": 47.7,
-   "pollution": 5.9,
-   "haz": 57.5,
-   "recyS": 70.3,
-   "fresh": 95.8,
-   "recy_pct": 79.9,
-   "eta": "D+5",
+   "no_loc": false,
+   "date": "2021-08-18",
+   "device": "GalaxyS20Plus",
+   "gtype": "모래",
+   "origin": "미지정",
+   "cat": "coast",
+   "imgs": 13,
+   "obj": 23,
+   "dens": 1.77,
+   "ratio": 16.05,
+   "ratio_n": 13,
+   "score": 31.1,
+   "pollution": 27.8,
+   "haz": 37.0,
+   "recyS": 29.0,
+   "fresh": 29.9,
+   "recy_pct": 43.5,
+   "eta": "D+7",
    "top": [
     {
+     "ko": "밧줄",
+     "n": 7
+    },
+    {
+     "ko": "스티로폼 파편",
+     "n": 6
+    },
+    {
      "ko": "PET병",
-     "n": 90
-    },
-    {
-     "ko": "유리류",
-     "n": 64
-    },
-    {
-     "ko": "금속류",
-     "n": 62
+     "n": 5
     }
    ],
    "cls": {
-    "PET병": 90,
-    "유리류": 64,
-    "금속류": 62,
-    "스티로폼 파편": 28,
-    "기타 플라스틱": 24,
-    "밧줄": 23,
-    "스티로폼 상자": 22,
-    "폐그물·통발": 20,
-    "플라스틱 부표": 10,
-    "스티로폼 부표": 6,
-    "중국기인 부표": 4
+    "밧줄": 7,
+    "스티로폼 파편": 6,
+    "PET병": 5,
+    "기타 플라스틱": 2,
+    "중국기인 부표": 2,
+    "플라스틱 부표": 1
    }
   },
   {
    "id": "SN-19",
    "region": "무안 해제반도",
-   "lat": 35.1336,
-   "lon": 126.3305,
+   "lat": 35.1289,
+   "lon": 126.3171,
    "demo": true,
-   "date": "2021-10-08",
-   "device": "Mavic2Pro",
+   "no_loc": false,
+   "date": "2021-07-31",
+   "device": "GalaxyS20",
    "gtype": "모래",
-   "origin": "해안",
+   "origin": "미지정",
    "cat": "coast",
-   "imgs": 94,
-   "obj": 309,
-   "dens": 3.29,
-   "ratio": 14.31,
-   "ratio_n": 94,
-   "score": 47.3,
-   "pollution": 9.7,
-   "haz": 66.6,
-   "recyS": 49.5,
-   "fresh": 93.5,
-   "recy_pct": 67.6,
-   "eta": "D+5",
+   "imgs": 14,
+   "obj": 78,
+   "dens": 5.57,
+   "ratio": 14.81,
+   "ratio_n": 14,
+   "score": 30.9,
+   "pollution": 48.8,
+   "haz": 13.7,
+   "recyS": 48.5,
+   "fresh": 0.0,
+   "recy_pct": 59.0,
+   "eta": "D+7",
    "top": [
     {
-     "ko": "금속류",
-     "n": 89
+     "ko": "스티로폼 파편",
+     "n": 29
     },
     {
-     "ko": "스티로폼 부표",
-     "n": 49
+     "ko": "PET병",
+     "n": 24
     },
     {
-     "ko": "밧줄",
-     "n": 45
+     "ko": "플라스틱 부표",
+     "n": 12
     }
    ],
    "cls": {
-    "금속류": 89,
-    "스티로폼 부표": 49,
-    "밧줄": 45,
-    "스티로폼 파편": 40,
-    "스티로폼 상자": 33,
-    "폐그물·통발": 15,
-    "PET병": 14,
-    "기타 플라스틱": 12,
-    "플라스틱 부표": 12
+    "스티로폼 파편": 29,
+    "PET병": 24,
+    "플라스틱 부표": 12,
+    "기타 플라스틱": 7,
+    "밧줄": 3,
+    "유리류": 1,
+    "금속류": 1,
+    "스티로폼 부표": 1
    }
   },
   {
    "id": "SN-20",
    "region": "목포 삼학·율도",
-   "lat": 34.7883,
-   "lon": 126.4015,
+   "lat": 34.8185,
+   "lon": 126.3766,
    "demo": true,
-   "date": "2021-09-16",
+   "no_loc": false,
+   "date": "2021-08-10",
    "device": "Mavic2Pro",
    "gtype": "모래",
-   "origin": "해안",
+   "origin": "미지정",
    "cat": "coast",
-   "imgs": 246,
-   "obj": 1775,
-   "dens": 7.22,
-   "ratio": 3.29,
-   "ratio_n": 246,
-   "score": 46.8,
-   "pollution": 24.8,
-   "haz": 42.1,
-   "recyS": 89.6,
-   "fresh": 50.7,
-   "recy_pct": 91.3,
-   "eta": "D+5",
+   "imgs": 14,
+   "obj": 72,
+   "dens": 5.14,
+   "ratio": 2.54,
+   "ratio_n": 14,
+   "score": 26.4,
+   "pollution": 26.7,
+   "haz": 14.8,
+   "recyS": 42.5,
+   "fresh": 27.1,
+   "recy_pct": 54.2,
+   "eta": "D+7",
    "top": [
     {
+     "ko": "스티로폼 파편",
+     "n": 27
+    },
+    {
      "ko": "PET병",
-     "n": 715
+     "n": 26
     },
     {
-     "ko": "금속류",
-     "n": 621
-    },
-    {
-     "ko": "기타 플라스틱",
-     "n": 232
+     "ko": "스티로폼 부표",
+     "n": 7
     }
    ],
    "cls": {
-    "PET병": 715,
-    "금속류": 621,
-    "기타 플라스틱": 232,
-    "스티로폼 파편": 118,
-    "유리류": 33,
-    "밧줄": 27,
-    "플라스틱 부표": 20,
-    "폐그물·통발": 9
+    "스티로폼 파편": 27,
+    "PET병": 26,
+    "스티로폼 부표": 7,
+    "기타 플라스틱": 4,
+    "밧줄": 3,
+    "폐그물·통발": 3,
+    "스티로폼 상자": 1,
+    "금속류": 1
    }
   },
   {
    "id": "SN-21",
    "region": "장흥 회진",
-   "lat": 34.4243,
-   "lon": 126.876,
+   "lat": 34.4488,
+   "lon": 126.8651,
    "demo": true,
-   "date": "2021-10-06",
-   "device": "Mavic2Pro",
-   "gtype": "모래",
-   "origin": "어업",
+   "no_loc": false,
+   "date": "2021-08-09",
+   "device": "Phantom4Pro",
+   "gtype": "자갈",
+   "origin": "미지정",
    "cat": "coast",
-   "imgs": 65,
-   "obj": 254,
-   "dens": 3.91,
-   "ratio": 13.78,
-   "ratio_n": 65,
-   "score": 45.6,
-   "pollution": 13.0,
-   "haz": 68.9,
-   "recyS": 32.4,
-   "fresh": 92.6,
-   "recy_pct": 57.5,
-   "eta": "D+5",
+   "imgs": 13,
+   "obj": 55,
+   "dens": 4.23,
+   "ratio": 3.11,
+   "ratio_n": 13,
+   "score": 24.1,
+   "pollution": 22.1,
+   "haz": 15.4,
+   "recyS": 38.4,
+   "fresh": 26.8,
+   "recy_pct": 50.9,
+   "eta": "D+7",
    "top": [
     {
-     "ko": "밧줄",
-     "n": 80
+     "ko": "스티로폼 파편",
+     "n": 26
     },
     {
-     "ko": "스티로폼 상자",
-     "n": 44
+     "ko": "스티로폼 부표",
+     "n": 13
     },
     {
-     "ko": "플라스틱 부표",
-     "n": 31
+     "ko": "PET병",
+     "n": 11
     }
    ],
    "cls": {
-    "밧줄": 80,
-    "스티로폼 상자": 44,
-    "플라스틱 부표": 31,
-    "스티로폼 부표": 23,
-    "PET병": 22,
-    "폐그물·통발": 21,
-    "유리류": 18,
-    "기타 플라스틱": 8,
-    "스티로폼 파편": 7
+    "스티로폼 파편": 26,
+    "스티로폼 부표": 13,
+    "PET병": 11,
+    "스티로폼 상자": 1,
+    "금속류": 1,
+    "플라스틱 부표": 1,
+    "기타 플라스틱": 1,
+    "폐그물·통발": 1
    }
   },
   {
    "id": "SN-22",
    "region": "해남 땅끝",
-   "lat": 34.2996,
-   "lon": 126.5289,
+   "lat": 34.273,
+   "lon": 126.5018,
    "demo": true,
-   "date": "2021-09-16",
-   "device": "Phantom4Advanced",
-   "gtype": "모래",
-   "origin": "해안",
+   "no_loc": false,
+   "date": "2021-08-16",
+   "device": "Phantom4Pro",
+   "gtype": "자갈",
+   "origin": "미지정",
    "cat": "coast",
-   "imgs": 230,
-   "obj": 1293,
-   "dens": 5.62,
-   "ratio": 3.61,
-   "ratio_n": 230,
-   "score": 44.4,
-   "pollution": 15.8,
-   "haz": 44.7,
-   "recyS": 89.2,
-   "fresh": 50.7,
-   "recy_pct": 91.1,
-   "eta": "D+5",
+   "imgs": 6,
+   "obj": 32,
+   "dens": 5.33,
+   "ratio": 1.45,
+   "ratio_n": 6,
+   "score": 22.9,
+   "pollution": 26.1,
+   "haz": 14.4,
+   "recyS": 25.5,
+   "fresh": 29.2,
+   "recy_pct": 40.6,
+   "eta": "D+7",
    "top": [
     {
+     "ko": "스티로폼 파편",
+     "n": 17
+    },
+    {
+     "ko": "스티로폼 부표",
+     "n": 6
+    },
+    {
      "ko": "PET병",
-     "n": 532
-    },
-    {
-     "ko": "금속류",
-     "n": 435
-    },
-    {
-     "ko": "기타 플라스틱",
-     "n": 113
+     "n": 5
     }
    ],
    "cls": {
-    "PET병": 532,
-    "금속류": 435,
-    "기타 플라스틱": 113,
-    "스티로폼 파편": 87,
-    "유리류": 58,
-    "플라스틱 부표": 40,
-    "밧줄": 18,
-    "폐그물·통발": 10
+    "스티로폼 파편": 17,
+    "스티로폼 부표": 6,
+    "PET병": 5,
+    "폐그물·통발": 2,
+    "기타 플라스틱": 2
    }
   },
   {
    "id": "SN-23",
    "region": "보성 벌교",
-   "lat": 34.7331,
-   "lon": 127.2978,
+   "lat": 34.7822,
+   "lon": 127.3833,
    "demo": true,
-   "date": "2021-10-05",
-   "device": "Mavic2Pro",
-   "gtype": "모래",
-   "origin": "어업",
-   "cat": "coast",
-   "imgs": 35,
-   "obj": 138,
-   "dens": 3.94,
-   "ratio": 9.61,
-   "ratio_n": 35,
-   "score": 44.0,
-   "pollution": 10.3,
-   "haz": 74.7,
-   "recyS": 20.9,
-   "fresh": 92.1,
-   "recy_pct": 50.7,
-   "eta": "D+5",
-   "top": [
-    {
-     "ko": "밧줄",
-     "n": 39
-    },
-    {
-     "ko": "폐그물·통발",
-     "n": 18
-    },
-    {
-     "ko": "플라스틱 부표",
-     "n": 15
-    }
-   ],
-   "cls": {
-    "밧줄": 39,
-    "폐그물·통발": 18,
-    "플라스틱 부표": 15,
-    "금속류": 15,
-    "스티로폼 부표": 13,
-    "스티로폼 파편": 11,
-    "기타 플라스틱": 10,
-    "유리류": 8,
-    "스티로폼 상자": 5,
-    "PET병": 4
-   }
-  },
-  {
-   "id": "SN-24",
-   "region": "강진 마량",
-   "lat": 34.3999,
-   "lon": 126.8039,
-   "demo": true,
-   "date": "2021-09-26",
-   "device": "Phantom4Pro",
-   "gtype": "모래",
-   "origin": "해안",
-   "cat": "coast",
-   "imgs": 1992,
-   "obj": 10403,
-   "dens": 5.22,
-   "ratio": 6.52,
-   "ratio_n": 1992,
-   "score": 42.1,
-   "pollution": 15.5,
-   "haz": 30.9,
-   "recyS": 95.7,
-   "fresh": 55.3,
-   "recy_pct": 94.9,
-   "eta": "D+5",
-   "top": [
-    {
-     "ko": "PET병",
-     "n": 3973
-    },
-    {
-     "ko": "기타 플라스틱",
-     "n": 3011
-    },
-    {
-     "ko": "유리류",
-     "n": 1212
-    }
-   ],
-   "cls": {
-    "PET병": 3973,
-    "기타 플라스틱": 3011,
-    "유리류": 1212,
-    "금속류": 1121,
-    "밧줄": 349,
-    "플라스틱 부표": 266,
-    "폐그물·통발": 161,
-    "스티로폼 부표": 151,
-    "중국기인 부표": 142,
-    "스티로폼 파편": 17
-   }
-  },
-  {
-   "id": "SN-25",
-   "region": "신안 임자·증도",
-   "lat": 35.1078,
-   "lon": 126.0658,
-   "demo": true,
-   "date": "2021-09-26",
-   "device": "Mavic2Pro",
-   "gtype": "모래",
-   "origin": "해안",
-   "cat": "coast",
-   "imgs": 233,
-   "obj": 886,
-   "dens": 3.8,
-   "ratio": 5.45,
-   "ratio_n": 233,
-   "score": 41.6,
-   "pollution": 6.6,
-   "haz": 53.1,
-   "recyS": 75.3,
-   "fresh": 55.3,
-   "recy_pct": 82.8,
-   "eta": "D+5",
-   "top": [
-    {
-     "ko": "유리류",
-     "n": 228
-    },
-    {
-     "ko": "중국기인 부표",
-     "n": 170
-    },
-    {
-     "ko": "기타 플라스틱",
-     "n": 145
-    }
-   ],
-   "cls": {
-    "유리류": 228,
-    "중국기인 부표": 170,
-    "기타 플라스틱": 145,
-    "PET병": 125,
-    "밧줄": 104,
-    "플라스틱 부표": 58,
-    "스티로폼 파편": 48,
-    "금속류": 8
-   }
-  },
-  {
-   "id": "SN-26",
-   "region": "진도 조도면",
-   "lat": 34.3111,
-   "lon": 126.1205,
-   "demo": true,
-   "date": "2021-10-13",
-   "device": "GalaxyA8",
-   "gtype": "해수면",
-   "origin": "해안",
-   "cat": "float",
-   "imgs": 33,
-   "obj": 128,
-   "dens": 3.88,
-   "ratio": 4.96,
-   "ratio_n": 33,
-   "score": 41.1,
-   "pollution": 6.7,
-   "haz": 24.8,
-   "recyS": 84.5,
-   "fresh": 95.8,
-   "recy_pct": 88.3,
-   "eta": "D+5",
-   "top": [
-    {
-     "ko": "PET병",
-     "n": 68
-    },
-    {
-     "ko": "금속류",
-     "n": 17
-    },
-    {
-     "ko": "기타 플라스틱",
-     "n": 10
-    }
-   ],
-   "cls": {
-    "PET병": 68,
-    "금속류": 17,
-    "기타 플라스틱": 10,
-    "스티로폼 파편": 9,
-    "스티로폼 상자": 8,
-    "플라스틱 부표": 5,
-    "밧줄": 5,
-    "스티로폼 부표": 3,
-    "유리류": 1,
-    "중국기인 부표": 1,
-    "폐그물·통발": 1
-   }
-  },
-  {
-   "id": "SN-27",
-   "region": "완도 노화·보길",
-   "lat": 34.264,
-   "lon": 126.5821,
-   "demo": true,
-   "date": "2021-09-24",
-   "device": "Phantom4Pro",
-   "gtype": "모래",
-   "origin": "해안",
-   "cat": "coast",
-   "imgs": 217,
-   "obj": 874,
-   "dens": 4.03,
-   "ratio": 6.76,
-   "ratio_n": 217,
-   "score": 37.8,
-   "pollution": 8.8,
-   "haz": 23.7,
-   "recyS": 97.3,
-   "fresh": 54.4,
-   "recy_pct": 95.9,
-   "eta": "D+7",
-   "top": [
-    {
-     "ko": "PET병",
-     "n": 321
-    },
-    {
-     "ko": "기타 플라스틱",
-     "n": 311
-    },
-    {
-     "ko": "유리류",
-     "n": 99
-    }
-   ],
-   "cls": {
-    "PET병": 321,
-    "기타 플라스틱": 311,
-    "유리류": 99,
-    "금속류": 42,
-    "스티로폼 부표": 34,
-    "플라스틱 부표": 31,
-    "밧줄": 31,
-    "폐그물·통발": 4,
-    "스티로폼 파편": 1
-   }
-  },
-  {
-   "id": "SN-28",
-   "region": "여수 금오도",
-   "lat": 34.5687,
-   "lon": 127.7828,
-   "demo": true,
-   "date": "2021-09-23",
-   "device": "Mavic2Pro",
-   "gtype": "모래",
-   "origin": "해안",
-   "cat": "coast",
-   "imgs": 213,
-   "obj": 1000,
-   "dens": 4.69,
-   "ratio": 6.65,
-   "ratio_n": 213,
-   "score": 36.0,
-   "pollution": 12.6,
-   "haz": 21.7,
-   "recyS": 84.8,
-   "fresh": 54.0,
-   "recy_pct": 88.5,
-   "eta": "D+7",
-   "top": [
-    {
-     "ko": "PET병",
-     "n": 533
-    },
-    {
-     "ko": "기타 플라스틱",
-     "n": 167
-    },
-    {
-     "ko": "금속류",
-     "n": 109
-    }
-   ],
-   "cls": {
-    "PET병": 533,
-    "기타 플라스틱": 167,
-    "금속류": 109,
-    "스티로폼 파편": 65,
-    "밧줄": 44,
-    "유리류": 42,
-    "플라스틱 부표": 17,
-    "스티로폼 부표": 16,
-    "폐그물·통발": 6,
-    "스티로폼 상자": 1
-   }
-  },
-  {
-   "id": "SN-29",
-   "region": "고흥 나로도",
-   "lat": 34.4302,
-   "lon": 127.4927,
-   "demo": true,
-   "date": "2021-09-23",
-   "device": "Phantom4Advanced",
-   "gtype": "모래",
-   "origin": "해안",
-   "cat": "coast",
-   "imgs": 78,
-   "obj": 280,
-   "dens": 3.59,
-   "ratio": 4.92,
-   "ratio_n": 78,
-   "score": 35.6,
-   "pollution": 5.0,
-   "haz": 33.7,
-   "recyS": 78.3,
-   "fresh": 54.0,
-   "recy_pct": 84.6,
-   "eta": "D+7",
-   "top": [
-    {
-     "ko": "PET병",
-     "n": 107
-    },
-    {
-     "ko": "기타 플라스틱",
-     "n": 67
-    },
-    {
-     "ko": "밧줄",
-     "n": 39
-    }
-   ],
-   "cls": {
-    "PET병": 107,
-    "기타 플라스틱": 67,
-    "밧줄": 39,
-    "금속류": 32,
-    "스티로폼 부표": 14,
-    "플라스틱 부표": 9,
-    "유리류": 8,
-    "스티로폼 파편": 3,
-    "폐그물·통발": 1
-   }
-  },
-  {
-   "id": "SN-30",
-   "region": "영광 법성포",
-   "lat": 35.3208,
-   "lon": 126.4271,
-   "demo": true,
-   "date": "2021-09-27",
-   "device": "Phantom4Pro",
-   "gtype": "자갈",
-   "origin": "해안",
-   "cat": "coast",
-   "imgs": 180,
-   "obj": 814,
-   "dens": 4.52,
-   "ratio": 5.97,
-   "ratio_n": 180,
-   "score": 35.3,
-   "pollution": 11.1,
-   "haz": 12.7,
-   "recyS": 96.4,
-   "fresh": 55.8,
-   "recy_pct": 95.3,
-   "eta": "D+7",
-   "top": [
-    {
-     "ko": "PET병",
-     "n": 584
-    },
-    {
-     "ko": "기타 플라스틱",
-     "n": 84
-    },
-    {
-     "ko": "금속류",
-     "n": 51
-    }
-   ],
-   "cls": {
-    "PET병": 584,
-    "기타 플라스틱": 84,
-    "금속류": 51,
-    "밧줄": 29,
-    "스티로폼 부표": 28,
-    "플라스틱 부표": 17,
-    "유리류": 11,
-    "스티로폼 파편": 8,
-    "스티로폼 상자": 1,
-    "폐그물·통발": 1
-   }
-  },
-  {
-   "id": "SN-31",
-   "region": "무안 해제반도",
-   "lat": 35.1111,
-   "lon": 126.2764,
-   "demo": true,
-   "date": "2021-09-26",
-   "device": "MavicAir2S",
-   "gtype": "모래",
-   "origin": "해안",
-   "cat": "coast",
-   "imgs": 554,
-   "obj": 2936,
-   "dens": 5.3,
-   "ratio": 4.46,
-   "ratio_n": 554,
-   "score": 34.5,
-   "pollution": 14.6,
-   "haz": 12.7,
-   "recyS": 86.2,
-   "fresh": 55.3,
-   "recy_pct": 89.3,
-   "eta": "D+7",
-   "top": [
-    {
-     "ko": "PET병",
-     "n": 1955
-    },
-    {
-     "ko": "스티로폼 파편",
-     "n": 260
-    },
-    {
-     "ko": "스티로폼 부표",
-     "n": 137
-    }
-   ],
-   "cls": {
-    "PET병": 1955,
-    "스티로폼 파편": 260,
-    "스티로폼 부표": 137,
-    "플라스틱 부표": 127,
-    "기타 플라스틱": 111,
-    "유리류": 108,
-    "금속류": 88,
-    "중국기인 부표": 57,
-    "밧줄": 54,
-    "스티로폼 상자": 39
-   }
-  },
-  {
-   "id": "SN-32",
-   "region": "목포 삼학·율도",
-   "lat": 34.8236,
-   "lon": 126.3369,
-   "demo": true,
-   "date": "2021-09-10",
-   "device": "GalaxyS10Plus",
-   "gtype": "모래",
-   "origin": "해안",
-   "cat": "coast",
-   "imgs": 32,
-   "obj": 233,
-   "dens": 7.28,
-   "ratio": 14.72,
-   "ratio_n": 32,
-   "score": 34.2,
-   "pollution": 33.0,
-   "haz": 14.5,
-   "recyS": 55.7,
-   "fresh": 47.9,
-   "recy_pct": 71.2,
-   "eta": "D+7",
-   "top": [
-    {
-     "ko": "PET병",
-     "n": 115
-    },
-    {
-     "ko": "스티로폼 파편",
-     "n": 57
-    },
-    {
-     "ko": "기타 플라스틱",
-     "n": 18
-    }
-   ],
-   "cls": {
-    "PET병": 115,
-    "스티로폼 파편": 57,
-    "기타 플라스틱": 18,
-    "유리류": 13,
-    "밧줄": 10,
-    "플라스틱 부표": 8,
-    "금속류": 7,
-    "스티로폼 부표": 4,
-    "중국기인 부표": 1
-   }
-  },
-  {
-   "id": "SN-33",
-   "region": "장흥 회진",
-   "lat": 34.4476,
-   "lon": 126.8646,
-   "demo": true,
-   "date": "2021-09-27",
-   "device": "Phantom4Pro",
-   "gtype": "모래",
-   "origin": "해안",
-   "cat": "coast",
-   "imgs": 40,
-   "obj": 197,
-   "dens": 4.92,
-   "ratio": 2.32,
-   "ratio_n": 40,
-   "score": 33.1,
-   "pollution": 10.9,
-   "haz": 3.2,
-   "recyS": 100.0,
-   "fresh": 55.8,
-   "recy_pct": 97.5,
-   "eta": "D+7",
-   "top": [
-    {
-     "ko": "PET병",
-     "n": 153
-    },
-    {
-     "ko": "기타 플라스틱",
-     "n": 30
-    },
-    {
-     "ko": "플라스틱 부표",
-     "n": 5
-    }
-   ],
-   "cls": {
-    "PET병": 153,
-    "기타 플라스틱": 30,
-    "플라스틱 부표": 5,
-    "밧줄": 5,
-    "금속류": 3,
-    "스티로폼 부표": 1
-   }
-  },
-  {
-   "id": "SN-34",
-   "region": "해남 땅끝",
-   "lat": 34.2939,
-   "lon": 126.5279,
-   "demo": true,
-   "date": "2021-09-26",
-   "device": "Phantom4ProRTK",
-   "gtype": "모래",
-   "origin": "해안",
-   "cat": "coast",
-   "imgs": 295,
-   "obj": 1137,
-   "dens": 3.85,
-   "ratio": 3.45,
-   "ratio_n": 295,
-   "score": 32.7,
-   "pollution": 5.5,
-   "haz": 28.6,
-   "recyS": 69.5,
-   "fresh": 55.3,
-   "recy_pct": 79.4,
-   "eta": "D+7",
-   "top": [
-    {
-     "ko": "PET병",
-     "n": 505
-    },
-    {
-     "ko": "금속류",
-     "n": 166
-    },
-    {
-     "ko": "기타 플라스틱",
-     "n": 163
-    }
-   ],
-   "cls": {
-    "PET병": 505,
-    "금속류": 166,
-    "기타 플라스틱": 163,
-    "스티로폼 파편": 120,
-    "밧줄": 83,
-    "스티로폼 부표": 35,
-    "폐그물·통발": 31,
-    "플라스틱 부표": 19,
-    "유리류": 8,
-    "중국기인 부표": 7
-   }
-  },
-  {
-   "id": "SN-35",
-   "region": "보성 벌교",
-   "lat": 34.7548,
-   "lon": 127.3717,
-   "demo": true,
-   "date": "2021-09-14",
-   "device": "Mavic2Pro",
-   "gtype": "모래",
-   "origin": "해안",
-   "cat": "coast",
-   "imgs": 95,
-   "obj": 372,
-   "dens": 3.92,
-   "ratio": 3.69,
-   "ratio_n": 95,
-   "score": 31.6,
-   "pollution": 6.1,
-   "haz": 24.4,
-   "recyS": 73.4,
-   "fresh": 49.8,
-   "recy_pct": 81.7,
-   "eta": "D+7",
-   "top": [
-    {
-     "ko": "PET병",
-     "n": 166
-    },
-    {
-     "ko": "기타 플라스틱",
-     "n": 77
-    },
-    {
-     "ko": "스티로폼 파편",
-     "n": 28
-    }
-   ],
-   "cls": {
-    "PET병": 166,
-    "기타 플라스틱": 77,
-    "스티로폼 파편": 28,
-    "유리류": 25,
-    "밧줄": 24,
-    "폐그물·통발": 16,
-    "스티로폼 부표": 16,
-    "금속류": 15,
-    "플라스틱 부표": 5
-   }
-  },
-  {
-   "id": "SN-36",
-   "region": "강진 마량",
-   "lat": 34.3188,
-   "lon": 126.818,
-   "demo": true,
-   "date": "2021-09-12",
-   "device": "GalaxyS10Plus",
-   "gtype": "모래",
-   "origin": "해안",
-   "cat": "coast",
-   "imgs": 38,
-   "obj": 200,
-   "dens": 5.26,
-   "ratio": 11.73,
-   "ratio_n": 38,
-   "score": 31.5,
-   "pollution": 19.3,
-   "haz": 10.6,
-   "recyS": 71.3,
-   "fresh": 48.8,
-   "recy_pct": 80.5,
-   "eta": "D+7",
-   "top": [
-    {
-     "ko": "PET병",
-     "n": 118
-    },
-    {
-     "ko": "스티로폼 파편",
-     "n": 34
-    },
-    {
-     "ko": "기타 플라스틱",
-     "n": 21
-    }
-   ],
-   "cls": {
-    "PET병": 118,
-    "스티로폼 파편": 34,
-    "기타 플라스틱": 21,
-    "금속류": 14,
-    "스티로폼 부표": 5,
-    "밧줄": 5,
-    "유리류": 2,
-    "중국기인 부표": 1
-   }
-  },
-  {
-   "id": "SN-37",
-   "region": "신안 임자·증도",
-   "lat": 35.0286,
-   "lon": 126.0592,
-   "demo": true,
-   "date": "2021-09-14",
-   "device": "MavicAir2S",
-   "gtype": "모래",
-   "origin": "해안",
-   "cat": "coast",
-   "imgs": 490,
-   "obj": 2260,
-   "dens": 4.61,
-   "ratio": 5.13,
-   "ratio_n": 490,
-   "score": 31.1,
-   "pollution": 11.1,
-   "haz": 25.8,
-   "recyS": 60.1,
-   "fresh": 49.8,
-   "recy_pct": 73.9,
-   "eta": "D+7",
-   "top": [
-    {
-     "ko": "PET병",
-     "n": 915
-    },
-    {
-     "ko": "스티로폼 파편",
-     "n": 407
-    },
-    {
-     "ko": "스티로폼 부표",
-     "n": 259
-    }
-   ],
-   "cls": {
-    "PET병": 915,
-    "스티로폼 파편": 407,
-    "스티로폼 부표": 259,
-    "밧줄": 181,
-    "기타 플라스틱": 131,
-    "유리류": 115,
-    "금속류": 101,
-    "중국기인 부표": 75,
-    "플라스틱 부표": 74,
-    "폐그물·통발": 2
-   }
-  },
-  {
-   "id": "SN-38",
-   "region": "진도 조도면",
-   "lat": 34.352,
-   "lon": 126.1461,
-   "demo": true,
-   "date": "2021-08-19",
-   "device": "Phantom4Pro",
-   "gtype": "자갈",
-   "origin": "해안",
-   "cat": "coast",
-   "imgs": 48,
-   "obj": 567,
-   "dens": 11.81,
-   "ratio": 4.64,
-   "ratio_n": 48,
-   "score": 30.6,
-   "pollution": 52.2,
-   "haz": 12.9,
-   "recyS": 38.1,
-   "fresh": 5.6,
-   "recy_pct": 60.8,
-   "eta": "D+7",
-   "top": [
-    {
-     "ko": "스티로폼 파편",
-     "n": 194
-    },
-    {
-     "ko": "PET병",
-     "n": 186
-    },
-    {
-     "ko": "스티로폼 부표",
-     "n": 65
-    }
-   ],
-   "cls": {
-    "스티로폼 파편": 194,
-    "PET병": 186,
-    "스티로폼 부표": 65,
-    "기타 플라스틱": 60,
-    "폐그물·통발": 18,
-    "금속류": 15,
-    "밧줄": 10,
-    "플라스틱 부표": 9,
-    "스티로폼 상자": 9,
-    "유리류": 1
-   }
-  },
-  {
-   "id": "SN-39",
-   "region": "완도 노화·보길",
-   "lat": 34.2174,
-   "lon": 126.5794,
-   "demo": true,
-   "date": "2021-08-18",
-   "device": "Phantom4Pro",
-   "gtype": "자갈",
-   "origin": "해안",
-   "cat": "coast",
-   "imgs": 58,
-   "obj": 352,
-   "dens": 6.07,
-   "ratio": 6.21,
-   "ratio_n": 58,
-   "score": 23.1,
-   "pollution": 20.2,
-   "haz": 39.9,
-   "recyS": 16.4,
-   "fresh": 5.1,
-   "recy_pct": 48.0,
-   "eta": "D+7",
-   "top": [
-    {
-     "ko": "스티로폼 파편",
-     "n": 84
-    },
-    {
-     "ko": "밧줄",
-     "n": 76
-    },
-    {
-     "ko": "PET병",
-     "n": 68
-    }
-   ],
-   "cls": {
-    "스티로폼 파편": 84,
-    "밧줄": 76,
-    "PET병": 68,
-    "스티로폼 부표": 44,
-    "기타 플라스틱": 39,
-    "폐그물·통발": 23,
-    "금속류": 7,
-    "유리류": 5,
-    "스티로폼 상자": 4,
-    "플라스틱 부표": 2
-   }
-  },
-  {
-   "id": "SN-40",
-   "region": "여수 금오도",
-   "lat": 34.5225,
-   "lon": 127.7527,
-   "demo": true,
-   "date": "2021-08-16",
-   "device": "Phantom4Advanced",
-   "gtype": "모래",
-   "origin": "해안",
-   "cat": "coast",
-   "imgs": 27,
-   "obj": 113,
-   "dens": 4.19,
-   "ratio": 8.02,
-   "ratio_n": 27,
-   "score": 20.9,
-   "pollution": 10.6,
-   "haz": 18.7,
-   "recyS": 54.9,
-   "fresh": 4.2,
-   "recy_pct": 70.8,
-   "eta": "D+7",
-   "top": [
-    {
-     "ko": "기타 플라스틱",
-     "n": 37
-    },
-    {
-     "ko": "PET병",
-     "n": 28
-    },
-    {
-     "ko": "스티로폼 파편",
-     "n": 22
-    }
-   ],
-   "cls": {
-    "기타 플라스틱": 37,
-    "PET병": 28,
-    "스티로폼 파편": 22,
-    "밧줄": 7,
-    "스티로폼 부표": 7,
-    "폐그물·통발": 4,
-    "금속류": 4,
-    "유리류": 3,
-    "중국기인 부표": 1
-   }
-  },
-  {
-   "id": "SN-41",
-   "region": "고흥 나로도",
-   "lat": 34.489,
-   "lon": 127.5295,
-   "demo": true,
+   "no_loc": false,
    "date": "2021-08-10",
    "device": "Phantom4Advanced",
    "gtype": "모래",
-   "origin": "해안",
+   "origin": "미지정",
    "cat": "coast",
-   "imgs": 40,
-   "obj": 257,
-   "dens": 6.42,
-   "ratio": 4.46,
-   "ratio_n": 40,
-   "score": 20.2,
-   "pollution": 21.0,
-   "haz": 14.6,
-   "recyS": 41.1,
-   "fresh": 1.4,
-   "recy_pct": 62.6,
-   "eta": "D+7",
-   "top": [
-    {
-     "ko": "스티로폼 파편",
-     "n": 77
-    },
-    {
-     "ko": "기타 플라스틱",
-     "n": 58
-    },
-    {
-     "ko": "PET병",
-     "n": 58
-    }
-   ],
-   "cls": {
-    "스티로폼 파편": 77,
-    "기타 플라스틱": 58,
-    "PET병": 58,
-    "스티로폼 부표": 36,
-    "밧줄": 17,
-    "중국기인 부표": 3,
-    "스티로폼 상자": 3,
-    "금속류": 3,
-    "폐그물·통발": 2
-   }
-  },
-  {
-   "id": "SN-42",
-   "region": "영광 법성포",
-   "lat": 35.3634,
-   "lon": 126.4022,
-   "demo": true,
-   "date": "2021-08-09",
-   "device": "Phantom4Pro",
-   "gtype": "자갈",
-   "origin": "해안",
-   "cat": "coast",
-   "imgs": 25,
-   "obj": 102,
-   "dens": 4.08,
-   "ratio": 2.77,
-   "ratio_n": 25,
-   "score": 20.1,
-   "pollution": 6.4,
-   "haz": 22.7,
-   "recyS": 54.5,
-   "fresh": 0.9,
-   "recy_pct": 70.6,
-   "eta": "D+7",
-   "top": [
-    {
-     "ko": "스티로폼 부표",
-     "n": 30
-    },
-    {
-     "ko": "스티로폼 파편",
-     "n": 26
-    },
-    {
-     "ko": "PET병",
-     "n": 21
-    }
-   ],
-   "cls": {
-    "스티로폼 부표": 30,
-    "스티로폼 파편": 26,
-    "PET병": 21,
-    "기타 플라스틱": 11,
-    "플라스틱 부표": 3,
-    "스티로폼 상자": 3,
-    "폐그물·통발": 3,
-    "금속류": 3,
-    "밧줄": 1,
-    "유리류": 1
-   }
-  },
-  {
-   "id": "SN-43",
-   "region": "무안 해제반도",
-   "lat": 35.0888,
-   "lon": 126.2906,
-   "demo": true,
-   "date": "2021-08-16",
-   "device": "Mavic2Pro",
-   "gtype": "모래",
-   "origin": "해안",
-   "cat": "coast",
-   "imgs": 47,
-   "obj": 218,
-   "dens": 4.64,
-   "ratio": 1.54,
-   "ratio_n": 47,
-   "score": 19.0,
-   "pollution": 8.7,
-   "haz": 10.1,
-   "recyS": 61.6,
-   "fresh": 4.2,
-   "recy_pct": 74.8,
-   "eta": "D+7",
-   "top": [
-    {
-     "ko": "PET병",
-     "n": 112
-    },
-    {
-     "ko": "스티로폼 파편",
-     "n": 46
-    },
-    {
-     "ko": "기타 플라스틱",
-     "n": 26
-    }
-   ],
-   "cls": {
-    "PET병": 112,
-    "스티로폼 파편": 46,
-    "기타 플라스틱": 26,
-    "스티로폼 부표": 9,
-    "밧줄": 8,
-    "유리류": 6,
-    "플라스틱 부표": 4,
-    "금속류": 3,
-    "중국기인 부표": 2,
-    "폐그물·통발": 1,
-    "스티로폼 상자": 1
-   }
-  },
-  {
-   "id": "SN-44",
-   "region": "목포 삼학·율도",
-   "lat": 34.8211,
-   "lon": 126.4189,
-   "demo": true,
-   "date": "2021-08-11",
-   "device": "Mavic2Pro",
-   "gtype": "모래",
-   "origin": "해안",
-   "cat": "coast",
-   "imgs": 76,
-   "obj": 385,
-   "dens": 5.07,
-   "ratio": 3.41,
-   "ratio_n": 76,
-   "score": 17.3,
-   "pollution": 12.5,
-   "haz": 15.0,
-   "recyS": 40.6,
-   "fresh": 1.9,
-   "recy_pct": 62.3,
-   "eta": "D+7",
-   "top": [
-    {
-     "ko": "PET병",
-     "n": 178
-    },
-    {
-     "ko": "스티로폼 파편",
-     "n": 102
-    },
-    {
-     "ko": "밧줄",
-     "n": 39
-    }
-   ],
-   "cls": {
-    "PET병": 178,
-    "스티로폼 파편": 102,
-    "밧줄": 39,
-    "기타 플라스틱": 36,
-    "플라스틱 부표": 6,
-    "금속류": 6,
-    "중국기인 부표": 5,
-    "유리류": 5,
-    "폐그물·통발": 4,
-    "스티로폼 부표": 3,
-    "스티로폼 상자": 1
-   }
-  },
-  {
-   "id": "SN-45",
-   "region": "장흥 회진",
-   "lat": 34.4412,
-   "lon": 126.9422,
-   "demo": true,
-   "date": "2021-08-18",
-   "device": "Phantom4Pro",
-   "gtype": "모래",
-   "origin": "해안",
-   "cat": "coast",
-   "imgs": 31,
-   "obj": 130,
-   "dens": 4.19,
-   "ratio": 2.41,
-   "ratio_n": 31,
-   "score": 13.6,
-   "pollution": 6.8,
-   "haz": 10.5,
-   "recyS": 36.6,
-   "fresh": 5.1,
-   "recy_pct": 60.0,
-   "eta": "D+7",
-   "top": [
-    {
-     "ko": "스티로폼 파편",
-     "n": 43
-    },
-    {
-     "ko": "기타 플라스틱",
-     "n": 33
-    },
-    {
-     "ko": "PET병",
-     "n": 30
-    }
-   ],
-   "cls": {
-    "스티로폼 파편": 43,
-    "기타 플라스틱": 33,
-    "PET병": 30,
-    "스티로폼 부표": 10,
-    "밧줄": 9,
-    "플라스틱 부표": 2,
-    "스티로폼 상자": 2,
-    "중국기인 부표": 1
-   }
-  },
-  {
-   "id": "SN-46",
-   "region": "해남 땅끝",
-   "lat": 34.3071,
-   "lon": 126.4818,
-   "demo": true,
-   "date": "2021-08-12",
-   "device": "Phantom4ProRTK",
-   "gtype": "모래",
-   "origin": "해안",
-   "cat": "coast",
-   "imgs": 88,
-   "obj": 462,
-   "dens": 5.25,
-   "ratio": 1.96,
-   "ratio_n": 88,
-   "score": 13.4,
-   "pollution": 12.6,
-   "haz": 11.4,
-   "recyS": 26.3,
-   "fresh": 2.3,
-   "recy_pct": 53.9,
-   "eta": "D+7",
-   "top": [
-    {
-     "ko": "스티로폼 파편",
-     "n": 195
-    },
-    {
-     "ko": "PET병",
-     "n": 124
-    },
-    {
-     "ko": "기타 플라스틱",
-     "n": 49
-    }
-   ],
-   "cls": {
-    "스티로폼 파편": 195,
-    "PET병": 124,
-    "기타 플라스틱": 49,
-    "스티로폼 부표": 41,
-    "플라스틱 부표": 18,
-    "밧줄": 11,
-    "유리류": 8,
-    "폐그물·통발": 7,
-    "금속류": 6,
-    "스티로폼 상자": 2,
-    "중국기인 부표": 1
-   }
-  },
-  {
-   "id": "SN-47",
-   "region": "보성 벌교",
-   "lat": 34.7503,
-   "lon": 127.3707,
-   "demo": true,
-   "date": "2021-08-15",
-   "device": "Phantom4Pro",
-   "gtype": "모래",
-   "origin": "해안",
-   "cat": "coast",
-   "imgs": 32,
-   "obj": 117,
-   "dens": 3.66,
-   "ratio": 2.15,
-   "ratio_n": 32,
-   "score": 13.3,
-   "pollution": 3.5,
-   "haz": 28.7,
-   "recyS": 14.7,
-   "fresh": 3.7,
-   "recy_pct": 47.0,
+   "imgs": 11,
+   "obj": 60,
+   "dens": 5.45,
+   "ratio": 1.98,
+   "ratio_n": 11,
+   "score": 16.8,
+   "pollution": 27.7,
+   "haz": 4.9,
+   "recyS": 7.9,
+   "fresh": 27.1,
+   "recy_pct": 26.7,
    "eta": "D+7",
    "top": [
     {
@@ -2752,400 +1531,8 @@
      "n": 42
     },
     {
-     "ko": "밧줄",
-     "n": 18
-    },
-    {
      "ko": "PET병",
-     "n": 18
-    }
-   ],
-   "cls": {
-    "스티로폼 파편": 42,
-    "밧줄": 18,
-    "PET병": 18,
-    "스티로폼 부표": 15,
-    "기타 플라스틱": 10,
-    "플라스틱 부표": 7,
-    "스티로폼 상자": 3,
-    "금속류": 2,
-    "폐그물·통발": 2
-   }
-  },
-  {
-   "id": "SN-48",
-   "region": "강진 마량",
-   "lat": 34.3907,
-   "lon": 126.7989,
-   "demo": true,
-   "date": "2021-08-13",
-   "device": "Phantom4Advanced",
-   "gtype": "모래",
-   "origin": "해안",
-   "cat": "coast",
-   "imgs": 58,
-   "obj": 284,
-   "dens": 4.9,
-   "ratio": 5.35,
-   "ratio_n": 58,
-   "score": 12.9,
-   "pollution": 12.9,
-   "haz": 7.9,
-   "recyS": 28.1,
-   "fresh": 2.8,
-   "recy_pct": 54.9,
-   "eta": "D+7",
-   "top": [
-    {
-     "ko": "스티로폼 파편",
-     "n": 114
-    },
-    {
-     "ko": "PET병",
-     "n": 69
-    },
-    {
-     "ko": "기타 플라스틱",
-     "n": 66
-    }
-   ],
-   "cls": {
-    "스티로폼 파편": 114,
-    "PET병": 69,
-    "기타 플라스틱": 66,
-    "밧줄": 13,
-    "스티로폼 부표": 12,
-    "금속류": 6,
-    "플라스틱 부표": 2,
-    "유리류": 1,
-    "폐그물·통발": 1
-   }
-  },
-  {
-   "id": "SN-49",
-   "region": "신안 임자·증도",
-   "lat": 35.072,
-   "lon": 126.099,
-   "demo": true,
-   "date": "2021-08-15",
-   "device": "Phantom4ProRTK",
-   "gtype": "갯벌",
-   "origin": "해안",
-   "cat": "coast",
-   "imgs": 24,
-   "obj": 126,
-   "dens": 5.25,
-   "ratio": 4.24,
-   "ratio_n": 24,
-   "score": 12.5,
-   "pollution": 14.1,
-   "haz": 2.9,
-   "recyS": 30.5,
-   "fresh": 3.7,
-   "recy_pct": 56.3,
-   "eta": "D+7",
-   "top": [
-    {
-     "ko": "스티로폼 파편",
-     "n": 53
-    },
-    {
-     "ko": "PET병",
-     "n": 36
-    },
-    {
-     "ko": "기타 플라스틱",
-     "n": 26
-    }
-   ],
-   "cls": {
-    "스티로폼 파편": 53,
-    "PET병": 36,
-    "기타 플라스틱": 26,
-    "플라스틱 부표": 5,
-    "밧줄": 2,
-    "스티로폼 부표": 2,
-    "스티로폼 상자": 1,
-    "금속류": 1
-   }
-  },
-  {
-   "id": "SN-50",
-   "region": "진도 조도면",
-   "lat": 34.3529,
-   "lon": 126.0964,
-   "demo": true,
-   "date": "2021-08-08",
-   "device": "Phantom4ProRTK",
-   "gtype": "모래",
-   "origin": "해안",
-   "cat": "coast",
-   "imgs": 38,
-   "obj": 196,
-   "dens": 5.16,
-   "ratio": 2.23,
-   "ratio_n": 38,
-   "score": 12.0,
-   "pollution": 12.2,
-   "haz": 6.6,
-   "recyS": 28.3,
-   "fresh": 0.5,
-   "recy_pct": 55.1,
-   "eta": "D+7",
-   "top": [
-    {
-     "ko": "PET병",
-     "n": 84
-    },
-    {
-     "ko": "스티로폼 파편",
-     "n": 82
-    },
-    {
-     "ko": "스티로폼 부표",
-     "n": 15
-    }
-   ],
-   "cls": {
-    "PET병": 84,
-    "스티로폼 파편": 82,
-    "스티로폼 부표": 15,
-    "플라스틱 부표": 5,
-    "밧줄": 4,
-    "기타 플라스틱": 2,
-    "폐그물·통발": 2,
-    "유리류": 1,
-    "금속류": 1
-   }
-  },
-  {
-   "id": "SN-51",
-   "region": "완도 노화·보길",
-   "lat": 34.271,
-   "lon": 126.6107,
-   "demo": true,
-   "date": "2021-08-10",
-   "device": "Mavic2Pro",
-   "gtype": "모래",
-   "origin": "해안",
-   "cat": "coast",
-   "imgs": 41,
-   "obj": 149,
-   "dens": 3.63,
-   "ratio": 4.5,
-   "ratio_n": 41,
-   "score": 11.4,
-   "pollution": 5.0,
-   "haz": 11.2,
-   "recyS": 30.5,
-   "fresh": 1.4,
-   "recy_pct": 56.4,
-   "eta": "D+7",
-   "top": [
-    {
-     "ko": "스티로폼 파편",
-     "n": 56
-    },
-    {
-     "ko": "PET병",
-     "n": 47
-    },
-    {
-     "ko": "기타 플라스틱",
-     "n": 23
-    }
-   ],
-   "cls": {
-    "스티로폼 파편": 56,
-    "PET병": 47,
-    "기타 플라스틱": 23,
-    "밧줄": 8,
-    "금속류": 4,
-    "스티로폼 부표": 4,
-    "플라스틱 부표": 2,
-    "유리류": 2,
-    "스티로폼 상자": 2,
-    "폐그물·통발": 1
-   }
-  },
-  {
-   "id": "SN-52",
-   "region": "여수 금오도",
-   "lat": 34.5532,
-   "lon": 127.8037,
-   "demo": true,
-   "date": "2021-08-15",
-   "device": "Phantom4ProRTK",
-   "gtype": "모래",
-   "origin": "해안",
-   "cat": "coast",
-   "imgs": 101,
-   "obj": 467,
-   "dens": 4.62,
-   "ratio": 1.86,
-   "ratio_n": 101,
-   "score": 10.2,
-   "pollution": 8.9,
-   "haz": 7.4,
-   "recyS": 21.7,
-   "fresh": 3.7,
-   "recy_pct": 51.2,
-   "eta": "D+7",
-   "top": [
-    {
-     "ko": "스티로폼 파편",
-     "n": 216
-    },
-    {
-     "ko": "PET병",
-     "n": 115
-    },
-    {
-     "ko": "기타 플라스틱",
-     "n": 56
-    }
-   ],
-   "cls": {
-    "스티로폼 파편": 216,
-    "PET병": 115,
-    "기타 플라스틱": 56,
-    "스티로폼 부표": 47,
-    "밧줄": 9,
-    "플라스틱 부표": 8,
-    "스티로폼 상자": 7,
-    "폐그물·통발": 3,
-    "중국기인 부표": 3,
-    "금속류": 2,
-    "유리류": 1
-   }
-  },
-  {
-   "id": "SN-53",
-   "region": "고흥 나로도",
-   "lat": 34.4874,
-   "lon": 127.4542,
-   "demo": true,
-   "date": "2021-08-10",
-   "device": "Phantom4Pro",
-   "gtype": "자갈",
-   "origin": "양식장",
-   "cat": "coast",
-   "imgs": 35,
-   "obj": 183,
-   "dens": 5.23,
-   "ratio": 2.97,
-   "ratio_n": 35,
-   "score": 8.6,
-   "pollution": 13.1,
-   "haz": 10.9,
-   "recyS": 2.6,
-   "fresh": 1.4,
-   "recy_pct": 39.9,
-   "eta": "D+7",
-   "top": [
-    {
-     "ko": "스티로폼 파편",
-     "n": 107
-    },
-    {
-     "ko": "PET병",
-     "n": 28
-    },
-    {
-     "ko": "스티로폼 부표",
-     "n": 27
-    }
-   ],
-   "cls": {
-    "스티로폼 파편": 107,
-    "PET병": 28,
-    "스티로폼 부표": 27,
-    "기타 플라스틱": 6,
-    "플라스틱 부표": 5,
-    "금속류": 4,
-    "밧줄": 3,
-    "스티로폼 상자": 2,
-    "유리류": 1
-   }
-  },
-  {
-   "id": "SN-54",
-   "region": "영광 법성포",
-   "lat": 35.3658,
-   "lon": 126.4209,
-   "demo": true,
-   "date": "2021-08-18",
-   "device": "Phantom4ProRTK",
-   "gtype": "모래",
-   "origin": "양식장",
-   "cat": "coast",
-   "imgs": 35,
-   "obj": 133,
-   "dens": 3.8,
-   "ratio": 1.69,
-   "ratio_n": 35,
-   "score": 8.0,
-   "pollution": 4.0,
-   "haz": 19.5,
-   "recyS": 0.0,
-   "fresh": 5.1,
-   "recy_pct": 38.3,
-   "eta": "D+7",
-   "top": [
-    {
-     "ko": "스티로폼 파편",
-     "n": 70
-    },
-    {
-     "ko": "스티로폼 부표",
-     "n": 27
-    },
-    {
-     "ko": "밧줄",
-     "n": 12
-    }
-   ],
-   "cls": {
-    "스티로폼 파편": 70,
-    "스티로폼 부표": 27,
-    "밧줄": 12,
-    "PET병": 12,
-    "기타 플라스틱": 5,
-    "스티로폼 상자": 4,
-    "플라스틱 부표": 3
-   }
-  },
-  {
-   "id": "SN-55",
-   "region": "무안 해제반도",
-   "lat": 35.1415,
-   "lon": 126.3622,
-   "demo": true,
-   "date": "2021-08-07",
-   "device": "Phantom4Advanced",
-   "gtype": "모래",
-   "origin": "해안",
-   "cat": "coast",
-   "imgs": 21,
-   "obj": 90,
-   "dens": 4.29,
-   "ratio": 1.48,
-   "ratio_n": 21,
-   "score": 6.3,
-   "pollution": 6.7,
-   "haz": 0.0,
-   "recyS": 19.7,
-   "fresh": 0.0,
-   "recy_pct": 50.0,
-   "eta": "D+7",
-   "top": [
-    {
-     "ko": "스티로폼 파편",
-     "n": 45
-    },
-    {
-     "ko": "PET병",
-     "n": 35
+     "n": 8
     },
     {
      "ko": "기타 플라스틱",
@@ -3153,141 +1540,171 @@
     }
    ],
    "cls": {
-    "스티로폼 파편": 45,
-    "PET병": 35,
+    "스티로폼 파편": 42,
+    "PET병": 8,
     "기타 플라스틱": 6,
-    "스티로폼 부표": 2,
-    "플라스틱 부표": 1,
-    "금속류": 1
+    "밧줄": 1,
+    "중국기인 부표": 1,
+    "폐그물·통발": 1,
+    "스티로폼 부표": 1
+   }
+  },
+  {
+   "id": "SN-24",
+   "region": "강진 마량",
+   "lat": 34.3859,
+   "lon": 126.7847,
+   "demo": true,
+   "no_loc": false,
+   "date": "2021-08-13",
+   "device": "Phantom4Pro",
+   "gtype": "자갈",
+   "origin": "미지정",
+   "cat": "coast",
+   "imgs": 13,
+   "obj": 59,
+   "dens": 4.54,
+   "ratio": 2.87,
+   "ratio_n": 13,
+   "score": 15.9,
+   "pollution": 23.6,
+   "haz": 11.3,
+   "recyS": 0.0,
+   "fresh": 28.2,
+   "recy_pct": 20.3,
+   "eta": "D+7",
+   "top": [
+    {
+     "ko": "스티로폼 파편",
+     "n": 43
+    },
+    {
+     "ko": "스티로폼 부표",
+     "n": 4
+    },
+    {
+     "ko": "PET병",
+     "n": 3
+    }
+   ],
+   "cls": {
+    "스티로폼 파편": 43,
+    "스티로폼 부표": 4,
+    "PET병": 3,
+    "기타 플라스틱": 3,
+    "폐그물·통발": 2,
+    "밧줄": 2,
+    "스티로폼 상자": 2
    }
   }
  ],
  "hist": [
   {
    "b": "1-2",
-   "n": 185
+   "n": 81
   },
   {
    "b": "3-5",
-   "n": 6255
+   "n": 134
   },
   {
    "b": "6-10",
-   "n": 2052
+   "n": 58
   },
   {
    "b": "11-20",
-   "n": 629
+   "n": 24
   },
   {
    "b": "21+",
-   "n": 66
+   "n": 1
   }
  ],
  "months": [
   {
    "m": "2021-07",
-   "n": 8
+   "n": 14
   },
   {
    "m": "2021-08",
-   "n": 994
+   "n": 113
   },
   {
    "m": "2021-09",
-   "n": 4985
+   "n": 67
   },
   {
    "m": "2021-10",
-   "n": 3200
+   "n": 106
   }
  ],
  "origins": [
   {
-   "k": "해안",
-   "n": 30382,
-   "pct": 62.3
-  },
-  {
-   "k": "어업",
-   "n": 13031,
-   "pct": 26.7
-  },
-  {
-   "k": "양식장",
-   "n": 4640,
-   "pct": 9.5
-  },
-  {
-   "k": "국외기인",
-   "n": 718,
-   "pct": 1.5
+   "k": "미지정",
+   "n": 1408,
+   "pct": 100.0
   }
  ],
  "gtypes": [
   {
    "k": "모래",
-   "n": 6509
-  },
-  {
-   "k": "자갈",
-   "n": 1431
+   "n": 171
   },
   {
    "k": "해수면",
-   "n": 1191
+   "n": 67
+  },
+  {
+   "k": "자갈",
+   "n": 59
   },
   {
    "k": "갯벌",
-   "n": 47
-  },
-  {
-   "k": "혼탁수면",
-   "n": 9
+   "n": 3
   }
  ],
  "devices": [
   {
    "k": "Phantom4Pro",
-   "n": 4544
+   "n": 94
   },
   {
    "k": "Mavic2Pro",
-   "n": 1876
-  },
-  {
-   "k": "MavicAir2S",
-   "n": 1054
-  },
-  {
-   "k": "Phantom4ProRTK",
-   "n": 589
-  },
-  {
-   "k": "Phantom4Advanced",
-   "n": 483
+   "n": 53
   },
   {
    "k": "GalaxyS20Plus",
-   "n": 273
+   "n": 40
+  },
+  {
+   "k": "GalaxyS20",
+   "n": 27
+  },
+  {
+   "k": "GalaxyS10Plus",
+   "n": 27
+  },
+  {
+   "k": "GalaxyS21",
+   "n": 16
   }
  ],
  "alt": [
   {
    "k": "0-5m",
-   "n": 5436
+   "n": 196
   },
   {
    "k": "5-10m",
-   "n": 2965
+   "n": 45
   },
   {
    "k": "10-20m",
-   "n": 495
+   "n": 34
   },
   {
    "k": "20m+",
-   "n": 291
+   "n": 25
   }
  ],
  "official": {
@@ -3414,48 +1831,48 @@
      "ko": "PET병",
      "n": 576247,
      "pct": 32.44,
-     "smp": 33.49,
-     "dev": 1.05
+     "smp": 31.95,
+     "dev": -0.49
     },
     {
      "code": "Metal",
      "ko": "금속류",
      "n": 290598,
      "pct": 16.36,
-     "smp": 16.16,
-     "dev": -0.2
+     "smp": 10.93,
+     "dev": -5.43
     },
     {
      "code": "Plastic_ETC",
      "ko": "기타 플라스틱",
      "n": 265922,
      "pct": 14.97,
-     "smp": 15.5,
-     "dev": 0.53
+     "smp": 7.92,
+     "dev": -7.05
     },
     {
      "code": "Styrofoam_Piece",
      "ko": "스티로폼 파편",
      "n": 151767,
      "pct": 8.54,
-     "smp": 8.55,
-     "dev": 0.01
+     "smp": 27.71,
+     "dev": 19.17
     },
     {
      "code": "Rope",
      "ko": "밧줄",
      "n": 121245,
      "pct": 6.83,
-     "smp": 6.92,
-     "dev": 0.09
+     "smp": 2.83,
+     "dev": -4.0
     },
     {
      "code": "Glass",
      "ko": "유리류",
      "n": 120912,
      "pct": 6.81,
-     "smp": 6.97,
-     "dev": 0.16
+     "smp": 3.58,
+     "dev": -3.23
     }
    ]
   },
@@ -3467,97 +1884,97 @@
      "ko": "플라스틱 부표",
      "n": 107386,
      "pct": 38.9,
-     "smp": 46.45,
-     "dev": 7.55
+     "smp": 32.56,
+     "dev": -6.34
     },
     {
      "code": "PET_Bottle",
      "ko": "PET병",
      "n": 41287,
      "pct": 14.96,
-     "smp": 10.86,
-     "dev": -4.1
+     "smp": 22.19,
+     "dev": 7.23
     },
     {
      "code": "Rope",
      "ko": "밧줄",
      "n": 34565,
      "pct": 12.52,
-     "smp": 12.49,
-     "dev": -0.03
+     "smp": 13.26,
+     "dev": 0.74
     },
     {
      "code": "Metal",
      "ko": "금속류",
      "n": 21918,
      "pct": 7.94,
-     "smp": 5.15,
-     "dev": -2.79
+     "smp": 8.36,
+     "dev": 0.42
     },
     {
      "code": "Net",
      "ko": "폐그물·통발",
      "n": 19149,
      "pct": 6.94,
-     "smp": 7.89,
-     "dev": 0.95
+     "smp": 5.76,
+     "dev": -1.18
     },
     {
      "code": "Styrofoam_Piece",
      "ko": "스티로폼 파편",
      "n": 14506,
      "pct": 5.25,
-     "smp": 4.58,
-     "dev": -0.67
+     "smp": 7.2,
+     "dev": 1.95
     }
    ]
   }
  },
  "coverage": {
   "coast_img": {
-   "s": 7987,
+   "s": 233,
    "t": 356726,
-   "p": 2.2
+   "p": 0.1
   },
   "float_img": {
-   "s": 1200,
+   "s": 67,
    "t": 48120,
-   "p": 2.5
+   "p": 0.1
   },
   "all_img": {
-   "s": 9187,
+   "s": 300,
    "t": 404846,
-   "p": 2.3
+   "p": 0.1
   },
   "coast_obj": {
-   "s": 39364,
+   "s": 1061,
    "t": 1776242,
-   "p": 2.2
+   "p": 0.1
   },
   "float_obj": {
-   "s": 9407,
+   "s": 347,
    "t": 276058,
-   "p": 3.4
+   "p": 0.1
   },
-  "max_dev_coast": 1.25,
-  "max_dev_float": 7.55
+  "max_dev_coast": 19.17,
+  "max_dev_float": 7.23
  },
  "limits": [
   [
    "좌표 결측",
-   "설명서상 lat·lon은 필수(Y) 항목이나 보유 라벨 9,187건 전부 null. 지도 좌표는 촬영 세션을 전남 연안 권역에 배정한 시연용 값입니다."
+   "설명서상 lat·lon은 필수(Y) 항목이나 보유 라벨 300건 전부 null. 지도 좌표는 촬영 세션을 전남 연안 권역에 배정한 시연용 값입니다."
   ],
   [
    "표본 범위",
-   "보유분은 바운딩박스 전체 404,846장 중 9,187장(2.3%). 해안 2.2% / 부유 2.5%."
+   "보유분은 바운딩박스 전체 404,846장 중 300장(0.1%). 해안 0.1% / 부유 0.1%."
   ],
   [
    "표본 대표성",
-   "클래스 구성비가 공식 통계 대비 해안 최대 1.25%p, 부유 최대 7.55%p 벗어납니다."
+   "클래스 구성비가 공식 통계 대비 해안 최대 19.17%p, 부유 최대 7.23%p 벗어납니다."
   ],
   [
    "면적비 산출",
-   "탐지 면적비는 bbox 합집합 기준(PRD 8.3). 보유 9,187장 전수 실측이며 단순 합산 대비 겹침 중복을 제거한 값입니다."
+   "탐지 면적비는 bbox 합집합 기준(PRD 8.3). 보유 300장 전수 실측이며 단순 합산 대비 겹침 중복을 제거한 값입니다."
   ],
   [
    "중량 미산출",
